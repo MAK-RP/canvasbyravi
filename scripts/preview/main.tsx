@@ -22,10 +22,10 @@ function view(path: string): ReactNode {
   const article = all.find((a) => a.slug === name);
   if (article) {
     const others = all.filter((a) => a !== article);
-    return <ArticleView article={article} related={[...others.filter((a) => a.topic === article.topic), ...others.filter((a) => a.topic !== article.topic)].slice(0, 3)} />;
+    return <ArticleView article={article} related={[...others.filter((a) => a.topic === article.topic), ...others.filter((a) => a.topic !== article.topic)].slice(0, 4)} videos={videos} />;
   }
   const topic = section === "topics" && TOPICS.find((t) => t.slug === name);
-  if (topic) return <TopicView topic={topic} articles={all.filter((a) => a.topic === topic.slug)} />;
+  if (topic) return <TopicView topic={topic} articles={all.filter((a) => a.topic === topic.slug)} videos={videos.filter((v) => v.topic === topic.slug)} />;
   const policy = policies.find((p) => p.slug === section);
   if (policy) return <PolicyView policy={policy} all={policies} />;
   const pages: Record<string, ReactNode> = {

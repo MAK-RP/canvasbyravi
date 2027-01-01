@@ -1,5 +1,5 @@
-// Builds dist/preview/index.html: every page in one file, for sharing a design preview without hosting.
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+// Builds dist/preview/index.html: every page in one file, with its pictures beside it, for sharing a design preview without hosting.
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -29,10 +29,10 @@ await writeFile(
 <head>
 <meta charset="utf-8">
 <title>Canvas by Ravi</title>
-<meta name="claude:search" content="A working preview of a blog and video website about finance, markets, information security, spirituality and life lessons. Visitors paint on the opening canvas, read and search sample articles, browse videos and try the article submission form. White ground with bright flat paint colours and a brushed rising sun. Also: personal blog, creator site, magazine.">
+<meta name="claude:search" content="A working preview of a blog and video website about finance, markets, information security, spirituality and life lessons. Visitors scroll past five 3D objects that circle a portrait and come forward in turn, read and search sample articles, browse videos and try the article form. Jewel-coloured grounds with gold. Also: personal blog, creator site, 3D portfolio.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Martel:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&display=swap">
 <style>${css}</style>
 </head>
 <body>
@@ -42,4 +42,5 @@ await writeFile(
 </html>
 `,
 );
+for (const folder of ["images", "objects", "videos"]) await cp(path.join(root, "public", folder), path.join(root, "dist/preview", folder), { recursive: true });
 console.log("Wrote dist/preview/index.html");
