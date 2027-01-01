@@ -46,7 +46,7 @@ const DECISION: Record<string, [subject: string, line: string]> = {
 }
 
 export const decisionEmail = (doc: { status: string; name: string; title: string; message?: string | null }) => {
-  const [subject, line] = DECISION[doc.status]
+  const [subject, line] = DECISION[doc.status]!
   return email(
     `${subject} - Canvas by Ravi`,
     [`Hello ${doc.name},`, `Article: ${doc.title}`, line, doc.message, 'Canvas by Ravi'].filter(Boolean).join('\n\n'),

@@ -15,7 +15,7 @@ const hashIp = (ip: string) => createHmac('sha256', process.env.PAYLOAD_SECRET ?
 
 /** Vercel sets these headers itself and drops any a visitor sends. */
 const clientIp = (headers: Headers) =>
-  headers.get('x-vercel-forwarded-for') ?? headers.get('x-real-ip') ?? headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown'
+  headers.get('x-vercel-forwarded-for') ?? headers.get('x-real-ip') ?? headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
 
 async function passedSpamCheck(token: unknown, ip: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY

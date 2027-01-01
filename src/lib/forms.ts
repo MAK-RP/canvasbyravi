@@ -2,6 +2,9 @@
 import { z } from "zod";
 import { LOCALES, TOPIC_SLUGS } from "./content/types";
 
+// Without this, zod tests for eval(), which the security policy blocks and reports.
+z.config({ jitless: true });
+
 export const wordCount = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
 export const MIN_WORDS = 200;

@@ -14,7 +14,7 @@ export function parseYouTubeId(input: string): string | null {
   let id: string | null | undefined
   if (host === 'youtu.be') id = url.pathname.split('/')[1]
   else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
-    const [, kind, value] = url.pathname.split('/')
+    const [, kind = '', value] = url.pathname.split('/')
     id = ['shorts', 'embed', 'live'].includes(kind) ? value : url.searchParams.get('v')
   }
   return id && ID.test(id) ? id : null

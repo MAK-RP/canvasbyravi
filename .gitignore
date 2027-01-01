@@ -20,3 +20,6 @@ next-env.d.ts
 .vercel
 .DS_Store
 npm-debug.log*
+# generated from /content
+/src/generated/
+/dist/

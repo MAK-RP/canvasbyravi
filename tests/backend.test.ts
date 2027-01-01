@@ -49,7 +49,7 @@ const form = (over = {}) => ({
 })
 const post = (kind: 'submissions' | 'newsletter', body: unknown, ip = '1.1.1.1', type = 'application/json') =>
   receive(kind, new Request('http://x/forms', { method: 'POST', headers: { 'content-type': type, 'x-real-ip': ip }, body: JSON.stringify(body) }), async () => payload)
-const tokenFrom = (text: string) => text.match(/token=([\w-]+)/)![1]
+const tokenFrom = (text: string) => text.match(/token=([\w-]+)/)![1]!
 
 const article = async (over = {}) => {
   const author = await payload.create({ collection: 'authors', data: { name: 'Ravi', kind: 'ravi' } })
@@ -132,7 +132,7 @@ describe('rendering', () => {
   })
   it('matches the shape the pages expect', async () => {
     const { docs } = await payload.find({ collection: 'articles', where: { slug: { equals: 'hello-world' } } })
-    expect(toArticle(docs[0], { name: 'Ravi', kind: 'ravi' } as never)).toMatchObject({ slug: 'hello-world', author: { kind: 'ravi' }, html: '<p>Hi</p>', readingMinutes: 1 })
+    expect(toArticle(docs[0]!, { name: 'Ravi', kind: 'ravi' } as never)).toMatchObject({ slug: 'hello-world', author: { kind: 'ravi' }, html: '<p>Hi</p>', readingMinutes: 1 })
   })
   it('reads YouTube links', () => {
     const id = 'dQw4w9WgXcQ'
@@ -146,13 +146,13 @@ describe('reader submissions', () => {
   it('goes from form to draft, and never to the live site by itself', async () => {
     sent = []
     expect((await post('submissions', form())).result).toEqual({ ok: true })
-    const find = async () => (await payload.find({ collection: 'submissions', where: { email: { equals: 'asha@example.com' } } })).docs[0]
+    const find = async () => (await payload.find({ collection: 'submissions', where: { email: { equals: 'asha@example.com' } } })).docs[0]!
     let doc = await find()
     expect(doc.status).toBe('unconfirmed')
     expect(JSON.stringify(doc)).not.toContain('1.1.1.1')
     await expect(payload.update({ collection: 'submissions', id: doc.id, data: { status: 'approved' }, ...as('reviewer') })).rejects.toThrow(/confirms/)
 
-    const token = tokenFrom(sent[0].text)
+    const token = tokenFrom(sent[0]!.text)
     expect(await confirm('submissions', token, payload)).toBe(true)
     expect(await confirm('submissions', token, payload)).toBe(false)
 
@@ -162,7 +162,7 @@ describe('reader submissions', () => {
     expect(draft._status).toBe('draft')
     expect((await payload.find({ collection: 'articles', where: { id: { equals: draft.id } }, ...anon })).totalDocs).toBe(0)
     expect(renderBody(draft.body).html).toContain('&lt;script&gt;')
-    expect(sent[1].subject).toContain('accepted')
+    expect(sent[1]!.subject).toContain('accepted')
 
     await payload.update({ collection: 'submissions', id: doc.id, data: { message: 'x' }, ...as('reviewer') })
     expect(sent).toHaveLength(2)
@@ -170,10 +170,10 @@ describe('reader submissions', () => {
   it('accepts a Hindi title', async () => {
     sent = []
     await post('submissions', form({ email: 'h@example.com', title: 'मेरी माँ की सीख', locale: 'hi' }), '2.2.2.2')
-    await confirm('submissions', tokenFrom(sent[0].text), payload)
+    await confirm('submissions', tokenFrom(sent[0]!.text), payload)
     const { docs } = await payload.find({ collection: 'submissions', where: { email: { equals: 'h@example.com' } } })
-    const done = await payload.update({ collection: 'submissions', id: docs[0].id, data: { status: 'approved' }, ...as('editor') })
-    expect((done.article as any).slug).toBe(String(docs[0].id))
+    const done = await payload.update({ collection: 'submissions', id: docs[0]!.id, data: { status: 'approved' }, ...as('editor') })
+    expect((done.article as any).slug).toBe(String(docs[0]!.id))
   })
   it('turns away bad input, other content types, bots and floods', async () => {
     expect((await post('submissions', form({ title: 'x' }), '3.3.3.3')).status).toBe(422)
@@ -198,9 +198,9 @@ describe('newsletter', () => {
     expect((await post('newsletter', body, '5.5.5.5')).result).toEqual({ ok: true })
     expect((await post('newsletter', body, '5.5.5.5')).result).toEqual({ ok: true })
     expect(sent).toHaveLength(1)
-    await confirm('newsletter', tokenFrom(sent[0].text), payload)
+    await confirm('newsletter', tokenFrom(sent[0]!.text), payload)
     const { docs } = await payload.find({ collection: 'subscribers', where: { email: { equals: 'n@example.com' } } })
-    expect(docs[0].status).toBe('subscribed')
+    expect(docs[0]!.status).toBe('subscribed')
   })
 })
 

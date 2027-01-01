@@ -1,1 +1,4 @@
-{ "regions": ["bom1"] }
+{
+  "regions": ["bom1"],
+  "crons": [{ "path": "/api/payload-jobs/run", "schedule": "30 0 * * *" }]
+}
