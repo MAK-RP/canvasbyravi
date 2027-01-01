@@ -15,12 +15,20 @@ export function Ribbons() {
       <div className="run" data-run>
         {[0, 1, 2, 3].map((copy) => (
           <div key={copy} aria-hidden={copy > 0 || undefined}>
-            {TOPICS.map((t) => (
-              <Link key={t.slug} href={topicHref(t.slug)} tabIndex={reverse || copy > 0 ? -1 : undefined} prefetch={false}>
-                {t.name}
-                <ObjectPicture topic={t.slug} />
-              </Link>
-            ))}
+            {TOPICS.map((t) =>
+              // The ribbon behind is decoration. Links that lie under other links are easy to hit by mistake.
+              reverse ? (
+                <span key={t.slug}>
+                  {t.name}
+                  <ObjectPicture topic={t.slug} />
+                </span>
+              ) : (
+                <Link key={t.slug} href={topicHref(t.slug)} tabIndex={copy > 0 ? -1 : undefined} prefetch={false}>
+                  {t.name}
+                  <ObjectPicture topic={t.slug} />
+                </Link>
+              ),
+            )}
           </div>
         ))}
       </div>

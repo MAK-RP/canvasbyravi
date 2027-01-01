@@ -54,7 +54,7 @@ export function Header() {
 
   return (
     <header className="top" ref={bar}>
-      <Link className="brand" href="/" aria-label={`${SITE.name}, home`}>
+      <Link className="brand" href="/">
         <Coin />
         <span>{SITE.name}</span>
       </Link>

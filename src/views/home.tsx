@@ -22,7 +22,9 @@ interface Props {
 
 export function HomeView({ articles, readers, videos }: Props) {
   const latest = [...articles.filter((a) => a.featured), ...articles.filter((a) => !a.featured)].slice(0, 5);
-  const words = STORY.split(" ");
+  // The last three words stay together, so that no line ends up with one short word.
+  const all = STORY.split(" ");
+  const words = [...all.slice(0, -3), all.slice(-3).join("\u00a0")];
   return (
     <>
       <Stage>
