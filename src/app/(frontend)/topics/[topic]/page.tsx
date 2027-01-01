@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
-import { getArticles, TOPICS } from "@/lib/content";
+import { getArticles, getVideos, TOPICS } from "@/lib/content";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
 import { TopicView } from "@/views/pages";
 
@@ -25,7 +25,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <JsonLd data={breadcrumbs([["Home", "/"], ["Articles", "/articles"], [topic.name, `/topics/${topic.slug}`]])} />
-      <TopicView topic={topic} articles={await getArticles({ topic: topic.slug })} />
+      <TopicView topic={topic} articles={await getArticles({ topic: topic.slug })} videos={await getVideos({ topic: topic.slug })} />
     </>
   );
 }

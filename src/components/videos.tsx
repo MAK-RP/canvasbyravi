@@ -42,7 +42,13 @@ function Player({ video, onClose }: { video: Video | null; onClose: () => void }
     else dialog.current?.close();
   }, [video]);
   return (
-    <dialog ref={dialog} className={`player ${video?.format ?? ""}`} aria-label={video?.title ?? "Video"} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <dialog
+      ref={dialog}
+      className={`player ${video?.format ?? ""}`}
+      aria-label={video?.title ?? "Video"}
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
       {video && (
         <>
           <button type="button" className="icon" aria-label="Close video" onClick={onClose}>
@@ -61,7 +67,9 @@ function Player({ video, onClose }: { video: Video | null; onClose: () => void }
               <ObjectPicture topic={video.topic} />
               <p>
                 <b>{video.title}</b>
-                {video.youtubeId ? "On the real site, the video plays here. This preview can only link to it." : "This is a sample. The video will play here once its YouTube link is added."}
+                {video.youtubeId
+                  ? "On the real site, the video plays here. This preview can only link to it."
+                  : "This is a sample. The video will play here once its YouTube link is added."}
               </p>
             </div>
           )}
@@ -75,6 +83,17 @@ function Player({ video, onClose }: { video: Video | null; onClose: () => void }
         </>
       )}
     </dialog>
+  );
+}
+
+/** One video in the middle or at the end of an article. */
+export function VideoPick({ video }: { video: Video }) {
+  const [playing, setPlaying] = useState<Video | null>(null);
+  return (
+    <>
+      <VideoCard video={video} onPlay={setPlaying} />
+      <Player video={playing} onClose={() => setPlaying(null)} />
+    </>
   );
 }
 
@@ -172,15 +191,17 @@ export function ScreenWall({ videos }: { videos: Video[] }) {
   const stills = videos.filter((v) => v.still && v.format === "long");
   const middle = Math.ceil(stills.length / 2);
   return (
-    <div className="screens" aria-hidden="true">
-      {[stills.slice(0, middle), stills.slice(middle)].map((column, c) => (
-        <div key={c} className="column" data-run>
-          {[...column, ...column, ...column].map((v, i) => (
-            // eslint-disable-next-line @next/next/no-img-element -- already the right size and format
-            <img key={i} src={asset(v.still!)} alt="" width={720} height={405} decoding="async" />
-          ))}
-        </div>
-      ))}
+    <div className="screens-window" aria-hidden="true">
+      <div className="screens">
+        {[stills.slice(0, middle), stills.slice(middle)].map((column, c) => (
+          <div key={c} className="column" data-run>
+            {[...column, ...column, ...column].map((v, i) => (
+              // eslint-disable-next-line @next/next/no-img-element -- already the right size and format
+              <img key={i} src={asset(v.still!)} alt="" width={720} height={405} decoding="async" />
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

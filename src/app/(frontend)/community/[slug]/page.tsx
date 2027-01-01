@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
-import { getArticle, getArticles, getRelated } from "@/lib/content";
+import { getArticle, getArticles, getRelated, getVideos } from "@/lib/content";
 import { articleLd, breadcrumbs, pageMeta } from "@/lib/seo";
 import { ArticleView } from "@/views/pages";
 
@@ -32,7 +32,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <JsonLd data={[articleLd(article), breadcrumbs([["Home", "/"], ["Written by readers", "/community"], [article.title, `/community/${article.slug}`]])]} />
-      <ArticleView article={article} related={await getRelated(article)} />
+      <ArticleView article={article} related={await getRelated(article, 4)} videos={await getVideos()} />
     </>
   );
 }

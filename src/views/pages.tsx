@@ -2,12 +2,14 @@ import Link from "next/link";
 import { ArticleBrowser } from "@/components/article-browser";
 import { Contents, Share } from "@/components/article-tools";
 import { ArticleCard, ReaderCard } from "@/components/cards";
+import { NextUp } from "@/components/next-up";
 import { ObjectPicture } from "@/components/object-picture";
 import { Portrait } from "@/components/portrait";
 import { Spinner, Stage } from "@/components/three";
 import { SubmitForm } from "@/components/forms";
 import { SearchBox } from "@/components/search-box";
-import { ScreenWall, VideoWall } from "@/components/videos";
+import { TopicDock } from "@/components/topic-dock";
+import { ScreenWall, VideoPick, VideoReel, VideoWall } from "@/components/videos";
 import type { Article, ArticleSummary, Policy, Topic, Video } from "@/lib/content/types";
 import { getTopic, TOPICS } from "@/lib/content/topics";
 import { articleHref, asset, formatDate, SITE, SITE_URL, topicHref } from "@/lib/site";
@@ -33,7 +35,7 @@ export function ArticlesView({ articles }: { articles: ArticleSummary[] }) {
   );
 }
 
-export function TopicView({ topic, articles }: { topic: Topic; articles: ArticleSummary[] }) {
+export function TopicView({ topic, articles, videos }: { topic: Topic; articles: ArticleSummary[]; videos: Video[] }) {
   return (
     <>
       <header className="band head-3d" data-topic={topic.slug}>
@@ -46,22 +48,45 @@ export function TopicView({ topic, articles }: { topic: Topic; articles: Article
       <section className="band">
         <ArticleBrowser articles={articles} topic={topic.slug} />
       </section>
+      {videos.length > 0 && (
+        <section className="band night watch">
+          <div className="head">
+            <h2>Watch</h2>
+            <Link href="/watch">All videos</Link>
+          </div>
+          <VideoReel videos={videos} />
+        </section>
+      )}
+      <TopicDock current={topic.slug} title="More topics" />
     </>
   );
 }
 
 const CAUTION: Partial<Record<Topic["slug"], string>> = {
   finance: "This article is general education, not tax, accounting or investment advice. Speak to a qualified professional about your own situation.",
-  markets: "This article is education, not a recommendation to buy, sell or hold anything. Ravi isn't registered with SEBI as an adviser or analyst. Speak to a registered adviser before you invest.",
+  markets:
+    "This article is education, not a recommendation to buy, sell or hold anything. Ravi isn't registered with SEBI as an adviser or analyst. Speak to a registered adviser before you invest.",
 };
 
-export function ArticleView({ article, related }: { article: Article; related: ArticleSummary[] }) {
+/** Cuts an article in two just before its nth heading. Headings are always at the top level of the HTML. */
+function splitAtHeading(html: string, n: number): [string, string?] {
+  let at = -1;
+  for (let i = 0; i < n; i++) at = html.indexOf("<h2", at + 1);
+  return at > 0 ? [html.slice(0, at), html.slice(at)] : [html];
+}
+
+export function ArticleView({ article, related, videos }: { article: Article; related: ArticleSummary[]; videos: Video[] }) {
   const topic = getTopic(article.topic);
   const reader = article.author.kind === "reader";
   const caution = CAUTION[article.topic];
+  const [first, second, ...others] = related;
+  const [video, lastVideo] = [...videos].sort((a, b) => Number(b.topic === article.topic) - Number(a.topic === article.topic));
+  // A pause after the second section, if there are enough of them.
+  const [opening, rest] = splitAtHeading(article.html, 3);
   return (
     <>
       <article>
+        {first && <NextUp next={first} minutes={article.readingMinutes} />}
         <header className="band head-3d article-head" data-topic={article.topic}>
           <div>
             <nav className="crumbs" aria-label="Breadcrumb">
@@ -86,7 +111,22 @@ export function ArticleView({ article, related }: { article: Article; related: A
             {article.sample && <p className="notice">Sample article. It shows the design and will be replaced with {reader ? "a real reader's" : "Ravi's own"} writing.</p>}
             {article.updatedAt && <p className="notice">Updated on {formatDate(article.updatedAt)}.</p>}
             {/* Sanitised in scripts/build-content.mjs, or by the CMS. */}
-            <div className="prose" lang={article.locale} dangerouslySetInnerHTML={{ __html: article.html }} />
+            <div className="prose" lang={article.locale} dangerouslySetInnerHTML={{ __html: opening }} />
+            {rest && (
+              <>
+                <aside className="pause" aria-label="More to explore">
+                  {second && (
+                    <Link className="pause-card" href={articleHref(second)} data-topic={second.topic} data-tilt>
+                      <ObjectPicture topic={second.topic} angle={1} />
+                      <span>Change the subject</span>
+                      <b>{second.title}</b>
+                    </Link>
+                  )}
+                  {video && <VideoPick video={video} />}
+                </aside>
+                <div className="prose" lang={article.locale} dangerouslySetInnerHTML={{ __html: rest }} />
+              </>
+            )}
             {caution && (
               <p className="notice">
                 {caution} <Link href="/disclaimer">Full disclaimer</Link>
@@ -112,17 +152,25 @@ export function ArticleView({ article, related }: { article: Article; related: A
           </div>
         </div>
       </article>
-      <section className="band pale">
+      <section className="band night">
         <div className="head">
-          <h2>Read next</h2>
+          <h2>What next?</h2>
           <Link href="/articles">All articles</Link>
         </div>
+        {first && (
+          <Link className="door" href={articleHref(first)} data-topic={first.topic} data-tilt data-reveal>
+            <span>Read this next</span>
+            <b>{first.title}</b>
+            <span>{first.summary}</span>
+            <ObjectPicture topic={first.topic} />
+          </Link>
+        )}
         <div className="grid">
-          {related.map((a) => (
-            <ArticleCard key={a.slug} article={a} />
-          ))}
+          {(rest ? others : related.slice(1, 3)).map((a) => <ArticleCard key={a.slug} article={a} />)}
+          {lastVideo && <VideoPick video={lastVideo} />}
         </div>
       </section>
+      <TopicDock current={article.topic} />
     </>
   );
 }
@@ -142,6 +190,7 @@ export function WatchView({ videos }: { videos: Video[] }) {
       <section className="band night watch">
         <VideoWall videos={videos} />
       </section>
+      <TopicDock title="Rather read?" />
     </>
   );
 }
@@ -232,8 +281,8 @@ export function AboutView() {
           <div className="copy">
             <h1>About Ravi</h1>
             <p>
-              Ravi Pant is a chartered accountant who has spent over 22 years in finance, audit, fraud investigation and information security. He isn&apos;t currently in practice. He works as a chief financial officer, and here he writes and
-              makes videos about what those years taught him.
+              Ravi Pant is a chartered accountant who has spent over 22 years in finance, audit, fraud investigation and information security. He isn&apos;t currently in practice.
+              He works as a chief financial officer, and here he writes and makes videos about what those years taught him.
             </p>
             <p className="acts">
               <a className="btn light" href={SITE.youtube} rel="me noopener">
@@ -286,7 +335,8 @@ export function AboutView() {
         <div className="prose">
           <h2>What this site isn&apos;t</h2>
           <p>
-            Nothing here is investment, tax or legal advice. Ravi isn&apos;t registered with SEBI, and reading an article doesn&apos;t make you a client. Please read the <Link href="/disclaimer">disclaimer</Link>.
+            Nothing here is investment, tax or legal advice. Ravi isn&apos;t registered with SEBI, and reading an article doesn&apos;t make you a client. Please read the{" "}
+            <Link href="/disclaimer">disclaimer</Link>.
           </p>
         </div>
       </section>
@@ -331,16 +381,16 @@ export function NotFoundView() {
   return (
     <section className="band head-3d lost" data-topic="life">
       <div>
-      <h1>This page isn&apos;t here</h1>
-      <p>It may have moved, or the link may be mistyped.</p>
-      <p className="acts">
-        <Link className="btn light" href="/articles">
-          Browse articles
-        </Link>
-        <Link className="btn ghost" href="/search">
-          Search the site
-        </Link>
-      </p>
+        <h1>This page isn&apos;t here</h1>
+        <p>It may have moved, or the link may be mistyped.</p>
+        <p className="acts">
+          <Link className="btn light" href="/articles">
+            Browse articles
+          </Link>
+          <Link className="btn ghost" href="/search">
+            Search the site
+          </Link>
+        </p>
       </div>
       <Spinner topic="life" priority />
     </section>
