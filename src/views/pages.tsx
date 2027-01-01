@@ -1,0 +1,318 @@
+import Link from "next/link";
+import { Art } from "@/components/art";
+import { ArticleBrowser } from "@/components/article-browser";
+import { Contents, Share } from "@/components/article-tools";
+import { ArticleCard, ReaderCard } from "@/components/cards";
+import { SubmitForm } from "@/components/forms";
+import { SearchBox } from "@/components/search-box";
+import { VideoWall } from "@/components/videos";
+import type { Article, ArticleSummary, Policy, Topic, Video } from "@/lib/content/types";
+import { getTopic, TOPICS } from "@/lib/content/topics";
+import { articleHref, formatDate, SITE, SITE_URL, topicHref } from "@/lib/site";
+
+export function ArticlesView({ articles }: { articles: ArticleSummary[] }) {
+  return (
+    <>
+      <header className="band title">
+        <h1>Articles</h1>
+        <p>Money, markets, security, spirituality and life. Pick a topic or start with the newest.</p>
+      </header>
+      <section className="band tight">
+        <ArticleBrowser articles={articles} />
+      </section>
+    </>
+  );
+}
+
+export function TopicView({ topic, articles }: { topic: Topic; articles: ArticleSummary[] }) {
+  return (
+    <>
+      <header className="band title topic-title" data-topic={topic.slug}>
+        <div>
+          <h1>{topic.name}</h1>
+          <p>{topic.line}</p>
+        </div>
+        <Art topic={topic.slug} />
+      </header>
+      <section className="band">
+        <ArticleBrowser articles={articles} topic={topic.slug} />
+      </section>
+    </>
+  );
+}
+
+const CAUTION: Partial<Record<Topic["slug"], string>> = {
+  finance: "This article is general education, not tax, accounting or investment advice. Speak to a qualified professional about your own situation.",
+  markets: "This article is education, not a recommendation to buy, sell or hold anything. Ravi isn't registered with SEBI as an adviser or analyst. Speak to a registered adviser before you invest.",
+};
+
+export function ArticleView({ article, related }: { article: Article; related: ArticleSummary[] }) {
+  const topic = getTopic(article.topic);
+  const reader = article.author.kind === "reader";
+  const caution = CAUTION[article.topic];
+  return (
+    <>
+      <article>
+        <header className="band article-head" data-topic={article.topic}>
+          <div>
+            <nav className="crumbs" aria-label="Breadcrumb">
+              <Link href={reader ? "/community" : "/articles"}>{reader ? "Written by readers" : "Articles"}</Link>
+              <Link href={topicHref(topic.slug)}>{topic.name}</Link>
+            </nav>
+            <h1 lang={article.locale}>{article.title}</h1>
+            <p className="dek" lang={article.locale}>
+              {article.summary}
+            </p>
+            <p className="meta">
+              <span>By {article.author.name}</span>
+              <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+              <span>{article.readingMinutes} min read</span>
+            </p>
+          </div>
+          <Art topic={article.topic} />
+        </header>
+        <div className="band reading">
+          {article.headings.length > 1 && <Contents headings={article.headings} />}
+          <div className="main">
+            {article.sample && <p className="notice">Sample article. It shows the design and will be replaced with {reader ? "a real reader's" : "Ravi's own"} writing.</p>}
+            {article.updatedAt && <p className="notice">Updated on {formatDate(article.updatedAt)}.</p>}
+            {/* Sanitised in scripts/build-content.mjs, or by the CMS. */}
+            <div className="prose" lang={article.locale} dangerouslySetInnerHTML={{ __html: article.html }} />
+            {caution && (
+              <p className="notice">
+                {caution} <Link href="/disclaimer">Full disclaimer</Link>
+              </p>
+            )}
+            <Share title={article.title} url={`${SITE_URL}${articleHref(article)}`} />
+            <div className="writer-box">
+              <b>{article.author.name}</b>
+              {reader ? (
+                <p>
+                  {article.author.bio ?? "A reader of this site."} <Link href="/submit">Write your own article</Link>
+                </p>
+              ) : (
+                <p>
+                  Chartered accountant, certified fraud examiner and ISO 27001 lead auditor. <Link href="/about">More about Ravi</Link>
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+      <section className="band pale">
+        <div className="head">
+          <h2>Read next</h2>
+          <Link href="/articles">All articles</Link>
+        </div>
+        <div className="grid">
+          {related.map((a) => (
+            <ArticleCard key={a.slug} article={a} />
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function WatchView({ videos }: { videos: Video[] }) {
+  return (
+    <section className="band ink watch title">
+      <h1>Watch</h1>
+      <p>
+        Picked from Ravi&apos;s two YouTube channels: <a href={SITE.youtube}>finance, security and markets</a>, and <a href={SITE.youtubeSpiritual}>spiritual life</a>.
+      </p>
+      <VideoWall videos={videos} />
+    </section>
+  );
+}
+
+const STEPS = [
+  ["You send it", "Write in the form, or paste a finished draft."],
+  ["You confirm your email", "This keeps out spam. Your address is never shown."],
+  ["An editor reads it", "They approve it, suggest changes, or decline with a reason."],
+  ["It goes live with your name", "You can ask us to change or remove it later."],
+] as const;
+
+export function CommunityView({ articles }: { articles: ArticleSummary[] }) {
+  return (
+    <>
+      <header className="band title teal">
+        <h1>Written by readers</h1>
+        <p>Your experience could save someone else the trouble. An editor reads every article before it&apos;s published.</p>
+        <Link className="btn light" href="/submit">
+          Write an article
+        </Link>
+      </header>
+      <section className="band">
+        <div className="letters">
+          {articles.map((a) => (
+            <ReaderCard key={a.slug} article={a} />
+          ))}
+        </div>
+        {articles.some((a) => a.sample) && <p className="small">These two are samples, until the first reader articles arrive.</p>}
+      </section>
+      <section className="band sun">
+        <h2>What happens to your article</h2>
+        <ol className="steps">
+          {STEPS.map(([title, text]) => (
+            <li key={title} data-reveal>
+              <b>{title}</b>
+              {text}
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
+  );
+}
+
+export function SubmitView() {
+  return (
+    <>
+      <header className="band title">
+        <h1>Write an article</h1>
+        <p>
+          Tell it the way you&apos;d tell a friend. Read the <Link href="/contributors">contributor guidelines</Link> if you&apos;d like to know what we look for.
+        </p>
+      </header>
+      <section className="band tight">
+        <SubmitForm />
+      </section>
+    </>
+  );
+}
+
+/** From Ravi's own LinkedIn profile. Ask him before changing any of it. */
+const CREDENTIALS = [
+  ["Chartered Accountant", "Institute of Chartered Accountants of India. Not currently in practice."],
+  ["Certified Fraud Examiner", "Forensic accounting and fraud investigation."],
+  ["ISO/IEC 27001:2022 Lead Auditor", "Audits of information security management."],
+  ["DISA, ICAI", "Information systems audit."],
+  ["Independent Directors Databank", "Listed with the Indian Institute of Corporate Affairs."],
+  ["Yoga Siromani", "Certified in yoga."],
+] as const;
+
+const PATH = [
+  ["2010 to 2022", "Chief Operating Officer, SPICS, Dehradun", "Led audits, due diligence, forensic accounting and fraud investigations, mostly for banks and insurers."],
+  ["2022 to now", "Chief Financial Officer, TehriHills Consulting", "Looks after finance, and the information security, risk and compliance work that protects it."],
+] as const;
+
+export function AboutView() {
+  return (
+    <>
+      <header className="band title about">
+        <div>
+          <h1>About Ravi</h1>
+          <p>
+            Ravi Pant is a chartered accountant who has spent over 22 years in finance, audit, fraud investigation and information security. He isn&apos;t currently in practice. He works as a chief financial officer, and here he writes and makes
+            videos about what those years taught him.
+          </p>
+          <p className="acts">
+            <a className="btn" href={SITE.youtube} rel="me noopener">
+              YouTube channel
+            </a>
+            <a className="btn quiet" href={SITE.linkedin} rel="me noopener">
+              LinkedIn
+            </a>
+          </p>
+        </div>
+        <figure>
+          <Art topic="life" />
+          <figcaption>Ravi&apos;s photo will go here.</figcaption>
+        </figure>
+      </header>
+      <section className="band ink">
+        <h2>The road so far</h2>
+        <div className="path">
+          {PATH.map(([when, role, text]) => (
+            <div key={when} data-reveal>
+              <b>{when}</b>
+              <h3>{role}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="band">
+        <h2>Qualifications</h2>
+        <dl className="creds">
+          {CREDENTIALS.map(([name, text]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="band sun">
+        <h2>What he writes about</h2>
+        <ul className="subjects">
+          {TOPICS.map((t) => (
+            <li key={t.slug}>
+              <Link href={topicHref(t.slug)}>{t.name}</Link>
+              <span>{t.line}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="band">
+        <div className="prose">
+          <h2>What this site isn&apos;t</h2>
+          <p>
+            Nothing here is investment, tax or legal advice. Ravi isn&apos;t registered with SEBI, and reading an article doesn&apos;t make you a client. Please read the <Link href="/disclaimer">disclaimer</Link>.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function SearchView() {
+  return (
+    <section className="band title search-page">
+      <h1>Search</h1>
+      <SearchBox id="page-search" />
+    </section>
+  );
+}
+
+export function PolicyView({ policy, all }: { policy: Policy; all: Policy[] }) {
+  return (
+    <>
+      <header className="band title">
+        <h1>{policy.title}</h1>
+        <p>
+          Draft for legal review before launch. Last changed on <time dateTime={policy.updatedAt}>{formatDate(policy.updatedAt)}</time>.
+        </p>
+      </header>
+      <div className="band tight reading">
+        <nav className="contents" aria-label="Policies">
+          <b>Policies</b>
+          {all.map((p) => (
+            <Link key={p.slug} href={`/${p.slug}`} aria-current={p.slug === policy.slug ? "page" : undefined}>
+              {p.title}
+            </Link>
+          ))}
+        </nav>
+        <div className="prose main" dangerouslySetInnerHTML={{ __html: policy.html }} />
+      </div>
+    </>
+  );
+}
+
+export function NotFoundView() {
+  return (
+    <section className="band title lost">
+      <h1>This part of the canvas is blank</h1>
+      <p>The page may have moved, or the link may be mistyped.</p>
+      <p className="acts">
+        <Link className="btn" href="/articles">
+          Browse articles
+        </Link>
+        <Link className="btn quiet" href="/search">
+          Search the site
+        </Link>
+      </p>
+    </section>
+  );
+}
