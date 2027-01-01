@@ -10,18 +10,21 @@ How the CMS, database, reader forms and hosting work. Read this before changing 
 | CMS at `/admin` (articles, videos, authors, images, legal pages, people, activity log) | Built, tested on a local Postgres |
 | Reader submissions and newsletter signup | Built and tested. Closed on the live site until email and the spam check are set up |
 | Front end reading from the CMS | Joined, and tested on a local production build |
-| Supabase, Vercel, Cloudflare, Resend | No accounts connected yet. Nothing is hosted |
+| Supabase | Free project `canvas-by-ravi` created in Mumbai. Empty: no tables, no image storage, not connected to the site |
+| Vercel, Cloudflare, Resend | Left until the owners want to deploy. Vercel builds branches by itself, and its builds of this branch fail for an unknown reason |
 
-**Paused on 1 January 2027.** The owners want the front end settled first. Nothing was created in Supabase or Vercel.
+**Paused on 1 January 2027.** The owners want the front end settled first.
 
-Where the work stopped: two-step login is written (`src/lib/server/two-step.ts`, `src/cms/`), and its login rules pass their tests.
-Still to do for it:
+Where the work stopped: two-step login (`src/lib/server/two-step.ts`, `src/cms/`) works in a browser on a local production build.
+Tried there: creating the first account, turning it on, logging in with a code and with a recovery code, a used recovery code
+and a missing code being refused, turning it off, and an admin turning it off for someone else. Still to do:
 
-- Try the new login page and the setup section on the account page in a browser. Neither has been opened yet.
-- Test turning it on and off, recovery codes, an admin turning it off for a lost phone, and a password reset by email.
-- Then start on the encrypted nightly backup, which has not been begun.
+- Test a password reset by email from the link to the next login. Only the "forgot password" page was tried, and no email was sent.
+- Start on the encrypted nightly backup, which has not been begun.
+- Connect the Supabase project and create its tables and image storage.
+- Before the first deployment, read Vercel's build log. The same build passes with Vercel's own tool on Node 22 and 26, so the cause is probably in the Vercel project's settings.
 
-On the live site, a person's role counts only after they turn on two-step login. Until then they can see only their own account.
+On the live site, a person's role counts only after they turn on two-step login. Until then they see their own account and what the public can see.
 This also applies to `npm start` on your computer, but not to `npm run dev`.
 
 ## Technology
@@ -132,7 +135,7 @@ After adding a Payload plugin or editor feature, also run `npm run generate:impo
 
 ## Going live
 
-1. **Supabase:** create a free project in Mumbai. The older, empty `CanvasByRaviPant` project in Sydney is not used. Then create a **public** bucket called `media`. Copy the transaction pooler URL
+1. **Supabase:** use the free `canvas-by-ravi` project in Mumbai. The older, empty `CanvasByRaviPant` project in Sydney is not used. Then create a **public** bucket called `media`. Copy the transaction pooler URL
    (port 6543) to `DATABASE_URL`, the session pooler URL (port 5432) to `DATABASE_MIGRATION_URL`, and the certificate to
    `DATABASE_CA_CERT`. Allow `PUT` from the site's address in the bucket's CORS settings, for large images.
 2. **Vercel:** import the GitHub repository on the Hobby plan and add the variables in `.env.example`, including
@@ -145,7 +148,7 @@ Keys go straight into Vercel. Never put them in chat, in an issue or in this rep
 
 ## Next steps
 
-1. Create the Supabase project, then the Vercel project.
+1. Set up the Supabase project, then the Vercel project.
 2. Set up encrypted nightly backups. **Do this before launch.**
 3. Finish testing two-step login. **Do this before launch.** See where the work stopped, above.
 4. Add an unsubscribe link before the first newsletter goes out. Nothing sends newsletters yet.
