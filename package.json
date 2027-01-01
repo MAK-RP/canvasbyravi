@@ -16,7 +16,7 @@
     "pretypecheck": "npm run content",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
-    "test": "playwright test",
+    "test:e2e": "playwright test",
     "preview:single": "npm run content && node scripts/build-preview.mjs"
   },
   "dependencies": {
