@@ -34,7 +34,8 @@ import { siteUrl } from './lib/server/env'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const production = process.env.NODE_ENV === 'production'
 
-if (production && (process.env.PAYLOAD_SECRET ?? '').length < 32) {
+// Without a database the site runs on its sample files, and nobody can sign in, so no secret is needed.
+if (production && process.env.DATABASE_URL && (process.env.PAYLOAD_SECRET ?? '').length < 32) {
   throw new Error('Set PAYLOAD_SECRET to at least 32 random characters.')
 }
 

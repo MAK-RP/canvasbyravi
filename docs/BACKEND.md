@@ -137,7 +137,7 @@ After adding a Payload plugin or editor feature, also run `npm run generate:impo
    `DATABASE_CA_CERT`. Allow `PUT` from the site's address in the bucket's CORS settings, for large images.
 2. **Vercel:** import the GitHub repository on the Hobby plan and add the variables in `.env.example`, including
    `NEXT_PUBLIC_SITE_URL`. Each deploy runs `vercel-build`,
-   which updates the database first. Give preview deployments their own database, or they will update the live one.
+   which updates the database first. Without `DATABASE_URL`, the site still deploys with its sample content and no CMS. Give preview deployments their own database, or they will update the live one.
 3. **First account:** open `/admin` and register with an email from `ADMIN_EMAILS`.
 4. **Cloudflare Turnstile and Resend:** add their keys. Resend needs a domain before it can email readers.
 
