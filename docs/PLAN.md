@@ -14,7 +14,11 @@ A public website where Ravi Pant publishes articles and selected videos, and whe
 
 ## Design idea
 
-The home page opens as a blank canvas. A sun rises on it in brush strokes, and visitors can paint over it. Each topic has its own colour and illustration, used everywhere that topic appears. The same sun sets in the footer. Home is lively, and article pages are calm.
+Each topic has its own 3D object and its own deep colour: coins on green for finance, a candlestick chart on blue for markets, a padlock on wine red for information security, a lotus lamp on purple for spirituality, and a compass on rust for life lessons. On the home page all five circle Ravi's photo, then come forward one at a time as you scroll.
+
+The owners rejected an earlier painted design. "Canvas" is only the name: don't use paint, brushes or a literal canvas in pictures or wording.
+
+Lively tops and transitions, still text. Every article offers other things to read, both partway through and at the end.
 
 | Topic | Colour |
 |---|---|

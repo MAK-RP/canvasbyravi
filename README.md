@@ -2,7 +2,7 @@
 
 The blog and video website of CA Ravi Pant, covering finance, share markets, information security, spirituality and life lessons. Readers can send in their own articles, which are published only after an admin approves them.
 
-**Status:** the front end and CMS are built and work together locally. The site is not hosted yet, and shows sample articles and videos. See [docs/PROGRESS.md](docs/PROGRESS.md).
+**Status:** the front end and CMS are built and work together locally. The site is not hosted yet, and shows sample articles. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Read these first
 

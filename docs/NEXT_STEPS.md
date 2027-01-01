@@ -2,7 +2,7 @@
 
 ## Build, in order
 
-The front end comes first. Steps 1 and 2 are paused until the owners approve it.
+The front end comes first. Steps 1 and 2 are paused until the owners approve it. Hosting and the CMS wait until the owners ask for them.
 
 1. Create the free Supabase project and its image storage. See `docs/BACKEND.md`.
 2. Add encrypted backups, and finish testing two-step login for admins.
@@ -15,8 +15,7 @@ The front end comes first. Steps 1 and 2 are paused until the owners approve it.
 
 ## Needed from the owners
 
-- A yes, or changes, to the suggested YouTube videos in `content/videos.json`
-- Photos of Ravi
+- A larger photo of Ravi, and a yes or no to the company logo on his shirt
 - Approval of the design, the home page statement and the About page
 - The first real articles, even as rough notes
 - Free accounts for Vercel (hosting), Cloudflare (spam check) and Resend (email)

@@ -11,6 +11,8 @@ src/app/forms/            Endpoints that the two public forms send to
 src/app/og/               Draws the picture shown when a page is shared
 src/views/                What each page looks like
 src/components/           Shared pieces
+src/three/                The 3D objects and scenes
+public/objects/           Still pictures of the 3D objects
 src/lib/content/          The content contract: types, topics and read functions
 src/lib/forms.ts          Form rules, used by both the browser and the server
 src/styles/site.css       All styles, with the colours and fonts at the top
@@ -21,7 +23,7 @@ e2e/                      Browser tests
 
 | Address | Page |
 |---|---|
-| `/` | Opening canvas, latest articles, topics, videos, Ravi, readers, newsletter |
+| `/` | Opening scene, five topics, marquee, latest articles, videos, Ravi, readers, newsletter |
 | `/articles`, `/articles/<slug>` | Articles by Ravi and the team |
 | `/topics/<topic>` | Everything on one topic |
 | `/watch` | Videos, by length |
@@ -59,16 +61,40 @@ Optional: `featured: true`, `draft: true`, `updatedAt`, `locale: hi`, and `sampl
 
 ### Add a video
 
-Add an entry to `content/videos.json`. `youtubeId` is the 11 characters after `v=` or `/shorts/`. Set `sample` to `false`. Fill in `publishedAt` when you can, because search engines need it. `seconds` is optional.
+Add an entry to `content/videos.json`. `youtubeId` is the 11 characters after `v=` or `/shorts/`. Set `sample` to `false`. Fill in `publishedAt` when you can, because search engines need it. `seconds` is optional. `still` is the picture shown before someone presses play, saved in `public/videos`.
+
+## 3D
+
+| File | What it does |
+|---|---|
+| `src/three/objects.ts` | Builds the five objects in code. There are no model files to download. |
+| `src/three/studio.ts` | Renderer, lights, reflections and camera, shared by every scene |
+| `src/three/orbit.ts` | The big scene on Home and About |
+| `src/three/single.ts` | One object that turns and can be dragged, at the top of article and topic pages |
+| `src/three/speed.ts` | Lowers the resolution, then stops the 3D, when frames are slow |
+| `src/components/three.tsx` | Decides whether to start 3D, and downloads it once the page is readable |
+
+Every 3D object has still pictures in `public/objects`. They show first, and they stay for visitors who prefer less motion, are saving data, or have no graphics chip. After changing an object, run `npm run objects` to redraw them and the share image pictures in `src/lib/share`.
+
+Because of that check, headless browsers without a graphics chip show the still pictures. To photograph the 3D version there, override what WebGL reports as the renderer name.
 
 ## Motion
 
-Everything is in `src/components/motion.tsx`, apart from the opening canvas.
+Most of it is CSS 3D, driven by attributes that `src/components/motion.tsx` looks for.
 
-- `data-reveal` makes an element rise into place once.
-- `data-scene` gives an element the CSS value `--p`, from 0 to 1, as it moves up the screen. The topic pictures, the statement and the footer sun are all drawn from `--p`. Use `pinned` for the stacked topic sheets, `middle` for a normal section, and `end` for the footer.
+- `data-reveal` makes an element swing up into place once.
+- `data-scene` gives an element the CSS value `--p`, from 0 to 1, as it moves up the screen.
+- `data-tilt` leans an element towards the pointer.
+- `data-run` speeds a marquee up with scrolling.
 
-With reduced motion, `--p` stays at its default of 1, so every picture is complete.
+With reduced motion, everything is visible and still.
+
+## Keeping readers reading
+
+- `next-up.tsx`: a small bar with the time left and the next article. It appears about a third of the way in, can be closed, and leaves at the end.
+- In the article, before the third section: one article on another topic and one video. Articles with fewer than three sections skip this.
+- After the article: one large "Read this next", two more articles and a second video.
+- `topic-dock.tsx`: all five topics, at the end of article, topic and Watch pages.
 
 ## Search engines
 
