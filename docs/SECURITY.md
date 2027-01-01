@@ -16,7 +16,7 @@
 | Gap | Plan |
 |---|---|
 | The policy allows inline scripts, because Next.js puts them in static pages | Accepted for now. Removing it would mean building every page on each visit. Review before launch. |
-| Admins sign in with a password only | Add two-step login before launch |
+| Two-step login for admins is written but not fully tested | Finish it before launch. See `docs/BACKEND.md` |
 | The free database plan has no backups | Add an encrypted nightly copy before launch |
 | `main` isn't protected, and secret scanning may be off | A repository admin turns these on in GitHub settings |
 | Policies name no grievance officer, contact address or retention periods | The owners supply them, and a lawyer reviews |

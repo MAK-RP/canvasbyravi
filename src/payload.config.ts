@@ -34,7 +34,8 @@ import { siteUrl } from './lib/server/env'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const production = process.env.NODE_ENV === 'production'
 
-if (production && (process.env.PAYLOAD_SECRET ?? '').length < 32) {
+// Without a database the site runs on its sample files, and nobody can sign in, so no secret is needed.
+if (production && process.env.DATABASE_URL && (process.env.PAYLOAD_SECRET ?? '').length < 32) {
   throw new Error('Set PAYLOAD_SECRET to at least 32 random characters.')
 }
 
@@ -51,6 +52,7 @@ export default buildConfig({
     importMap: { baseDir: dirname },
     // The default asks gravatar.com for pictures, which shares staff email hashes with it.
     avatar: 'default',
+    components: { views: { login: { Component: '/cms/login-page#LoginPage' } } },
     meta: { titleSuffix: ' | Canvas by Ravi' },
   },
   collections: [Articles, Videos, Authors, Media, Submissions, Subscribers, Policies, Users, AuditLog],

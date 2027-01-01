@@ -2,8 +2,10 @@ import type { Access, FieldAccess } from 'payload'
 
 type Role = 'admin' | 'editor' | 'reviewer'
 
+/** On the live site a role counts only once the person has turned on two-step login. */
 const hasRole = (user: unknown, roles: Role[]): boolean => {
-  const role = (user as { role?: Role } | null)?.role
+  const { role, twoStepOn } = (user ?? {}) as { role?: Role; twoStepOn?: boolean | null }
+  if (process.env.NODE_ENV === 'production' && !twoStepOn) return false
   return role !== undefined && roles.includes(role)
 }
 

@@ -348,6 +348,19 @@ export interface Policy {
  */
 export interface User {
   id: number;
+  twoStepOn?: boolean | null;
+  twoStepSecret?: string | null;
+  twoStepPending?: string | null;
+  twoStepLastSlot?: number | null;
+  twoStepRecovery?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   name: string;
   role: 'admin' | 'editor' | 'reviewer';
   updatedAt: string;
@@ -730,6 +743,11 @@ export interface PoliciesSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  twoStepOn?: T;
+  twoStepSecret?: T;
+  twoStepPending?: T;
+  twoStepLastSlot?: T;
+  twoStepRecovery?: T;
   name?: T;
   role?: T;
   updatedAt?: T;

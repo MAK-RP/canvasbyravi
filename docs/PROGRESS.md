@@ -30,7 +30,7 @@ Last updated: 1 January 2027
 
 ## Test results, 1 January 2027
 
-- CMS tests: 19 passed on a local database.
+- CMS tests: 21 passed on a local database.
 - Publishing, editing and unpublishing an article in the CMS changed the pages, search, sitemap and feed straight away, on a local production build.
 - Browser tests: 45 passed. One is phone-only, so desktop skips it.
 - They cover 16 pages in both sizes for accessibility (WCAG 2.2 AA automatic checks), script errors and sideways scrolling, plus links, search, forms and the 404 page.

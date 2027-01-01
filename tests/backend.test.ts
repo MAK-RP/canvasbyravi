@@ -208,3 +208,30 @@ it('keeps an activity log', async () => {
   const { docs } = await payload.find({ collection: 'audit-log', pagination: false })
   expect(docs.map((d) => d.action)).toEqual(expect.arrayContaining(['publish', 'status: approved']))
 })
+
+describe('two-step login', () => {
+  const login = async (password: string, code?: string) => {
+    const { createLocalReq } = await import('payload')
+    const req = await createLocalReq({}, payload)
+    req.data = { code }
+    return payload.login({ collection: 'users', data: { email: 'editor@example.com', password }, req })
+  }
+  const right = 'correct horse battery'
+
+  it('asks for a code only once it is on, and takes each code once', async () => {
+    const { Secret, TOTP } = await import('otpauth')
+    expect((await login(right)).token).toBeTruthy()
+    const secret = new Secret({ size: 20 })
+    await payload.db.updateOne({ collection: 'users', id: users.editor.id, data: { twoStepOn: true, twoStepSecret: payload.encrypt(secret.base32) } })
+    const code = new TOTP({ secret }).generate()
+    await expect(login(right)).rejects.toThrow()
+    await expect(login('wrong password', code)).rejects.toThrow()
+    expect((await login(right, code)).token).toBeTruthy()
+    await expect(login(right, code)).rejects.toThrow()
+  })
+  it('keeps the secret out of every answer, and out of reach of edits', async () => {
+    const doc = await payload.update({ collection: 'users', id: users.editor.id, data: { twoStepOn: false, twoStepSecret: 'x' }, ...as('editor') })
+    expect(doc.twoStepOn).toBe(true)
+    expect(JSON.stringify(doc)).not.toMatch(/twoStep(Secret|Recovery|Pending)/)
+  })
+})

@@ -2,8 +2,10 @@
 
 ## Build, in order
 
+The front end comes first. Steps 1 and 2 are paused until the owners approve it.
+
 1. Create the free Supabase project and its image storage. See `docs/BACKEND.md`.
-2. Add encrypted backups and two-step login for admins.
+2. Add encrypted backups, and finish testing two-step login for admins.
 3. Put the site on a private test address.
 4. Replace the sample articles with real ones, and add publishing dates to the videos.
 5. Test both forms from start to finish, with real emails.
