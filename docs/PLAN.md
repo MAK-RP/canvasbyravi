@@ -29,10 +29,10 @@ The home page opens as a blank canvas. A sun rises on it in brush strokes, and v
 | Need | Choice |
 |---|---|
 | Website | Next.js 16 and TypeScript |
-| Hosting | Cloudflare, if its free plan can run the CMS. Otherwise Vercel's free plan. The backend work is testing this. |
+| Hosting | Vercel's free plan. Cloudflare's free plan was tested and is too small for the CMS. See `docs/BACKEND.md`. |
 | CMS | Payload, inside the same app at `/admin` |
 | Database and images | Supabase |
-| Domain, firewall, spam checks | Cloudflare |
+| Domain and spam check | Cloudflare |
 | Motion | Hand-written CSS, SVG and canvas |
 
 ## Decisions

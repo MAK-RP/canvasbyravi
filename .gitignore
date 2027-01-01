@@ -1,11 +1,25 @@
+# dependencies
 node_modules/
+# next.js / build
 .next/
-dist/
+out/
 next-env.d.ts
 *.tsbuildinfo
-.env*
+# env and secrets
+.env
+.env.*
 !.env.example
-/src/generated/
+*.pem
+*.key
+# local uploads and test output
+/media/
+/coverage/
 /test-results/
 /playwright-report/
+# tools
+.vercel
 .DS_Store
+npm-debug.log*
+# generated from /content
+/src/generated/
+/dist/

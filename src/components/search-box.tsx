@@ -4,12 +4,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { SearchEntry } from "@/lib/content/types";
 import { getTopic, TOPICS } from "@/lib/content/topics";
+import { loadSearchIndex } from "@/lib/search-index";
 import { topicHref } from "@/lib/site";
 
 const KIND = { article: "Article", reader: "Reader article", video: "Video" };
-
-/** The index is only downloaded when someone starts a search. */
-const loadIndex = () => import("@/generated/search.json").then((m) => m.default as SearchEntry[]);
 
 function find(index: SearchEntry[], query: string) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -27,7 +25,7 @@ export function SearchBox({ id, autoFocus, onPick }: { id: string; autoFocus?: b
 
   useEffect(() => {
     let live = true;
-    loadIndex().then((data) => live && setIndex(data));
+    loadSearchIndex().then((data) => live && setIndex(data));
     if (autoFocus) input.current?.focus();
     return () => {
       live = false;

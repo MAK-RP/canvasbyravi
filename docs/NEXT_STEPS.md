@@ -2,8 +2,8 @@
 
 ## Build, in order
 
-1. Merge the backend and front end branches, and point `src/lib/content/index.ts` at the CMS.
-2. Keep the Content Security Policy from `next.config.ts` on public pages when merging.
+1. Create the free Supabase project and its image storage. See `docs/BACKEND.md`.
+2. Add encrypted backups and two-step login for admins.
 3. Put the site on a private test address.
 4. Replace the sample articles with real ones, and add publishing dates to the videos.
 5. Test both forms from start to finish, with real emails.
@@ -17,7 +17,7 @@
 - Photos of Ravi
 - Approval of the design, the home page statement and the About page
 - The first real articles, even as rough notes
-- Free accounts for Cloudflare and email sending, and Vercel if it is needed
+- Free accounts for Vercel (hosting), Cloudflare (spam check) and Resend (email)
 - Name and contact address of the grievance officer
 - A lawyer's review of the six policies, and Ravi's check of the About page against ICAI's rules
 - In GitHub settings: protect `main`, and turn on secret scanning

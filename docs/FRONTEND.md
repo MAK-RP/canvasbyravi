@@ -35,7 +35,7 @@ e2e/                      Browser tests
 
 `content/*.md` → `npm run content` → `src/generated/content.json` → `src/lib/content/index.ts` → page → view
 
-The step in the middle is the only one that changes when the CMS takes over. Its functions are already `async`, and the types are in `src/lib/content/types.ts`.
+That is the path for samples. Anything published in the CMS comes in at `src/lib/content/index.ts` instead and takes over. See `docs/BACKEND.md`.
 
 ### Add an article by hand
 

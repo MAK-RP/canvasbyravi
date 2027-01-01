@@ -2,7 +2,7 @@
 
 The blog and video website of CA Ravi Pant, covering finance, share markets, information security, spirituality and life lessons. Readers can send in their own articles, which are published only after an admin approves them.
 
-**Status:** the front end is built and shows sample articles and videos. See [docs/PROGRESS.md](docs/PROGRESS.md).
+**Status:** the front end and CMS are built and work together locally. The site is not hosted yet, and shows sample articles and videos. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Read these first
 
@@ -14,8 +14,7 @@ The blog and video website of CA Ravi Pant, covering finance, share markets, inf
 | [docs/FRONTEND.md](docs/FRONTEND.md) | How the pages, design, motion and content fit together |
 | [docs/SECURITY.md](docs/SECURITY.md) | Security and privacy measures, and the known gaps |
 | [AGENTS.md](AGENTS.md) | Short rules for an AI assistant working in this repository |
-
-`docs/BACKEND.md` covers the CMS and database. It arrives with the backend branch.
+| [docs/BACKEND.md](docs/BACKEND.md) | The CMS, database, reader forms, hosting and free plan limits |
 
 ## Run it
 
@@ -23,7 +22,7 @@ You need Node.js 22 or newer.
 
 ```sh
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:3000, with sample content and no CMS
 ```
 
 | Command | What it does |
