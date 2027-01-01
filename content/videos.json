@@ -1,0 +1,82 @@
+[
+  {
+    "id": "balance-sheet-60",
+    "title": "The balance sheet in 60 seconds",
+    "youtubeId": null,
+    "topic": "finance",
+    "format": "short",
+    "seconds": 60,
+    "featured": true,
+    "sample": true
+  },
+  {
+    "id": "fraud-call",
+    "title": "Listen to how a fraud call really works",
+    "youtubeId": null,
+    "topic": "security",
+    "format": "short",
+    "seconds": 52,
+    "featured": true,
+    "sample": true
+  },
+  {
+    "id": "first-job-money",
+    "title": "Your first salary: an honest conversation",
+    "youtubeId": null,
+    "topic": "finance",
+    "format": "long",
+    "seconds": 1485,
+    "featured": true,
+    "sample": true
+  },
+  {
+    "id": "market-panic",
+    "title": "Why we panic when the market falls",
+    "youtubeId": null,
+    "topic": "markets",
+    "format": "long",
+    "seconds": 1932,
+    "featured": true,
+    "sample": true
+  },
+  {
+    "id": "one-breath",
+    "title": "One breath before you reply",
+    "youtubeId": null,
+    "topic": "spirituality",
+    "format": "short",
+    "seconds": 44,
+    "featured": true,
+    "sample": true
+  },
+  {
+    "id": "failing-well",
+    "title": "Failing an exam, and what came after",
+    "youtubeId": null,
+    "topic": "life",
+    "format": "long",
+    "seconds": 1120,
+    "featured": true,
+    "sample": true
+  },
+  {
+    "id": "upi-safety",
+    "title": "Three UPI habits worth keeping",
+    "youtubeId": null,
+    "topic": "security",
+    "format": "short",
+    "seconds": 58,
+    "featured": false,
+    "sample": true
+  },
+  {
+    "id": "gita-at-work",
+    "title": "Doing the work without chasing the result",
+    "youtubeId": null,
+    "topic": "spirituality",
+    "format": "long",
+    "seconds": 1675,
+    "featured": false,
+    "sample": true
+  }
+]
