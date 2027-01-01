@@ -35,7 +35,7 @@ test("every internal link leads somewhere", async ({ request, page }) => {
 test("unknown addresses show our own 404", async ({ page }) => {
   const response = await page.goto("/nothing/here");
   expect(response?.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This part of the canvas is blank");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page isn't here");
   await expect(page.getByRole("banner")).toBeVisible();
 });
 
@@ -64,7 +64,7 @@ test("nothing is requested from YouTube before play", async ({ page }) => {
   await page.goto("/watch", { waitUntil: "networkidle" });
   expect(outside).toEqual([]);
   await page.route("https://www.youtube-nocookie.com/**", (route) => route.fulfill({ body: "player" }));
-  await page.getByRole("button", { name: /bamboo tree/ }).click();
+  await page.getByRole("button", { name: /Falling Behind/ }).click();
   await expect(page.getByRole("dialog").locator("iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/O2atm3yDOxU/);
   await expect.poll(() => outside.length).toBeGreaterThan(0);
 });
@@ -80,4 +80,20 @@ test("menu opens on a phone", async ({ page, isMobile }) => {
   await page.getByRole("button", { name: "Menu" }).click();
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About" }).click();
   await expect(page).toHaveURL("/about");
+});
+
+test("an article offers more to read, during and after", async ({ page }) => {
+  await page.goto("/articles/the-otp-you-should-never-read-aloud");
+  const bar = page.getByRole("complementary", { name: "Next article" });
+  await expect(bar).toBeHidden();
+  await page.getByRole("heading", { name: "What to do in the moment" }).scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 300);
+  await expect(bar.getByRole("link")).toBeVisible();
+  await bar.getByRole("button", { name: "Hide this bar" }).click();
+  await expect(bar).toBeHidden();
+  await expect(page.getByRole("complementary", { name: "More to explore" }).getByRole("link")).toHaveCount(1);
+  await expect(page.getByRole("navigation", { name: "Topics" }).getByRole("link")).toHaveCount(5);
+  await page.getByRole("link", { name: /Read this next/ }).click();
+  await expect(page).not.toHaveURL(/the-otp/);
+  await expect(page.locator("h1")).toBeVisible();
 });
