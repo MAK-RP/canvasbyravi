@@ -24,6 +24,7 @@
     "prebuild": "npm run content",
     "pretypecheck": "npm run content",
     "test:e2e": "playwright test",
+    "objects": "node scripts/render-objects.mjs",
     "preview:single": "npm run content && node scripts/build-preview.mjs"
   },
   "dependencies": {
@@ -41,7 +42,7 @@
     "react-dom": "19.2.9",
     "server-only": "0.0.1",
     "sharp": "0.35.6",
-    "three": "^0.188.0",
+    "three": "0.188.0",
     "uqr": "0.1.3",
     "zod": "4.6.7"
   },
@@ -51,7 +52,7 @@
     "@types/node": "22.19.9",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "@types/three": "^0.188.0",
+    "@types/three": "0.188.0",
     "esbuild": "0.28.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",

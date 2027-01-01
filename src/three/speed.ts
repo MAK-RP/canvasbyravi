@@ -2,6 +2,8 @@
  * Watches how long frames take. Slow devices first get a smaller picture, and then, if that
  * isn't enough, the 3D stops. Phones and old laptops should never pay for decoration.
  */
+const SKIP = 3;
+
 export function watchSpeed() {
   let last = 0;
   let count = 0;
@@ -10,13 +12,16 @@ export function watchSpeed() {
   const check = (now: number): "ok" | "lower" | "stop" => {
     const gap = now - last;
     last = now;
-    if (gap > 1000 || gap <= 0) return "ok";
+    if (gap <= 0 || gap > 5000) return "ok";
     count++;
-    if (count > 5) total += gap;
-    if (count < 45) return "ok";
-    const average = total / (count - 5);
+    // The first frames are always slow, while pictures load.
+    if (count > SKIP) total += gap;
+    // Very slow devices don't get to finish the full count: two seconds of waiting is enough to know.
+    if (count < 45 && total < 2000) return "ok";
+    const average = total / (count - SKIP);
     count = total = 0;
     if (average < 30) return "ok";
+    if (average > 120) return "stop";
     strikes++;
     return strikes === 1 ? "lower" : average > 45 ? "stop" : "ok";
   };

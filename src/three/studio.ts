@@ -9,6 +9,8 @@ export const UNITS_HIGH = 2 * DISTANCE * Math.tan((FOV * Math.PI) / 360);
 
 export function makeStudio(canvas: HTMLCanvasElement, options: { preserveDrawingBuffer?: boolean } = {}) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance", ...options });
+  // Checking for shader errors makes the browser wait for the graphics chip.
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.98;
   const scene = new Scene();

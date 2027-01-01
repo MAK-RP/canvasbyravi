@@ -269,4 +269,4 @@ export function makeThing(topic: TopicSlug): Thing {
 
 /** Gold dust that drifts through a scene. */
 export const beadGeometry = () => new SphereGeometry(1, 16, 12);
-export const beadMaterials = () => [metal("#ffc04a"), gloss("#ff8a5c"), gloss("#fff3dc")];
+export const beadMaterials = () => [metal("#ffc04a"), metal("#d9843a")];

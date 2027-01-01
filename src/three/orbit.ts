@@ -41,11 +41,11 @@ export function startOrbit({ stage, canvas, photo, chapters, onReady, onGiveUp }
   const geometry = beadGeometry();
   const helper = new Object3D();
   const layers = beadMaterials().map((material, m) => {
-    const mesh = new InstancedMesh(geometry, material, 16);
-    for (let i = 0; i < 16; i++) {
+    const mesh = new InstancedMesh(geometry, material, 9);
+    for (let i = 0; i < 9; i++) {
       const a = (i + m * 0.37) * 2.399;
-      helper.position.set(Math.cos(a) * (2 + ((i * 7 + m * 3) % 11) * 0.45), ((i * 5 + m * 2) % 16) * 0.75 - 6, -1.5 - ((i * 3 + m) % 5) * 1.1);
-      helper.scale.setScalar(0.03 + ((i * 11 + m * 5) % 7) * 0.014);
+      helper.position.set(Math.cos(a) * (2 + ((i * 7 + m * 3) % 11) * 0.45), ((i * 5 + m * 2) % 9) * 1.3 - 5.6, -1.5 - ((i * 3 + m) % 5) * 1.1);
+      helper.scale.setScalar(0.022 + ((i * 11 + m * 5) % 7) * 0.011);
       helper.updateMatrix();
       mesh.setMatrixAt(i, helper.matrix);
     }
@@ -151,11 +151,11 @@ export function startOrbit({ stage, canvas, photo, chapters, onReady, onGiveUp }
       const pop = 1 - (1 - clamp(entrance * 1.7 - i * 0.14, 0, 1)) ** 3;
       const angle = t.phase + seconds * 0.32;
       const depth = Math.sin(angle);
-      const reach = radius * (phone ? 1.02 : 1.24) * (0.4 + pop * 0.6);
+      const reach = radius * (phone ? 1.1 : 1.14) * (0.4 + pop * 0.6);
       const ox = px + Math.cos(angle) * reach;
       const oy = py - depth * radius * 0.46 + Math.cos(angle + 0.7) * radius * 0.34;
       const oz = depth * 1.5;
-      const os = radius * (phone ? 0.3 : 0.34) * pop;
+      const os = radius * (phone ? 0.36 : 0.4) * pop;
 
       // Where it is for its own chapter. It waits for a moment, then leaves with the page.
       const away = p - (i + 1);

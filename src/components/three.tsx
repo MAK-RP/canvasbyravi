@@ -13,15 +13,30 @@ function wanted() {
   return !(navigator as Navigator & { connection?: Connection }).connection?.saveData;
 }
 
+let hardware: boolean | undefined;
+
+/** True if a graphics chip does the drawing. Without one the processor fakes it, far too slowly to be pleasant. */
+function hasGraphicsChip() {
+  if (hardware !== undefined) return hardware;
+  const gl = document.createElement("canvas").getContext("webgl2");
+  if (!gl) return (hardware = false);
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return (hardware = !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name));
+}
+
 /** Runs `start` when the browser is idle, and cleans up whatever it returned. */
 function whenIdle(start: () => Promise<() => void>) {
   let stop: (() => void) | undefined;
   let gone = false;
-  const run = () =>
+  const run = () => {
+    if (gone || !hasGraphicsChip()) return;
     start()
       .then((s) => (gone ? s() : (stop = s)))
       // No WebGL on this device. The still pictures are already there.
       .catch(() => {});
+  };
   const idle = window.requestIdleCallback?.(run, { timeout: 1200 });
   const timer = idle === undefined ? setTimeout(run, 300) : undefined;
   return () => {

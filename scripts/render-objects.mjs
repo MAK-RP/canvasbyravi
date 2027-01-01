@@ -45,6 +45,8 @@ for (const topic of TOPICS)
   for (const [i, angle] of ANGLES.entries()) {
     const url = await page.evaluate(([t, a]) => window.shot(t, a), [topic, angle]);
     await sharp(Buffer.from(url.split(",")[1], "base64")).resize(720).webp({ quality: 80, alphaQuality: 85 }).toFile(path.join(out, `${topic}-${i}.webp`));
+    // Share images can't use WebP.
+    if (i === 0) await sharp(Buffer.from(url.split(",")[1], "base64")).resize(520).png({ palette: true, quality: 80 }).toFile(path.join(root, "src/lib/share", `${topic}.png`));
   }
 await browser.close();
-console.log("Wrote 15 pictures to public/objects");
+console.log("Wrote the pictures in public/objects and src/lib/share");
