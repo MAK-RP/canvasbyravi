@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+# next.js / build
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+# env and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# local uploads and test output
+/media/
+/coverage/
+/test-results/
+/playwright-report/
+# tools
+.vercel
+.DS_Store
+npm-debug.log*
