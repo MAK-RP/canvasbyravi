@@ -1,6 +1,7 @@
 import { APIError, type CollectionConfig } from 'payload'
 import { isAdmin, isAdminField, isAdminOrSelf } from '@/access'
 import { auditChange, auditDelete } from '@/hooks/audit'
+import { checkCodeWithPassword, noLoginByReset, twoStepEndpoints, twoStepFields, spendCode } from '@/lib/server/two-step'
 
 const adminEmails = () =>
   (process.env.ADMIN_EMAILS ?? '')
@@ -25,7 +26,11 @@ export const Users: CollectionConfig = {
     delete: isAdmin,
     unlock: isAdmin,
   },
+  endpoints: twoStepEndpoints,
   hooks: {
+    beforeOperation: [checkCodeWithPassword],
+    beforeLogin: [spendCode],
+    afterLogin: [noLoginByReset],
     beforeValidate: [
       async ({ data, operation, req }) => {
         if (operation !== 'create' || !data) return data
@@ -51,6 +56,7 @@ export const Users: CollectionConfig = {
     afterDelete: [auditDelete],
   },
   fields: [
+    ...twoStepFields,
     { name: 'name', type: 'text', required: true },
     {
       name: 'role',

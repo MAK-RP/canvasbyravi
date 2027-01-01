@@ -12,6 +12,18 @@ How the CMS, database, reader forms and hosting work. Read this before changing 
 | Front end reading from the CMS | Joined, and tested on a local production build |
 | Supabase, Vercel, Cloudflare, Resend | No accounts connected yet. Nothing is hosted |
 
+**Paused on 1 January 2027.** The owners want the front end settled first. Nothing was created in Supabase or Vercel.
+
+Where the work stopped: two-step login is written (`src/lib/server/two-step.ts`, `src/cms/`), and its login rules pass their tests.
+Still to do for it:
+
+- Try the new login page and the setup section on the account page in a browser. Neither has been opened yet.
+- Test turning it on and off, recovery codes, an admin turning it off for a lost phone, and a password reset by email.
+- Then start on the encrypted nightly backup, which has not been begun.
+
+On the live site, a person's role counts only after they turn on two-step login. Until then they can see only their own account.
+This also applies to `npm start` on your computer, but not to `npm run dev`.
+
 ## Technology
 
 | Need | Choice | Why |
@@ -135,7 +147,7 @@ Keys go straight into Vercel. Never put them in chat, in an issue or in this rep
 
 1. Create the Supabase project, then the Vercel project.
 2. Set up encrypted nightly backups. **Do this before launch.**
-3. Add two-step login for admins. **Do this before launch.** It is not built yet.
+3. Finish testing two-step login. **Do this before launch.** See where the work stopped, above.
 4. Add an unsubscribe link before the first newsletter goes out. Nothing sends newsletters yet.
 5. Add redirects for changed addresses, and a preview of drafts on the real pages.
 6. Turn on secret scanning in the GitHub settings.

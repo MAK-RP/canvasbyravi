@@ -51,6 +51,7 @@ export default buildConfig({
     importMap: { baseDir: dirname },
     // The default asks gravatar.com for pictures, which shares staff email hashes with it.
     avatar: 'default',
+    components: { views: { login: { Component: '/cms/login-page#LoginPage' } } },
     meta: { titleSuffix: ' | Canvas by Ravi' },
   },
   collections: [Articles, Videos, Authors, Media, Submissions, Subscribers, Policies, Users, AuditLog],
