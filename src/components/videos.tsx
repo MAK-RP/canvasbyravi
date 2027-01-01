@@ -3,22 +3,27 @@
 import { useEffect, useRef, useState } from "react";
 import type { Video } from "@/lib/content/types";
 import { getTopic } from "@/lib/content/topics";
-import { formatLength } from "@/lib/site";
-import { Art, cropFor } from "./art";
+import { asset, formatLength } from "@/lib/site";
 import { Icon } from "./icons";
+import { angleFor, ObjectPicture } from "./object-picture";
 
 function VideoCard({ video, onPlay }: { video: Video; onPlay: (v: Video) => void }) {
   return (
     <button type="button" className={`video ${video.format}`} onClick={() => onPlay(video)}>
-      <span className="still" data-topic={video.topic}>
-        <Art topic={video.topic} crop={cropFor(video.id)} />
+      <span className="still" data-topic={video.topic} data-tilt>
+        {video.still ? (
+          // eslint-disable-next-line @next/next/no-img-element -- already the right size and format
+          <img src={asset(video.still)} alt="" width={video.format === "long" ? 720 : 360} height={video.format === "long" ? 405 : 642} loading="lazy" decoding="async" />
+        ) : (
+          <ObjectPicture topic={video.topic} angle={angleFor(video.id)} />
+        )}
         <span className="play">
           <Icon name="play" />
         </span>
         {video.seconds && <span className="time">{formatLength(video.seconds)}</span>}
       </span>
       <b>{video.title}</b>
-      <span className="topic">
+      <span className="about-video">
         {getTopic(video.topic).name}
         {video.sample && ", sample"}
       </span>
@@ -53,7 +58,7 @@ function Player({ video, onClose }: { video: Video | null; onClose: () => void }
             />
           ) : (
             <div className="empty" data-topic={video.topic}>
-              <Art topic={video.topic} />
+              <ObjectPicture topic={video.topic} />
               <p>
                 <b>{video.title}</b>
                 {video.youtubeId ? "On the real site, the video plays here. This preview can only link to it." : "This is a sample. The video will play here once its YouTube link is added."}
@@ -76,6 +81,30 @@ function Player({ video, onClose }: { video: Video | null; onClose: () => void }
 export function VideoReel({ videos }: { videos: Video[] }) {
   const [playing, setPlaying] = useState<Video | null>(null);
   const reel = useRef<HTMLDivElement>(null);
+
+  // Each card turns to face the middle of the row, like a curved wall of screens.
+  useEffect(() => {
+    const el = reel.current!;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const turn = () => {
+      frame = 0;
+      const box = el.getBoundingClientRect();
+      const cards = [...el.children] as HTMLElement[];
+      const middles = cards.map((c) => c.offsetLeft + c.offsetWidth / 2 - el.scrollLeft - box.width / 2);
+      cards.forEach((c, i) => c.style.setProperty("--d", Math.max(-1, Math.min(1, middles[i]! / box.width)).toFixed(3)));
+    };
+    const queue = () => (frame ||= requestAnimationFrame(turn));
+    queue();
+    el.addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener("scroll", queue);
+      removeEventListener("resize", queue);
+    };
+  }, []);
+
   const move = (direction: 1 | -1) => reel.current?.scrollBy({ left: direction * reel.current.clientWidth * 0.8, behavior: "smooth" });
   return (
     <>
@@ -135,5 +164,23 @@ export function VideoWall({ videos }: { videos: Video[] }) {
       {group("short", "Short ones")}
       <Player video={playing} onClose={() => setPlaying(null)} />
     </>
+  );
+}
+
+/** Two slow columns of video stills, lying back in space. Decoration for the top of the Watch page. */
+export function ScreenWall({ videos }: { videos: Video[] }) {
+  const stills = videos.filter((v) => v.still && v.format === "long");
+  const middle = Math.ceil(stills.length / 2);
+  return (
+    <div className="screens" aria-hidden="true">
+      {[stills.slice(0, middle), stills.slice(middle)].map((column, c) => (
+        <div key={c} className="column" data-run>
+          {[...column, ...column, ...column].map((v, i) => (
+            // eslint-disable-next-line @next/next/no-img-element -- already the right size and format
+            <img key={i} src={asset(v.still!)} alt="" width={720} height={405} decoding="async" />
+          ))}
+        </div>
+      ))}
+    </div>
   );
 }

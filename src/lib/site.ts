@@ -15,6 +15,9 @@ export const SITE = {
   instagram: "https://www.instagram.com/caravipant/",
 };
 
+/** A file from /public. The one-file preview keeps its files beside the page instead of at the top of a domain. */
+export const asset = (path: string) => (process.env.NEXT_PUBLIC_DESIGN_PREVIEW === "true" && path.startsWith("/") ? path.slice(1) : path);
+
 export const NAV = [
   { href: "/articles", label: "Articles" },
   { href: "/watch", label: "Watch" },

@@ -35,6 +35,7 @@ const videoList = z.array(
     seconds: z.int().positive().optional(),
     featured: z.boolean(),
     sample: z.boolean(),
+    still: z.string().startsWith("/videos/").optional(),
     publishedAt: z.iso.date().optional(),
     description: z.string().optional(),
   }),

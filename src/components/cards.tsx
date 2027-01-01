@@ -1,21 +1,8 @@
 import Link from "next/link";
 import type { ArticleSummary } from "@/lib/content/types";
 import { getTopic } from "@/lib/content/topics";
-import { articleHref, formatDate } from "@/lib/site";
-import { Art, cropFor } from "./art";
-
-export function Cover({ article, whole }: { article: ArticleSummary; whole?: boolean }) {
-  return (
-    <div className="cover" data-topic={article.topic}>
-      {article.cover ? (
-        // eslint-disable-next-line @next/next/no-img-element -- sizes come from the CMS, which serves resized files
-        <img {...article.cover} alt={article.cover.alt} loading="lazy" decoding="async" />
-      ) : (
-        <Art topic={article.topic} crop={whole ? 0 : cropFor(article.slug)} />
-      )}
-    </div>
-  );
-}
+import { articleHref, asset, formatDate } from "@/lib/site";
+import { angleFor, ObjectPicture } from "./object-picture";
 
 export function Meta({ article }: { article: ArticleSummary }) {
   return (
@@ -28,32 +15,43 @@ export function Meta({ article }: { article: ArticleSummary }) {
   );
 }
 
-export function ArticleCard({ article, size = "normal", heading: H = "h3" }: { article: ArticleSummary; size?: "normal" | "lead" | "row"; heading?: "h2" | "h3" }) {
+/** A box with depth. The object floats in front of it, and the whole card leans towards the pointer. */
+export function ArticleCard({ article, size = "normal", heading: H = "h3" }: { article: ArticleSummary; size?: "normal" | "lead"; heading?: "h2" | "h3" }) {
   return (
     <article className={`card ${size}`} data-reveal>
-      <Cover article={article} whole={size === "lead"} />
-      <div>
-        <H lang={article.locale}>
-          <Link href={articleHref(article)}>{article.title}</Link>
-        </H>
-        <p lang={article.locale}>{article.summary}</p>
-        <Meta article={article} />
+      <div className="box" data-tilt data-topic={article.topic}>
+        <div className="face">
+          {article.cover ? (
+            // eslint-disable-next-line @next/next/no-img-element -- sizes come from the CMS, which serves resized files
+            <img className="cover" src={asset(article.cover.src)} alt={article.cover.alt} width={article.cover.width} height={article.cover.height} loading="lazy" decoding="async" />
+          ) : (
+            <ObjectPicture topic={article.topic} angle={size === "lead" ? 0 : angleFor(article.slug)} />
+          )}
+        </div>
       </div>
+      <H lang={article.locale}>
+        <Link href={articleHref(article)}>{article.title}</Link>
+      </H>
+      <p lang={article.locale}>{article.summary}</p>
+      <Meta article={article} />
     </article>
   );
 }
 
-/** Reader articles have no picture. The words and the writer's name carry them. */
+/** Reader articles are sheets of paper. The words and the writer's name carry them. */
 export function ReaderCard({ article }: { article: ArticleSummary }) {
   return (
-    <article className="letter-card" data-topic={article.topic} data-reveal>
-      <h3 lang={article.locale}>
-        <Link href={articleHref(article)}>{article.title}</Link>
-      </h3>
-      <p lang={article.locale}>{article.summary}</p>
-      <p className="by">
-        {article.author.name}, on {getTopic(article.topic).name.toLowerCase()}
-      </p>
-    </article>
+    <div className="sheet-wrap" data-reveal>
+      <article className="paper" data-topic={article.topic} data-tilt>
+        <ObjectPicture topic={article.topic} angle={angleFor(article.slug)} />
+        <h3 lang={article.locale}>
+          <Link href={articleHref(article)}>{article.title}</Link>
+        </h3>
+        <p lang={article.locale}>{article.summary}</p>
+        <p className="by">
+          {article.author.name}, on {getTopic(article.topic).name.toLowerCase()}
+        </p>
+      </article>
+    </div>
   );
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV, SITE } from "@/lib/site";
-import { Mark } from "./art";
+import { Coin } from "./brand";
 import { Icon } from "./icons";
 import { SearchBox } from "./search-box";
 
@@ -55,7 +55,7 @@ export function Header() {
   return (
     <header className="top" ref={bar}>
       <Link className="brand" href="/" aria-label={`${SITE.name}, home`}>
-        <Mark />
+        <Coin />
         <span>{SITE.name}</span>
       </Link>
       <nav id="main-nav" aria-label="Main" data-open={open}>

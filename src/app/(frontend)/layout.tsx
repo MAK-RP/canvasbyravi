@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin, Martel } from "next/font/google";
+import { Hind, Rozha_One } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
@@ -8,9 +8,9 @@ import { siteLd } from "@/lib/seo";
 import { INDEXABLE, SITE, SITE_URL } from "@/lib/site";
 import "@/styles/site.css";
 
-const anek = Anek_Latin({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anek", display: "swap" });
-// Martel also covers Devanagari, ready for Hindi articles. Only pages that use it download it.
-const martel = Martel({ subsets: ["latin", "devanagari"], weight: ["400", "700"], variable: "--font-martel", display: "swap", preload: false });
+const hind = Hind({ subsets: ["latin", "devanagari"], weight: ["400", "500", "600", "700"], variable: "--font-hind", display: "swap" });
+// Both families were drawn for Latin and Devanagari together, ready for Hindi pages.
+const rozha = Rozha_One({ subsets: ["latin", "devanagari"], weight: "400", variable: "--font-rozha", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
   robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#06352d", colorScheme: "light" };
 
 export default function FrontendLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${anek.variable} ${martel.variable}`}>
+    <html lang="en-IN" className={`${hind.variable} ${rozha.variable}`}>
       <body>
         <a className="skip" href="#content">
           Skip to content

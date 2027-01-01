@@ -70,6 +70,8 @@ export interface Video {
   seconds?: number;
   featured: boolean;
   sample: boolean;
+  /** A picture stored on this site, so that nothing is loaded from YouTube. Without one, the topic object is shown. */
+  still?: string;
   /** ISO date. Needed for video structured data. */
   publishedAt?: string;
   description?: string;

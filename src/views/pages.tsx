@@ -1,23 +1,32 @@
 import Link from "next/link";
-import { Art } from "@/components/art";
 import { ArticleBrowser } from "@/components/article-browser";
 import { Contents, Share } from "@/components/article-tools";
 import { ArticleCard, ReaderCard } from "@/components/cards";
+import { ObjectPicture } from "@/components/object-picture";
+import { Portrait } from "@/components/portrait";
+import { Spinner, Stage } from "@/components/three";
 import { SubmitForm } from "@/components/forms";
 import { SearchBox } from "@/components/search-box";
-import { VideoWall } from "@/components/videos";
+import { ScreenWall, VideoWall } from "@/components/videos";
 import type { Article, ArticleSummary, Policy, Topic, Video } from "@/lib/content/types";
 import { getTopic, TOPICS } from "@/lib/content/topics";
-import { articleHref, formatDate, SITE, SITE_URL, topicHref } from "@/lib/site";
+import { articleHref, asset, formatDate, SITE, SITE_URL, topicHref } from "@/lib/site";
 
 export function ArticlesView({ articles }: { articles: ArticleSummary[] }) {
   return (
     <>
-      <header className="band title">
-        <h1>Articles</h1>
-        <p>Money, markets, security, spirituality and life. Pick a topic or start with the newest.</p>
+      <header className="band head-3d" data-topic="finance">
+        <div>
+          <h1>Articles</h1>
+          <p>Money, markets, security, spirituality and life. Pick a topic or start with the newest.</p>
+        </div>
+        <div className="float-row" aria-hidden="true">
+          {TOPICS.map((t) => (
+            <ObjectPicture key={t.slug} topic={t.slug} eager />
+          ))}
+        </div>
       </header>
-      <section className="band tight">
+      <section className="band">
         <ArticleBrowser articles={articles} />
       </section>
     </>
@@ -27,12 +36,12 @@ export function ArticlesView({ articles }: { articles: ArticleSummary[] }) {
 export function TopicView({ topic, articles }: { topic: Topic; articles: ArticleSummary[] }) {
   return (
     <>
-      <header className="band title topic-title" data-topic={topic.slug}>
+      <header className="band head-3d" data-topic={topic.slug}>
         <div>
           <h1>{topic.name}</h1>
           <p>{topic.line}</p>
         </div>
-        <Art topic={topic.slug} />
+        <Spinner topic={topic.slug} priority />
       </header>
       <section className="band">
         <ArticleBrowser articles={articles} topic={topic.slug} />
@@ -53,7 +62,7 @@ export function ArticleView({ article, related }: { article: Article; related: A
   return (
     <>
       <article>
-        <header className="band article-head" data-topic={article.topic}>
+        <header className="band head-3d article-head" data-topic={article.topic}>
           <div>
             <nav className="crumbs" aria-label="Breadcrumb">
               <Link href={reader ? "/community" : "/articles"}>{reader ? "Written by readers" : "Articles"}</Link>
@@ -69,7 +78,7 @@ export function ArticleView({ article, related }: { article: Article; related: A
               <span>{article.readingMinutes} min read</span>
             </p>
           </div>
-          <Art topic={article.topic} />
+          <Spinner topic={article.topic} priority />
         </header>
         <div className="band reading">
           {article.headings.length > 1 && <Contents headings={article.headings} />}
@@ -85,6 +94,10 @@ export function ArticleView({ article, related }: { article: Article; related: A
             )}
             <Share title={article.title} url={`${SITE_URL}${articleHref(article)}`} />
             <div className="writer-box">
+              {article.author.kind === "ravi" && (
+                // eslint-disable-next-line @next/next/no-img-element -- a small file
+                <img src={asset("/images/ravi.webp")} alt="" width={96} height={96} loading="lazy" />
+              )}
               <b>{article.author.name}</b>
               {reader ? (
                 <p>
@@ -116,13 +129,20 @@ export function ArticleView({ article, related }: { article: Article; related: A
 
 export function WatchView({ videos }: { videos: Video[] }) {
   return (
-    <section className="band ink watch title">
-      <h1>Watch</h1>
-      <p>
-        Picked from Ravi&apos;s two YouTube channels: <a href={SITE.youtube}>finance, security and markets</a>, and <a href={SITE.youtubeSpiritual}>spiritual life</a>.
-      </p>
-      <VideoWall videos={videos} />
-    </section>
+    <>
+      <header className="band head-3d watch-head" data-topic="spirituality">
+        <div>
+          <h1>Watch</h1>
+          <p>
+            Picked from Ravi&apos;s two YouTube channels: <a href={SITE.youtube}>finance, security and markets</a>, and <a href={SITE.youtubeSpiritual}>spiritual life</a>.
+          </p>
+        </div>
+        <ScreenWall videos={videos} />
+      </header>
+      <section className="band night watch">
+        <VideoWall videos={videos} />
+      </section>
+    </>
   );
 }
 
@@ -136,12 +156,17 @@ const STEPS = [
 export function CommunityView({ articles }: { articles: ArticleSummary[] }) {
   return (
     <>
-      <header className="band title teal">
-        <h1>Written by readers</h1>
-        <p>Your experience could save someone else the trouble. An editor reads every article before it&apos;s published.</p>
-        <Link className="btn light" href="/submit">
-          Write an article
-        </Link>
+      <header className="band head-3d" data-topic="life">
+        <div>
+          <h1>Written by readers</h1>
+          <p>Your experience could save someone else the trouble. An editor reads every article before it&apos;s published.</p>
+          <p className="acts">
+            <Link className="btn light" href="/submit">
+              Write an article
+            </Link>
+          </p>
+        </div>
+        <Spinner topic="life" priority />
       </header>
       <section className="band">
         <div className="letters">
@@ -151,13 +176,15 @@ export function CommunityView({ articles }: { articles: ArticleSummary[] }) {
         </div>
         {articles.some((a) => a.sample) && <p className="small">These two are samples, until the first reader articles arrive.</p>}
       </section>
-      <section className="band sun">
+      <section className="band gold">
         <h2>What happens to your article</h2>
         <ol className="steps">
           {STEPS.map(([title, text]) => (
             <li key={title} data-reveal>
-              <b>{title}</b>
-              {text}
+              <div data-tilt>
+                <b>{title}</b>
+                {text}
+              </div>
             </li>
           ))}
         </ol>
@@ -200,32 +227,31 @@ const PATH = [
 export function AboutView() {
   return (
     <>
-      <header className="band title about">
-        <div>
-          <h1>About Ravi</h1>
-          <p>
-            Ravi Pant is a chartered accountant who has spent over 22 years in finance, audit, fraud investigation and information security. He isn&apos;t currently in practice. He works as a chief financial officer, and here he writes and makes
-            videos about what those years taught him.
-          </p>
-          <p className="acts">
-            <a className="btn" href={SITE.youtube} rel="me noopener">
-              YouTube channel
-            </a>
-            <a className="btn quiet" href={SITE.linkedin} rel="me noopener">
-              LinkedIn
-            </a>
-          </p>
-        </div>
-        <figure>
-          <Art topic="life" />
-          <figcaption>Ravi&apos;s photo will go here.</figcaption>
-        </figure>
-      </header>
-      <section className="band ink">
+      <Stage className="about-stage">
+        <header className="hero" data-chapter data-topic="home">
+          <div className="copy">
+            <h1>About Ravi</h1>
+            <p>
+              Ravi Pant is a chartered accountant who has spent over 22 years in finance, audit, fraud investigation and information security. He isn&apos;t currently in practice. He works as a chief financial officer, and here he writes and
+              makes videos about what those years taught him.
+            </p>
+            <p className="acts">
+              <a className="btn light" href={SITE.youtube} rel="me noopener">
+                YouTube channel
+              </a>
+              <a className="btn ghost" href={SITE.linkedin} rel="me noopener">
+                LinkedIn
+              </a>
+            </p>
+          </div>
+          <Portrait />
+        </header>
+      </Stage>
+      <section className="band night">
         <h2>The road so far</h2>
         <div className="path">
           {PATH.map(([when, role, text]) => (
-            <div key={when} data-reveal>
+            <div key={when} className="plaque" data-reveal data-tilt>
               <b>{when}</b>
               <h3>{role}</h3>
               <p>{text}</p>
@@ -237,19 +263,20 @@ export function AboutView() {
         <h2>Qualifications</h2>
         <dl className="creds">
           {CREDENTIALS.map(([name, text]) => (
-            <div key={name}>
+            <div key={name} data-reveal>
               <dt>{name}</dt>
               <dd>{text}</dd>
             </div>
           ))}
         </dl>
       </section>
-      <section className="band sun">
+      <section className="band gold">
         <h2>What he writes about</h2>
         <ul className="subjects">
           {TOPICS.map((t) => (
             <li key={t.slug}>
               <Link href={topicHref(t.slug)}>{t.name}</Link>
+              <ObjectPicture topic={t.slug} />
               <span>{t.line}</span>
             </li>
           ))}
@@ -302,17 +329,20 @@ export function PolicyView({ policy, all }: { policy: Policy; all: Policy[] }) {
 
 export function NotFoundView() {
   return (
-    <section className="band title lost">
-      <h1>This part of the canvas is blank</h1>
-      <p>The page may have moved, or the link may be mistyped.</p>
+    <section className="band head-3d lost" data-topic="life">
+      <div>
+      <h1>This page isn&apos;t here</h1>
+      <p>It may have moved, or the link may be mistyped.</p>
       <p className="acts">
-        <Link className="btn" href="/articles">
+        <Link className="btn light" href="/articles">
           Browse articles
         </Link>
-        <Link className="btn quiet" href="/search">
+        <Link className="btn ghost" href="/search">
           Search the site
         </Link>
       </p>
+      </div>
+      <Spinner topic="life" priority />
     </section>
   );
 }

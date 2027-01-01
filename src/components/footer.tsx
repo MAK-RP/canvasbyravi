@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { NAV, SITE } from "@/lib/site";
 
@@ -54,16 +55,13 @@ export function Footer() {
           <a href="/feed.xml">RSS feed</a>
         </nav>
       </div>
-      <svg className="sunset" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-        <g className="disc">
-          <circle cx="600" cy="250" r="230" fill="#00756f" />
-          <circle cx="600" cy="250" r="184" fill="#2f3fb0" />
-          <circle cx="600" cy="250" r="138" fill="#c9157a" />
-          <circle cx="600" cy="250" r="92" fill="#ffb000" />
-        </g>
-        <path d="M-400 214c180-26 330 18 520-4s300-24 480-2 320 20 500 0 300-20 500 6v60h-2000z" fill="#120b22" />
-        <path className="glint" d="M520 232h160M556 246h88" stroke="#ffb000" strokeWidth="5" strokeLinecap="round" />
-      </svg>
+      <p className="giant" aria-hidden="true">
+        {[...SITE.name].map((letter, i) => (
+          <span key={i} style={{ "--i": i } as CSSProperties}>
+            {letter === " " ? "\u00a0" : letter}
+          </span>
+        ))}
+      </p>
     </footer>
   );
 }

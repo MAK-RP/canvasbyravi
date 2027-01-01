@@ -1,157 +1,162 @@
 [
   {
-    "id": "cyber-fraud-seven-safety-tips",
-    "title": "Cyber fraud से कैसे बचें? Seven safety tips",
+    "id": "gbe8T4jSdlg",
+    "title": "Cyber Fraud से कैसे बचें?",
     "youtubeId": "gbe8T4jSdlg",
     "topic": "security",
     "format": "long",
     "seconds": 610,
     "featured": true,
-    "sample": false
+    "sample": false,
+    "still": "/videos/gbe8T4jSdlg.webp"
   },
   {
-    "id": "social-engineering-think-before-you-act",
-    "title": "Social engineering: think before you act",
+    "id": "PK6aX_nPA7Y",
+    "title": "Social Engineering and Cyber Fraud",
     "youtubeId": "PK6aX_nPA7Y",
     "topic": "security",
     "format": "short",
     "featured": true,
-    "sample": false
+    "sample": false,
+    "still": "/videos/PK6aX_nPA7Y.webp"
   },
   {
-    "id": "this-is-how-wealth-actually-grows-the-power-of-compounding",
-    "title": "This is how wealth actually grows: the power of compounding",
-    "youtubeId": "uuoX5frAFAI",
-    "topic": "finance",
-    "format": "long",
-    "seconds": 1110,
-    "featured": true,
-    "sample": false
-  },
-  {
-    "id": "the-true-power-of-prayer",
-    "title": "The true power of prayer",
+    "id": "MgDwXR60-4s",
+    "title": "The True Power of Prayer",
     "youtubeId": "MgDwXR60-4s",
     "topic": "spirituality",
     "format": "long",
     "seconds": 415,
     "featured": true,
-    "sample": false
+    "sample": false,
+    "still": "/videos/MgDwXR60-4s.webp"
   },
   {
-    "id": "youre-not-falling-behind-the-bamboo-tree-story",
-    "title": "You're not falling behind: the bamboo tree story",
+    "id": "O2atm3yDOxU",
+    "title": "You’re Not Falling Behind",
     "youtubeId": "O2atm3yDOxU",
     "topic": "life",
     "format": "long",
     "seconds": 362,
     "featured": true,
-    "sample": false
+    "sample": false,
+    "still": "/videos/O2atm3yDOxU.webp"
   },
   {
-    "id": "todays-setback-could-be-tomorrows-blessing",
-    "title": "Today's setback could be tomorrow's blessing",
+    "id": "EB0pMWgHl1w",
+    "title": "Today’s Setback Could Be Tomorrow’s Blessing",
     "youtubeId": "EB0pMWgHl1w",
     "topic": "life",
     "format": "short",
     "featured": true,
-    "sample": false
+    "sample": false,
+    "still": "/videos/EB0pMWgHl1w.webp"
   },
   {
-    "id": "fundamental-analysis-for-beginners",
-    "title": "Fundamental analysis for beginners",
+    "id": "yUPIA6CKhWU",
+    "title": "Most Investors Buy Stocks Blindly",
     "youtubeId": "yUPIA6CKhWU",
     "topic": "markets",
     "format": "long",
     "seconds": 877,
     "featured": true,
-    "sample": false
+    "sample": false,
+    "still": "/videos/yUPIA6CKhWU.webp"
   },
   {
-    "id": "is-insurance-an-investment",
-    "title": "Is insurance an investment?",
-    "youtubeId": "W9u49AMq_Dw",
-    "topic": "finance",
-    "format": "short",
-    "featured": true,
-    "sample": false
-  },
-  {
-    "id": "the-fraud-triangle-why-even-good-people-commit-fraud",
-    "title": "The fraud triangle: why even good people commit fraud",
+    "id": "2j9Qb2-oC94",
+    "title": "Fraud Triangle Explained",
     "youtubeId": "2j9Qb2-oC94",
     "topic": "security",
     "format": "long",
     "seconds": 266,
-    "featured": false,
-    "sample": false
+    "featured": true,
+    "sample": false,
+    "still": "/videos/2j9Qb2-oC94.webp"
   },
   {
-    "id": "what-is-the-time-value-of-money",
-    "title": "What is the time value of money?",
+    "id": "W9u49AMq_Dw",
+    "title": "Is Insurance an Investment? Here’s the Truth",
+    "youtubeId": "W9u49AMq_Dw",
+    "topic": "finance",
+    "format": "short",
+    "featured": false,
+    "sample": false,
+    "still": "/videos/W9u49AMq_Dw.webp"
+  },
+  {
+    "id": "X4hudZIE890",
+    "title": "What is Time Value of Money?",
     "youtubeId": "X4hudZIE890",
     "topic": "finance",
     "format": "long",
     "seconds": 499,
-    "featured": false,
-    "sample": false
+    "featured": true,
+    "sample": false,
+    "still": "/videos/X4hudZIE890.webp"
   },
   {
-    "id": "how-to-plan-your-estate",
-    "title": "How to plan your estate",
+    "id": "pIIobMzEIX0",
+    "title": "How to Plan Your Estate?",
     "youtubeId": "pIIobMzEIX0",
     "topic": "finance",
     "format": "long",
     "seconds": 665,
     "featured": false,
-    "sample": false
+    "sample": false,
+    "still": "/videos/pIIobMzEIX0.webp"
   },
   {
-    "id": "long-term-investing-or-trading",
-    "title": "Long-term investing or trading?",
-    "youtubeId": "P9nJqiPh2tM",
+    "id": "rdjkjGgeo-Y",
+    "title": "Intrinsic Value Explained",
+    "youtubeId": "rdjkjGgeo-Y",
     "topic": "markets",
     "format": "long",
-    "seconds": 942,
+    "seconds": 670,
     "featured": false,
-    "sample": false
+    "sample": false,
+    "still": "/videos/rdjkjGgeo-Y.webp"
   },
   {
-    "id": "same-work-different-mindsets",
-    "title": "Same work, different mindsets",
+    "id": "ZIHs5CL9a1Y",
+    "title": "Same Work, Different Mindsets",
     "youtubeId": "ZIHs5CL9a1Y",
     "topic": "life",
     "format": "long",
     "seconds": 284,
     "featured": false,
-    "sample": false
+    "sample": false,
+    "still": "/videos/ZIHs5CL9a1Y.webp"
   },
   {
-    "id": "why-balance-is-the-key-to-happiness",
-    "title": "Why balance is the key to happiness",
+    "id": "sRwwv2LjreI",
+    "title": "Why Balance Is the Key to Happiness",
     "youtubeId": "sRwwv2LjreI",
     "topic": "spirituality",
     "format": "long",
     "seconds": 200,
     "featured": false,
-    "sample": false
+    "sample": false,
+    "still": "/videos/sRwwv2LjreI.webp"
   },
   {
-    "id": "what-your-social-media-posts-reveal-when-added-up",
-    "title": "What your social media posts reveal when added up",
+    "id": "GzkUVqCaXmg",
+    "title": "Information Aggregation Risk",
     "youtubeId": "GzkUVqCaXmg",
     "topic": "security",
     "format": "short",
     "featured": false,
-    "sample": false
+    "sample": false,
+    "still": "/videos/GzkUVqCaXmg.webp"
   },
   {
-    "id": "true-success-begins-with-inner-victory",
-    "title": "True success begins with inner victory",
+    "id": "fG1Lr0T1wLQ",
+    "title": "True Success Begins with Inner Victory",
     "youtubeId": "fG1Lr0T1wLQ",
     "topic": "spirituality",
     "format": "short",
     "featured": false,
-    "sample": false
+    "sample": false,
+    "still": "/videos/fG1Lr0T1wLQ.webp"
   }
 ]
