@@ -28,7 +28,8 @@ The home page opens as a blank canvas. A sun rises on it in brush strokes, and v
 
 | Need | Choice |
 |---|---|
-| Website | Next.js 16 and TypeScript, hosted on Vercel |
+| Website | Next.js 16 and TypeScript |
+| Hosting | Cloudflare, if its free plan can run the CMS. Otherwise Vercel's free plan. The backend work is testing this. |
 | CMS | Payload, inside the same app at `/admin` |
 | Database and images | Supabase |
 | Domain, firewall, spam checks | Cloudflare |
@@ -49,7 +50,8 @@ The home page opens as a blank canvas. A sun rises on it in brush strokes, and v
 
 - The public name is Canvas by Ravi. They own a domain, which will be chosen later.
 - Ravi is a qualified chartered accountant who isn't currently in practice. He isn't registered with SEBI.
-- The site may earn money or promote services in future. Vercel's free plan doesn't allow commercial use, so that needs a paid plan.
+- Nothing may cost money for now, so only free plans are used.
+- The site may earn money or promote services much later. Vercel's free plan doesn't allow commercial use, so hosting must be reviewed before then.
 - There are two admins, one of them Ravi.
 - Channels: [main](https://www.youtube.com/@caRaviPant) and [spiritual](https://www.youtube.com/@growwithTASTE).
 

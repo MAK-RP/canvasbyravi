@@ -17,7 +17,7 @@
 - Photos of Ravi
 - Approval of the design, the home page statement and the About page
 - The first real articles, even as rough notes
-- Accounts for Supabase, Vercel, Cloudflare and email sending
+- Free accounts for Cloudflare and email sending, and Vercel if it is needed
 - Name and contact address of the grievance officer
 - A lawyer's review of the six policies, and Ravi's check of the About page against ICAI's rules
 - In GitHub settings: protect `main`, and turn on secret scanning
