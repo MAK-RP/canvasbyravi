@@ -1,25 +1,47 @@
 # Canvas by Ravi
 
-The blog and video website of CA Ravi Pant, covering finance, share markets, information security, spirituality and life lessons.
+The blog and video website of CA Ravi Pant, covering finance, share markets, information security, spirituality and life lessons. Readers can send in their own articles, which are published only after an admin approves them.
 
-> **Status:** planning. No application code has been added yet.
+**Status:** the front end is built and shows sample articles and videos. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
-## What the site will include
+## Read these first
 
-- Articles written by Ravi and his team
-- Selected short and long YouTube videos
-- Reader-submitted articles, published only after admin approval
-- A CMS for drafts, previews, scheduling and publishing
-
-## Proposed technology
-
-| Need | Choice |
+| File | What it tells you |
 |---|---|
-| Website | Next.js and TypeScript, hosted on Vercel |
-| CMS | Payload |
-| Database and images | Supabase |
-| Domain, firewall and spam checks | Cloudflare |
-| Animation | GSAP and Lenis |
+| [docs/PLAN.md](docs/PLAN.md) | What we're building, for whom, and the decisions made so far |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | What is done, what is a placeholder, and the test results |
+| [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) | What to do next, in order, and who it's waiting on |
+| [docs/FRONTEND.md](docs/FRONTEND.md) | How the pages, design, motion and content fit together |
+| [docs/SECURITY.md](docs/SECURITY.md) | Security and privacy measures, and the known gaps |
+| [AGENTS.md](AGENTS.md) | Short rules for an AI assistant working in this repository |
+
+`docs/BACKEND.md` covers the CMS and database. It arrives with the backend branch.
+
+## Run it
+
+You need Node.js 22 or newer.
+
+```sh
+npm install
+npm run dev        # http://localhost:3000
+```
+
+| Command | What it does |
+|---|---|
+| `npm run content` | Checks the files in `content/` and prepares them for the site |
+| `npm run typecheck` / `npm run lint` | Finds code mistakes |
+| `npm run build` then `npm run test:e2e` | Builds the site and tests every page on desktop and phone sizes |
+| `npm run preview:single` | Writes the whole site to one file, `dist/preview/index.html`, for design reviews |
+
+To test with a browser that is already installed, set `CHROME_PATH` to its location.
+
+## Settings
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | The public address, such as `https://example.com`. Used in links, sitemap and share images. |
+| `NEXT_PUBLIC_SITE_INDEXABLE` | Search engines are kept out until this is `true`. Set it only at launch. |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Shows the Cloudflare spam check on both forms. |
 
 ## Working rules
 
