@@ -5,7 +5,7 @@
 1. Merge the backend and front end branches, and point `src/lib/content/index.ts` at the CMS.
 2. Keep the Content Security Policy from `next.config.ts` on public pages when merging.
 3. Put the site on a private test address.
-4. Replace the samples with real articles and videos.
+4. Replace the sample articles with real ones, and add publishing dates to the videos.
 5. Test both forms from start to finish, with real emails.
 6. Add Hindi: pages under `/hi`, translated menus, and `hreflang` links between the two versions.
 7. Test on real phones and in Safari and Firefox.
@@ -13,7 +13,7 @@
 
 ## Needed from the owners
 
-- Links to the YouTube videos to feature
+- A yes, or changes, to the suggested YouTube videos in `content/videos.json`
 - Photos of Ravi
 - Approval of the design, the home page statement and the About page
 - The first real articles, even as rough notes

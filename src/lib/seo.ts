@@ -67,6 +67,6 @@ export const videoLd = (videos: Video[]) =>
       description: v.description ?? v.title,
       thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
       uploadDate: v.publishedAt,
-      duration: `PT${v.seconds}S`,
+      duration: v.seconds ? `PT${v.seconds}S` : undefined,
       embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
     }));

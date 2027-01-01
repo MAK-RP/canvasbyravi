@@ -59,7 +59,7 @@ Optional: `featured: true`, `draft: true`, `updatedAt`, `locale: hi`, and `sampl
 
 ### Add a video
 
-Add an entry to `content/videos.json`. `youtubeId` is the 11 characters after `v=` or `/shorts/`. Set `sample` to `false` and fill in `publishedAt`, which search engines need.
+Add an entry to `content/videos.json`. `youtubeId` is the 11 characters after `v=` or `/shorts/`. Set `sample` to `false`. Fill in `publishedAt` when you can, because search engines need it. `seconds` is optional.
 
 ## Motion
 

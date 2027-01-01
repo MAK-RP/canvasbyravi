@@ -66,8 +66,8 @@ export interface Video {
   youtubeId: string | null;
   topic: TopicSlug;
   format: "short" | "long";
-  /** Running time in seconds. */
-  seconds: number;
+  /** Running time in seconds, if known. */
+  seconds?: number;
   featured: boolean;
   sample: boolean;
   /** ISO date. Needed for video structured data. */

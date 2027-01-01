@@ -15,7 +15,7 @@ function VideoCard({ video, onPlay }: { video: Video; onPlay: (v: Video) => void
         <span className="play">
           <Icon name="play" />
         </span>
-        <span className="time">{formatLength(video.seconds)}</span>
+        {video.seconds && <span className="time">{formatLength(video.seconds)}</span>}
       </span>
       <b>{video.title}</b>
       <span className="topic">
@@ -25,6 +25,9 @@ function VideoCard({ video, onPlay }: { video: Video; onPlay: (v: Video) => void
     </button>
   );
 }
+
+/** The one-file design preview can't load the YouTube player, so it links out instead. */
+const CAN_EMBED = process.env.NEXT_PUBLIC_DESIGN_PREVIEW !== "true";
 
 /** Nothing is requested from YouTube until someone presses play. */
 function Player({ video, onClose }: { video: Video | null; onClose: () => void }) {
@@ -40,7 +43,7 @@ function Player({ video, onClose }: { video: Video | null; onClose: () => void }
           <button type="button" className="icon" aria-label="Close video" onClick={onClose}>
             <Icon name="close" />
           </button>
-          {video.youtubeId ? (
+          {video.youtubeId && CAN_EMBED ? (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
               title={video.title}
@@ -53,9 +56,16 @@ function Player({ video, onClose }: { video: Video | null; onClose: () => void }
               <Art topic={video.topic} />
               <p>
                 <b>{video.title}</b>
-                This is a sample. The video will play here once its YouTube link is added.
+                {video.youtubeId ? "On the real site, the video plays here. This preview can only link to it." : "This is a sample. The video will play here once its YouTube link is added."}
               </p>
             </div>
+          )}
+          {video.youtubeId && (
+            <p className="outside">
+              <a href={`https://www.youtube.com/watch?v=${video.youtubeId}`} target="_blank" rel="noopener">
+                Watch on YouTube
+              </a>
+            </p>
           )}
         </>
       )}
@@ -122,7 +132,7 @@ export function VideoWall({ videos }: { videos: Video[] }) {
         ))}
       </div>
       {group("long", "Sit down and watch")}
-      {group("short", "Under a minute")}
+      {group("short", "Short ones")}
       <Player video={playing} onClose={() => setPlaying(null)} />
     </>
   );

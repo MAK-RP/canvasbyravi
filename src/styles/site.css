@@ -15,7 +15,7 @@
   --on: #fff;
   --side: max(5vw, 18px);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --sans: var(--font-anek, "Anek Latin"), system-ui, sans-serif;
+  --sans: var(--font-anek, "Anek Latin"), var(--font-martel, "Martel"), system-ui, sans-serif;
   --serif: var(--font-martel, "Martel"), Georgia, serif;
 }
 [data-topic="finance"] { --ground: var(--teal); --on: #fff; }
@@ -204,7 +204,7 @@ dialog::backdrop { background: rgb(29 20 51 / 0.72); }
 .reel .still { aspect-ratio: auto; height: 340px; }
 .reel-buttons { display: flex; gap: 8px; margin-top: 12px; }
 .reel-buttons .icon { border: 1.5px solid currentColor; }
-.video { display: block; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
+.video { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
 .still { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--ground); }
 .video.short .still { aspect-ratio: 9 / 14; }
 .reel .video.short .still { aspect-ratio: auto; }
@@ -231,6 +231,7 @@ dialog::backdrop { background: rgb(29 20 51 / 0.72); }
 .empty svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .empty p { position: absolute; left: 20px; right: 20px; bottom: 20px; max-width: 420px; padding: 18px 20px; border-radius: 6px; background: #fff; }
 .empty b { display: block; font-size: 20px; }
+.outside { margin: 0; padding: 12px 18px; color: #fff; }
 
 /* The statement fills with ink as it is read */
 .statement { padding-block: clamp(90px, 15vw, 210px); }

@@ -62,9 +62,11 @@ test("nothing is requested from YouTube before play", async ({ page }) => {
   const outside: string[] = [];
   page.on("request", (r) => !r.url().startsWith("http://localhost") && !r.url().startsWith("data:") && outside.push(r.url()));
   await page.goto("/watch", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /Your first salary/ }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
   expect(outside).toEqual([]);
+  await page.route("https://www.youtube-nocookie.com/**", (route) => route.fulfill({ body: "player" }));
+  await page.getByRole("button", { name: /bamboo tree/ }).click();
+  await expect(page.getByRole("dialog").locator("iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/O2atm3yDOxU/);
+  await expect.poll(() => outside.length).toBeGreaterThan(0);
 });
 
 test("placeholder content stays out of search engines", async ({ request }) => {

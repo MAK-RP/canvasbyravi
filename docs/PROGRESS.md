@@ -19,7 +19,7 @@ Last updated: 1 January 2027
 | What | Now |
 |---|---|
 | Articles | 8 samples by "Ravi Pant" and 2 by "Sample reader", all labelled as samples |
-| Videos | 8 samples with no YouTube link |
+| Videos | 16 real videos from both channels, chosen as a first suggestion. The owners decide the final list. Publishing dates, and lengths of short videos, are missing, so search engines don't get video data yet. |
 | Ravi's photo | An illustration on the About page |
 | Home page statement and About page text | Draft wording for Ravi to approve |
 | Forms | They check what is typed, then say that they aren't open yet. Nothing is stored until the backend is merged. |

@@ -1,82 +1,157 @@
 [
   {
-    "id": "balance-sheet-60",
-    "title": "The balance sheet in 60 seconds",
-    "youtubeId": null,
-    "topic": "finance",
-    "format": "short",
-    "seconds": 60,
+    "id": "cyber-fraud-seven-safety-tips",
+    "title": "Cyber fraud से कैसे बचें? Seven safety tips",
+    "youtubeId": "gbe8T4jSdlg",
+    "topic": "security",
+    "format": "long",
+    "seconds": 610,
     "featured": true,
-    "sample": true
+    "sample": false
   },
   {
-    "id": "fraud-call",
-    "title": "Listen to how a fraud call really works",
-    "youtubeId": null,
+    "id": "social-engineering-think-before-you-act",
+    "title": "Social engineering: think before you act",
+    "youtubeId": "PK6aX_nPA7Y",
     "topic": "security",
     "format": "short",
-    "seconds": 52,
     "featured": true,
-    "sample": true
+    "sample": false
   },
   {
-    "id": "first-job-money",
-    "title": "Your first salary: an honest conversation",
-    "youtubeId": null,
+    "id": "this-is-how-wealth-actually-grows-the-power-of-compounding",
+    "title": "This is how wealth actually grows: the power of compounding",
+    "youtubeId": "uuoX5frAFAI",
     "topic": "finance",
     "format": "long",
-    "seconds": 1485,
+    "seconds": 1110,
     "featured": true,
-    "sample": true
+    "sample": false
   },
   {
-    "id": "market-panic",
-    "title": "Why we panic when the market falls",
-    "youtubeId": null,
-    "topic": "markets",
-    "format": "long",
-    "seconds": 1932,
-    "featured": true,
-    "sample": true
-  },
-  {
-    "id": "one-breath",
-    "title": "One breath before you reply",
-    "youtubeId": null,
+    "id": "the-true-power-of-prayer",
+    "title": "The true power of prayer",
+    "youtubeId": "MgDwXR60-4s",
     "topic": "spirituality",
-    "format": "short",
-    "seconds": 44,
+    "format": "long",
+    "seconds": 415,
     "featured": true,
-    "sample": true
+    "sample": false
   },
   {
-    "id": "failing-well",
-    "title": "Failing an exam, and what came after",
-    "youtubeId": null,
+    "id": "youre-not-falling-behind-the-bamboo-tree-story",
+    "title": "You're not falling behind: the bamboo tree story",
+    "youtubeId": "O2atm3yDOxU",
     "topic": "life",
     "format": "long",
-    "seconds": 1120,
+    "seconds": 362,
     "featured": true,
-    "sample": true
+    "sample": false
   },
   {
-    "id": "upi-safety",
-    "title": "Three UPI habits worth keeping",
-    "youtubeId": null,
-    "topic": "security",
+    "id": "todays-setback-could-be-tomorrows-blessing",
+    "title": "Today's setback could be tomorrow's blessing",
+    "youtubeId": "EB0pMWgHl1w",
+    "topic": "life",
     "format": "short",
-    "seconds": 58,
-    "featured": false,
-    "sample": true
+    "featured": true,
+    "sample": false
   },
   {
-    "id": "gita-at-work",
-    "title": "Doing the work without chasing the result",
-    "youtubeId": null,
+    "id": "fundamental-analysis-for-beginners",
+    "title": "Fundamental analysis for beginners",
+    "youtubeId": "yUPIA6CKhWU",
+    "topic": "markets",
+    "format": "long",
+    "seconds": 877,
+    "featured": true,
+    "sample": false
+  },
+  {
+    "id": "is-insurance-an-investment",
+    "title": "Is insurance an investment?",
+    "youtubeId": "W9u49AMq_Dw",
+    "topic": "finance",
+    "format": "short",
+    "featured": true,
+    "sample": false
+  },
+  {
+    "id": "the-fraud-triangle-why-even-good-people-commit-fraud",
+    "title": "The fraud triangle: why even good people commit fraud",
+    "youtubeId": "2j9Qb2-oC94",
+    "topic": "security",
+    "format": "long",
+    "seconds": 266,
+    "featured": false,
+    "sample": false
+  },
+  {
+    "id": "what-is-the-time-value-of-money",
+    "title": "What is the time value of money?",
+    "youtubeId": "X4hudZIE890",
+    "topic": "finance",
+    "format": "long",
+    "seconds": 499,
+    "featured": false,
+    "sample": false
+  },
+  {
+    "id": "how-to-plan-your-estate",
+    "title": "How to plan your estate",
+    "youtubeId": "pIIobMzEIX0",
+    "topic": "finance",
+    "format": "long",
+    "seconds": 665,
+    "featured": false,
+    "sample": false
+  },
+  {
+    "id": "long-term-investing-or-trading",
+    "title": "Long-term investing or trading?",
+    "youtubeId": "P9nJqiPh2tM",
+    "topic": "markets",
+    "format": "long",
+    "seconds": 942,
+    "featured": false,
+    "sample": false
+  },
+  {
+    "id": "same-work-different-mindsets",
+    "title": "Same work, different mindsets",
+    "youtubeId": "ZIHs5CL9a1Y",
+    "topic": "life",
+    "format": "long",
+    "seconds": 284,
+    "featured": false,
+    "sample": false
+  },
+  {
+    "id": "why-balance-is-the-key-to-happiness",
+    "title": "Why balance is the key to happiness",
+    "youtubeId": "sRwwv2LjreI",
     "topic": "spirituality",
     "format": "long",
-    "seconds": 1675,
+    "seconds": 200,
     "featured": false,
-    "sample": true
+    "sample": false
+  },
+  {
+    "id": "what-your-social-media-posts-reveal-when-added-up",
+    "title": "What your social media posts reveal when added up",
+    "youtubeId": "GzkUVqCaXmg",
+    "topic": "security",
+    "format": "short",
+    "featured": false,
+    "sample": false
+  },
+  {
+    "id": "true-success-begins-with-inner-victory",
+    "title": "True success begins with inner victory",
+    "youtubeId": "fG1Lr0T1wLQ",
+    "topic": "spirituality",
+    "format": "short",
+    "featured": false,
+    "sample": false
   }
 ]

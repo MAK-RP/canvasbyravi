@@ -32,7 +32,7 @@ const videoList = z.array(
     youtubeId: z.string().regex(/^[\w-]{11}$/).nullable(),
     topic,
     format: z.enum(["short", "long"]),
-    seconds: z.int().positive(),
+    seconds: z.int().positive().optional(),
     featured: z.boolean(),
     sample: z.boolean(),
     publishedAt: z.iso.date().optional(),
