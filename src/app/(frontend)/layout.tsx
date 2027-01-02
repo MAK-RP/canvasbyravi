@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#06352d", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#d8f0f5", colorScheme: "light" };
 
 export default function FrontendLayout({ children }: { children: React.ReactNode }) {
   return (

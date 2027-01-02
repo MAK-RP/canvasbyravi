@@ -70,7 +70,7 @@ export function startOrbit({ stage, canvas, photo, chapters, onReady, onGiveUp }
   const sizes = new ResizeObserver(fit);
   sizes.observe(canvas);
 
-  const grounds = chapters.map((c) => new Color(getComputedStyle(c).getPropertyValue("--ground").trim() || "#06352d"));
+  const grounds = chapters.map((c) => new Color(getComputedStyle(c).getPropertyValue("--ground").trim() || "#d8f0f5"));
   const mixed = new Color();
 
   // Pointer: the whole scene leans towards it, and objects can be pushed round.

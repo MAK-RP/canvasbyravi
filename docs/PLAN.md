@@ -14,7 +14,9 @@ A public website where Ravi Pant publishes articles and selected videos, and whe
 
 ## Design idea
 
-Each topic has its own 3D object and its own deep colour: coins on green for finance, a candlestick chart on blue for markets, a padlock on wine red for information security, a lotus lamp on purple for spirituality, and a compass on rust for life lessons. On the home page all five circle Ravi's photo, then come forward one at a time as you scroll.
+Each topic has its own 3D object and its own light colour: coins on mint for finance, a candlestick chart on sky blue for markets, a padlock on rose for information security, a lotus lamp on lilac for spirituality, and a compass on peach for life lessons. On the home page all five circle Ravi's photo, then come forward one at a time as you scroll.
+
+The theme is light. The owners asked for no black or dark backgrounds anywhere. Deep shades are only for text and small controls.
 
 The owners rejected an earlier painted design. "Canvas" is only the name: don't use paint, brushes or a literal canvas in pictures or wording.
 

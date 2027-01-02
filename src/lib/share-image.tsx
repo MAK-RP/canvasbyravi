@@ -13,16 +13,24 @@ const OBJECTS: Record<TopicSlug, () => Promise<Buffer>> = {
   spirituality: () => readFile(new URL("./share/spirituality.png", import.meta.url)),
   life: () => readFile(new URL("./share/life.png", import.meta.url)),
 };
-const GROUND: Record<TopicSlug, string> = { finance: "#0a5a47", markets: "#1c2f94", security: "#6e1340", spirituality: "#4b1b7c", life: "#a83c0c" };
+/** Ground and text colours, as in site.css. */
+const COLOURS: Record<TopicSlug, [string, string]> = {
+  finance: ["#c3ecd5", "#0a5a47"],
+  markets: ["#cadfff", "#1f3699"],
+  security: ["#ffd3dc", "#82164a"],
+  spirituality: ["#e4d6ff", "#512089"],
+  life: ["#ffdcc0", "#8e3409"],
+};
 
 /** The picture shown when a page is shared on WhatsApp, LinkedIn or X. */
 export async function shareImage(title: string, topic?: TopicSlug) {
   const object = (await OBJECTS[topic ?? "finance"]()).toString("base64");
+  const [ground, deep] = topic ? COLOURS[topic] : ["#d8f0f5", "#0b4a5a"];
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", background: topic ? GROUND[topic] : "#06352d", color: "#fff", padding: "0 40px 0 72px" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", background: ground, color: deep, padding: "0 40px 0 72px" }}>
         <div style={{ display: "flex", flexDirection: "column", width: 590 }}>
-          <div style={{ fontSize: 34, color: "#ffc24b" }}>{SITE.name}</div>
+          <div style={{ fontSize: 34, color: "#0e2420" }}>{SITE.name}</div>
           <div style={{ fontSize: title.length > 50 ? 60 : 74, lineHeight: 1.08, marginTop: 24 }}>{title}</div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- drawn into a picture, not a page */}
