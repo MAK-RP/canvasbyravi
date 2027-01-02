@@ -13,6 +13,7 @@ export const SITE = {
   youtube: "https://www.youtube.com/@caRaviPant",
   youtubeSpiritual: "https://www.youtube.com/@growwithTASTE",
   instagram: "https://www.instagram.com/caravipant/",
+  instagramTaste: "https://www.instagram.com/growwithtaste/",
 };
 
 /** A file from /public. The one-file preview keeps its files beside the page instead of at the top of a domain. */

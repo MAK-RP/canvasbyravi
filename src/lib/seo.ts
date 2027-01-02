@@ -22,7 +22,7 @@ export const person = {
   name: SITE.author,
   url: `${SITE_URL}/about`,
   jobTitle: "Chartered Accountant",
-  sameAs: [SITE.linkedin, SITE.youtube, SITE.youtubeSpiritual, SITE.instagram],
+  sameAs: [SITE.linkedin, SITE.youtube, SITE.youtubeSpiritual, SITE.instagram, SITE.instagramTaste],
 };
 
 export const siteLd = {

@@ -14,7 +14,8 @@ const POLICIES = [
 const FOLLOW = [
   [SITE.youtube, "YouTube - Ravi Pant (@caRaviPant)"],
   [SITE.youtubeSpiritual, "YouTube - TASTE (@growwithTASTE)"],
-  [SITE.instagram, "Instagram"],
+  [SITE.instagram, "Instagram - Ravi Pant (@caravipant)"],
+  [SITE.instagramTaste, "Instagram - TASTE (@growwithtaste)"],
   [SITE.linkedin, "LinkedIn"],
 ] as const;
 
