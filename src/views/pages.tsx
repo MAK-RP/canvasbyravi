@@ -147,7 +147,7 @@ export function ArticleView({ article, related, videos }: { article: Article; re
                 </p>
               ) : (
                 <p>
-                  Chartered accountant, certified fraud examiner and ISO 27001 lead auditor. <Link href="/about">More about Ravi</Link>
+                  Chartered Accountant, content creator and lifelong learner. <Link href="/about">More about Ravi</Link>
                 </p>
               )}
             </div>
