@@ -8,7 +8,7 @@ import { build } from "esbuild";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const TOPICS = ["finance-investing", "governance-risk", "fraud-information-security", "philosophy-spirituality", "yoga-fitness", "learning-personal-growth"];
+const TOPICS = ["finance-investing", "governance-risk", "fraud-information-security", "mind-life-spirituality", "yoga-fitness", "learning-personal-growth"];
 const ANGLES = [[0, 0], [0.14, -0.62], [-0.16, 0.6]];
 
 const { outputFiles } = await build({

@@ -180,7 +180,7 @@ export function ArticleView({ article, related, videos }: { article: Article; re
 export function WatchView({ videos }: { videos: Video[] }) {
   return (
     <>
-      <header className="band head-3d watch-head" data-topic="philosophy-spirituality">
+      <header className="band head-3d watch-head" data-topic="mind-life-spirituality">
         <div>
           <h1>Audios &amp; Videos</h1>
           <p>Explore, watch and listen.</p>
@@ -299,11 +299,6 @@ export function AboutView() {
             spirituality and trying to understand why people do what they do.
           </p>
           <p>The more I learn, the more I see how these things connect. So I keep learning, and I share what I find.</p>
-          {/* From Ravi's own LinkedIn profile. Ask him before changing it. */}
-          <p>
-            Along the way I also became a Certified Fraud Examiner and an ISO/IEC 27001 Lead Auditor, completed ICAI&apos;s information systems audit course, and earned a yoga
-            certification.
-          </p>
         </div>
       </section>
       <section className="band gold tell">

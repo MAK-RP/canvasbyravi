@@ -169,7 +169,7 @@ export interface Article {
     | 'finance-investing'
     | 'governance-risk'
     | 'fraud-information-security'
-    | 'philosophy-spirituality'
+    | 'mind-life-spirituality'
     | 'yoga-fitness'
     | 'learning-personal-growth';
   author: number | Author;
@@ -272,7 +272,7 @@ export interface Video {
     | 'finance-investing'
     | 'governance-risk'
     | 'fraud-information-security'
-    | 'philosophy-spirituality'
+    | 'mind-life-spirituality'
     | 'yoga-fitness'
     | 'learning-personal-growth';
   format: 'short' | 'long';
@@ -305,7 +305,7 @@ export interface Submission {
     | 'finance-investing'
     | 'governance-risk'
     | 'fraud-information-security'
-    | 'philosophy-spirituality'
+    | 'mind-life-spirituality'
     | 'yoga-fitness'
     | 'learning-personal-growth';
   locale: 'en' | 'hi';

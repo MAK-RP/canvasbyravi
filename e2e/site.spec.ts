@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const PAGES = [
-  "/", "/blogs", "/blogs/read-a-balance-sheet-like-a-story", "/domains/philosophy-spirituality", "/audios-videos", "/friend-circle",
+  "/", "/blogs", "/blogs/read-a-balance-sheet-like-a-story", "/domains/mind-life-spirituality", "/audios-videos", "/friend-circle",
   "/friend-circle/what-my-grandmothers-ledger-taught-me", "/submit", "/about", "/search", "/privacy", "/terms", "/disclaimer",
   "/cookies", "/contributors", "/grievance",
 ];

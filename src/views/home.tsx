@@ -130,7 +130,7 @@ export function HomeView({ articles, readers, videos }: Props) {
 
       <GetInTouch />
 
-      <section className="band news" data-topic="philosophy-spirituality">
+      <section className="band news" data-topic="mind-life-spirituality">
         <div>
           <h2>Follow along</h2>
           <p>

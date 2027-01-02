@@ -10,7 +10,7 @@ const OBJECTS: Record<TopicSlug, () => Promise<Buffer>> = {
   "finance-investing": () => readFile(new URL("./share/finance-investing.png", import.meta.url)),
   "governance-risk": () => readFile(new URL("./share/governance-risk.png", import.meta.url)),
   "fraud-information-security": () => readFile(new URL("./share/fraud-information-security.png", import.meta.url)),
-  "philosophy-spirituality": () => readFile(new URL("./share/philosophy-spirituality.png", import.meta.url)),
+  "mind-life-spirituality": () => readFile(new URL("./share/mind-life-spirituality.png", import.meta.url)),
   "yoga-fitness": () => readFile(new URL("./share/yoga-fitness.png", import.meta.url)),
   "learning-personal-growth": () => readFile(new URL("./share/learning-personal-growth.png", import.meta.url)),
 };
@@ -19,7 +19,7 @@ const COLOURS: Record<TopicSlug, [string, string]> = {
   "finance-investing": ["#c3ecd5", "#0a5a47"],
   "governance-risk": ["#e0f0b4", "#3f5708"],
   "fraud-information-security": ["#ffd3dc", "#82164a"],
-  "philosophy-spirituality": ["#e4d6ff", "#512089"],
+  "mind-life-spirituality": ["#e4d6ff", "#512089"],
   "yoga-fitness": ["#b9ece8", "#0a5560"],
   "learning-personal-growth": ["#ffdcc0", "#8e3409"],
 };

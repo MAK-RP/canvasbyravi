@@ -12,7 +12,7 @@ export const TOPIC_SLUGS = [
   "finance-investing",
   "governance-risk",
   "fraud-information-security",
-  "philosophy-spirituality",
+  "mind-life-spirituality",
   "yoga-fitness",
   "learning-personal-growth",
 ] as const;

@@ -14,7 +14,7 @@ A public website where Ravi Pant publishes articles and selected videos, and whe
 
 ## Design idea
 
-Each topic has its own 3D object and its own light colour: coins on mint for Finance & Investing, scales on lime for Governance & Risk Management, a padlock on rose for Fraud & Information Security, a lotus lamp on lilac for Philosophy & Spirituality, a yoga mat and kettlebell on aqua for Yoga & Fitness, and a compass on peach for Learning & Personal Growth. On the home page all six circle Ravi's photo, then come forward one at a time as you scroll.
+Each topic has its own 3D object and its own light colour: coins on mint for Finance & Investing, scales on lime for Governance & Risk Management, a padlock on rose for Fraud & Information Security, a lotus lamp on lilac for Mind, Life & Spirituality, a yoga mat and kettlebell on aqua for Yoga & Fitness, and a compass on peach for Learning & Personal Growth. On the home page all six circle Ravi's photo, then come forward one at a time as you scroll.
 
 The theme is light. The owners asked for no black or dark backgrounds anywhere. Deep shades are only for text and small controls.
 

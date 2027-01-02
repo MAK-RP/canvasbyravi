@@ -323,7 +323,7 @@ const MAKERS: Record<TopicSlug, () => Thing> = {
   "finance-investing": coins,
   "governance-risk": scales,
   "fraud-information-security": lock,
-  "philosophy-spirituality": lotus,
+  "mind-life-spirituality": lotus,
   "yoga-fitness": fitness,
   "learning-personal-growth": compass,
 };

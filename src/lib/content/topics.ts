@@ -20,10 +20,10 @@ export const TOPICS: Topic[] = [
     description: "How fraud works and how to stay safe: spotting scams, protecting accounts and keeping data secure.",
   },
   {
-    slug: "philosophy-spirituality",
-    name: "Philosophy & Spirituality",
-    line: "Old questions and quiet practices for a mind that has too many tabs open.",
-    description: "Reflections on philosophy, stillness, gratitude and everyday spiritual practice.",
+    slug: "mind-life-spirituality",
+    name: "Mind, Life & Spirituality",
+    line: "Life lessons, reflection and quiet practices for a busy mind.",
+    description: "Reflections on life, human behaviour, philosophy, meditation and everyday spiritual practice.",
   },
   {
     slug: "yoga-fitness",
