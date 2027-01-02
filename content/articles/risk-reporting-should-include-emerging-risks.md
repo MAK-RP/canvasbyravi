@@ -7,7 +7,6 @@ author:
   name: "Ravi Pant"
   kind: ravi
 publishedAt: 2027-01-02
-featured: true
 ---
 
 Risk reporting generally focuses on risks that have already been identified and what is being done to manage them.
