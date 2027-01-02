@@ -15,7 +15,7 @@ const { outputFiles } = await build({
   format: "iife",
   jsx: "automatic",
   target: "es2022",
-  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_SITE_URL": "undefined", "process.env.NEXT_PUBLIC_SITE_INDEXABLE": "undefined", "process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY": "undefined", "process.env.NEXT_PUBLIC_CONTACT_EMAIL": JSON.stringify(process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? ""), "process.env.NEXT_PUBLIC_DESIGN_PREVIEW": '"true"' },
+  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_SITE_URL": "undefined", "process.env.NEXT_PUBLIC_SITE_INDEXABLE": "undefined", "process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY": "undefined", "process.env.NEXT_PUBLIC_DESIGN_PREVIEW": '"true"' },
   alias: { "next/link": shim("link.tsx"), "next/navigation": shim("navigation.ts"), "next/script": shim("script.tsx"), "@/lib/search-index": shim("search-index.ts") },
 });
 const script = outputFiles[0].text.replaceAll("</script", "<\\/script");

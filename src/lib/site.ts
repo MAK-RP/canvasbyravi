@@ -9,8 +9,6 @@ export const SITE = {
   name: "Canvas by Ravi",
   author: "Ravi Pant",
   description: "Blogs, audios and videos by CA Ravi Pant and friends on money, markets, information security, spirituality and everyday life.",
-  /** Set NEXT_PUBLIC_CONTACT_EMAIL to show an address under "Get in touch". */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
   linkedin: "https://www.linkedin.com/in/ca-ravi-pant/",
   youtube: "https://www.youtube.com/@caRaviPant",
   youtubeSpiritual: "https://www.youtube.com/@growwithTASTE",

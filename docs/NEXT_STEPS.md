@@ -8,10 +8,11 @@ The front end comes first. Steps 1 and 2 are paused until the owners approve it.
 2. Add encrypted backups, and finish testing two-step login for admins.
 3. Put the site on a private test address.
 4. Replace the sample articles with real ones, and add publishing dates to the videos.
-5. Test both forms from start to finish, with real emails.
-6. Add Hindi: pages under `/hi`, translated menus, and `hreflang` links between the two versions.
-7. Test on real phones and in Safari and Firefox.
-8. Launch: set `NEXT_PUBLIC_SITE_URL`, set `NEXT_PUBLIC_SITE_INDEXABLE` to `true`, and submit the sitemap to Google Search Console.
+5. Deliver contact messages: replace the placeholder in `src/app/forms/contact/route.ts` with the same checks as the other forms (`contactSchema`, spam check, rate limit), then email the message to Ravi from a server-only setting. Never show that address on the site.
+6. Test all three forms from start to finish, with real emails.
+7. Add Hindi: pages under `/hi`, translated menus, and `hreflang` links between the two versions.
+8. Test on real phones and in Safari and Firefox.
+9. Launch: set `NEXT_PUBLIC_SITE_URL`, set `NEXT_PUBLIC_SITE_INDEXABLE` to `true`, and submit the sitemap to Google Search Console.
 
 ## For the CMS, when it resumes
 

@@ -58,6 +58,6 @@ function App() {
   );
 }
 
-// The preview has no server, so both forms answer the way the site does before launch.
+// The preview has no server, so every form answers the way the site does before launch.
 window.fetch = async () => Response.json({ ok: false, code: "not_open" }, { status: 503 });
 createRoot(document.getElementById("root")!).render(<App />);

@@ -12,13 +12,14 @@ This policy explains what personal data Canvas by Ravi collects, why, and what y
 |---|---|---|
 | You subscribe to emails | Your email address | To send you new articles |
 | You submit an article | Your name, email address and article | To review it, contact you and publish it with your name |
+| You send us a message | Your name, email address and message | To read it and reply to you |
 | You visit the site | Basic technical records such as IP address | To keep the site secure and working |
 
 We don't ask for financial account details, PAN, Aadhaar or health information. Please don't send them.
 
 ## Your consent
 
-We use your email address or submission only after you agree, and only for the purpose shown beside the form. You can withdraw consent at any time, and it will be as easy as giving it.
+We use your email address, message or submission only after you agree, and only for the purpose shown beside the form. You can withdraw consent at any time, and it will be as easy as giving it.
 
 ## Who handles your data
 
@@ -33,6 +34,7 @@ Videos load from YouTube only after you press play. From then on, Google's own p
 ## How long we keep it
 
 - **Newsletter address:** until you unsubscribe.
+- **Messages:** for as long as we need to reply, with a limit that will be confirmed before launch.
 - **Published articles:** until you ask us to remove them.
 - **Declined submissions:** for a limited period, which will be confirmed before launch.
 

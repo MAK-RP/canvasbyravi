@@ -58,6 +58,22 @@ test("the submission form explains mistakes and keeps the draft", async ({ page 
   await expect(page.getByLabel("Title")).toHaveValue("A lesson from a long queue");
 });
 
+test("the contact form explains mistakes, sends nothing yet and shows no address", async ({ page }) => {
+  await page.goto("/about");
+  const form = page.locator("form.contact");
+  await form.getByRole("button", { name: "Send message" }).click();
+  await expect(form.getByText("Enter your name.")).toBeVisible();
+  await expect(form.getByLabel("Your name")).toBeFocused();
+  await form.getByLabel("Your name").fill("Asha");
+  await form.getByLabel("Email for the reply").fill("asha@example.com");
+  await form.getByLabel("Your message").fill("Hello Ravi, thank you for the article.");
+  await form.getByRole("checkbox").check();
+  await form.getByRole("button", { name: "Send message" }).click();
+  await expect(form.getByText("nothing was sent")).toBeVisible();
+  await expect(form.getByLabel("Your message")).toHaveValue(/thank you/);
+  await expect(page.locator("a[href^='mailto:']")).toHaveCount(0);
+});
+
 test("nothing is requested from YouTube before play", async ({ page }) => {
   const outside: string[] = [];
   page.on("request", (r) => !r.url().startsWith("http://localhost") && !r.url().startsWith("data:") && outside.push(r.url()));

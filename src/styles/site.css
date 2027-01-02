@@ -277,10 +277,17 @@ dialog::backdrop { background: rgb(216 226 246 / 0.88); }
 .steps li > div { height: 100%; padding: 26px; border-radius: 18px; background: #fff; box-shadow: 0 9px 0 #e9c566; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.35s var(--ease); }
 .steps b { display: block; margin-bottom: 8px; font: 400 28px/1.1 var(--show); }
 .paper .by span { display: block; font-weight: 400; font-size: 16px; }
-.touch-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 60px; padding: clamp(28px, 5vw, 64px); border-radius: 24px; background: var(--ground); box-shadow: 0 10px 0 color-mix(in srgb, var(--ground) 74%, var(--deep)), 0 34px 40px -16px rgb(52 74 110 / 0.28); transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.4s var(--ease); }
+.touch-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 60px; padding: clamp(28px, 5vw, 64px); border-radius: 24px; background: var(--ground); box-shadow: 0 10px 0 color-mix(in srgb, var(--ground) 74%, var(--deep)), 0 34px 40px -16px rgb(52 74 110 / 0.28); }
 .touch-box h2 { color: var(--deep); }
 .touch-box h2 + p { margin-top: 12px; max-width: 24em; font-size: 21px; }
-.touch-box .btn + p { margin-top: 18px; }
+.touch-box > div { flex: 1 1 260px; min-width: 0; }
+.touch-box > .contact, .touch-box > .done { flex: 1.4 1 320px; min-width: 0; }
+.contact { display: grid; gap: 18px; }
+.contact > p > label { display: block; margin-bottom: 6px; }
+.contact .btn { justify-self: start; }
+.contact [role="status"]:empty { display: none; }
+.contact [role="status"], .touch-box .done { font-weight: 600; }
+.touch-box .done { font-size: 24px; }
 
 /* Newsletter */
 .news { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; background: var(--ground); }

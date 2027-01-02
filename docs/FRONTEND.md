@@ -101,7 +101,7 @@ With reduced motion, everything is visible and still.
 
 `src/components/library.tsx` holds the search box and filters for all three sections. The lists of types, formats and languages are the owners' own, in `src/lib/content/kinds.ts`. Hindi articles show in the lists and have their own pages. Menus and headings are in English only.
 
-"Get in touch" shows the address in `NEXT_PUBLIC_CONTACT_EMAIL`. It is a setting so that it stays out of this public repository. Without it, the button opens LinkedIn.
+"Get in touch" is a contact form (`ContactForm` in `src/components/forms.tsx`). The owners decided that Ravi's email address is never shown on the site. `POST /forms/contact` always answers `not_open` until the backend work adds delivery, so the form says that nothing was sent and points to LinkedIn.
 
 ## Search engines
 

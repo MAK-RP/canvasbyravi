@@ -32,10 +32,18 @@ export const newsletterSchema = z.object({
   website: z.string().max(0).optional(),
 });
 
+export const contactSchema = z.object({
+  name: z.string().trim().min(2, "Enter your name.").max(80, "Keep the name under 80 characters."),
+  email: z.email("Enter an email address like you@example.com.").max(254),
+  message: z.string().trim().min(10, "Write a message of at least 10 characters.").max(4000, "Keep the message under 4,000 characters."),
+  consent: z.literal(true, "Tick the box so Ravi can reply to you."),
+  website: z.string().max(0).optional(),
+});
+
 export type Submission = z.infer<typeof submissionSchema>;
 export type NewsletterSignup = z.infer<typeof newsletterSchema>;
 
-/** What POST /forms/submissions and POST /forms/newsletter answer with. */
+/** What every POST to /forms/… answers with. */
 export type FormResult =
   | { ok: true }
   | { ok: false; code: "invalid"; fields: Record<string, string> }

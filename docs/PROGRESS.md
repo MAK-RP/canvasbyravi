@@ -8,7 +8,7 @@ Last updated: 1 January 2027
 - **Design:** rebuilt as a 3D site, with seven 3D objects, topic colours, marquees and scroll motion on every page.
 - **Reading:** contents list, progress bar, share buttons, disclaimers on money topics, and several next things to read during and after each article.
 - **Finding things:** topic pages, and search across articles and videos (Ctrl or Cmd + K).
-- **Forms:** newsletter and article submission, with clear error messages, live preview and a saved draft.
+- **Forms:** newsletter, article submission and contact, with clear error messages, live preview and a saved draft.
 - **Search engine basics:** structured data, sitemap, RSS feed and share images.
 - **About page:** written from Ravi's LinkedIn profile.
 - **CMS:** at `/admin`, with articles, videos, images, reader submissions, roles and an activity log. See `docs/BACKEND.md`.
@@ -24,7 +24,7 @@ Last updated: 1 January 2027
 | Videos | 15 real videos, chosen from both channels. Publishing dates, and lengths of short videos, are missing, so search engines don't get video data yet. |
 | Ravi's photo | The supplied 400 × 400 photo, which shows a company logo on the shirt. A larger one would look sharper. |
 | Home page and About page text | Ravi's own words, lightly edited. The career and qualification lists come from his LinkedIn profile. |
-| Forms | They work locally. On the live site they say that they aren't open yet until email and the spam check are set up. |
+| Forms | Newsletter and submissions work locally. Contact messages have no delivery yet. On the live site they say that they aren't open yet until email and the spam check are set up. |
 | Policies | Drafts that still need contact details and a lawyer's review |
 | Hindi | Articles can be marked as Hindi, but there are no Hindi pages or menus yet |
 

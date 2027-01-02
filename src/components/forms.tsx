@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { z } from "zod";
+import { SITE } from "@/lib/site";
 import { TOPICS } from "@/lib/content/topics";
 import type { TopicSlug } from "@/lib/content/types";
 import { Turnstile, TOKEN } from "./turnstile";
-import { fieldErrors, MIN_WORDS, newsletterSchema, submissionSchema, wordCount, type FormResult } from "@/lib/forms";
+import { contactSchema, fieldErrors, MIN_WORDS, newsletterSchema, submissionSchema, wordCount, type FormResult } from "@/lib/forms";
 
 const PROBLEM = {
   rate_limited: "That's a lot of tries in a short time. Wait a few minutes, then try again.",
@@ -70,6 +71,80 @@ export function Newsletter() {
         {state === "busy"
           ? "Sending…"
           : (invalid.email ?? invalid.consent ?? invalid.turnstile ?? (state && !state.ok && state.code !== "invalid" ? (state.code === "not_open" ? "Email sign-up isn't open yet, so your address wasn't saved." : PROBLEM[state.code]) : ""))}
+      </p>
+    </form>
+  );
+}
+
+export function ContactForm() {
+  const [state, setState] = useState<FormResult | "busy" | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const errors = state && state !== "busy" && !state.ok && state.code === "invalid" ? state.fields : {};
+  const problem = state && state !== "busy" && !state.ok && state.code !== "invalid" ? state.code : null;
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    setState("busy");
+    const values = { name: form.get("name"), email: form.get("email"), message: form.get("message"), consent: form.get("consent") === "on", website: form.get("website") };
+    const result = await send("/forms/contact", contactSchema, values, form.get(TOKEN));
+    setState(result);
+    if (!result.ok && result.code === "invalid") requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus());
+  };
+  const field = (name: string) => ({ id: `c-${name}`, name, "aria-invalid": !!errors[name], "aria-describedby": errors[name] ? `c-${name}-error` : undefined });
+  const error = (name: string) =>
+    errors[name] && (
+      <small className="error" id={`c-${name}-error`}>
+        {errors[name]}
+      </small>
+    );
+  if (state && state !== "busy" && state.ok)
+    return (
+      <p className="done" role="status">
+        Thank you. Your message is on its way to Ravi.
+      </p>
+    );
+  return (
+    <form ref={formRef} className="contact" onSubmit={submit} noValidate>
+      <div className="pair">
+        <p>
+          <label htmlFor="c-name">Your name</label>
+          <input {...field("name")} autoComplete="name" />
+          {error("name")}
+        </p>
+        <p>
+          <label htmlFor="c-email">Email for the reply</label>
+          <input {...field("email")} type="email" autoComplete="email" />
+          {error("email")}
+        </p>
+      </div>
+      <p>
+        <label htmlFor="c-message">Your message</label>
+        <textarea {...field("message")} rows={5} maxLength={4000} />
+        {error("message")}
+      </p>
+      <div>
+        <label className="tick">
+          <input type="checkbox" {...field("consent")} />
+          <span>
+            Use my details to reply to me, as the <Link href="/privacy">privacy policy</Link> explains.
+          </span>
+        </label>
+        {error("consent")}
+      </div>
+      <Trap />
+      <Turnstile />
+      {error("turnstile")}
+      <button className="btn light" disabled={state === "busy"}>
+        {state === "busy" ? "Sending…" : "Send message"}
+      </button>
+      <p role="status">
+        {problem === "not_open" ? (
+          <>
+            Messages aren&apos;t open yet, so nothing was sent. You can reach Ravi on <a href={SITE.linkedin}>LinkedIn</a>.
+          </>
+        ) : (
+          problem && PROBLEM[problem]
+        )}
       </p>
     </form>
   );
