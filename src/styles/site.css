@@ -152,7 +152,6 @@ dialog::backdrop { background: rgb(216 226 246 / 0.88); }
 .chapter > .object { width: min(100%, 74svh); justify-self: center; transition: opacity 0.4s; }
 .chapter:nth-of-type(odd) .copy { order: 2; }
 .chapter h2 { font: 600 clamp(28px, 3.2vw, 46px)/1.15 var(--sans); }
-.chapter .explore { margin: 0 0 12px; font-size: clamp(18px, 1.5vw, 21px); font-weight: 600; }
 .chapter h2 a { text-decoration: none; }
 .chapter h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .chapter p { margin-top: 14px; max-width: 26em; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; }
