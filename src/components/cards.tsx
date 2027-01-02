@@ -27,7 +27,7 @@ export function ArticleCard({ article, size = "normal", heading: H = "h3" }: { a
             // eslint-disable-next-line @next/next/no-img-element -- sizes come from the CMS, which serves resized files
             <img className="cover" src={asset(article.cover.src)} alt={article.cover.alt} width={article.cover.width} height={article.cover.height} loading="lazy" decoding="async" />
           ) : (
-            <ObjectPicture topic={article.topic} angle={size === "lead" ? 0 : angleFor(article.slug)} />
+            <ObjectPicture topic={article.topic} angle={size === "lead" ? 0 : angleFor(article.slug)} size={size === "lead" ? "large" : "card"} />
           )}
         </div>
       </div>

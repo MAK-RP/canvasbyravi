@@ -1,7 +1,7 @@
 /** One object on its own, which turns slowly, leans towards the pointer and can be spun by hand. */
 import type { TopicSlug } from "@/lib/content/types";
 import { makeThing } from "./objects";
-import { watchSpeed } from "./speed";
+import { sharpness, watchSpeed } from "./speed";
 import { makeStudio, UNITS_HIGH } from "./studio";
 
 export function startSingle(canvas: HTMLCanvasElement, topic: TopicSlug, onReady: () => void, onGiveUp: () => void) {
@@ -9,7 +9,7 @@ export function startSingle(canvas: HTMLCanvasElement, topic: TopicSlug, onReady
   const { renderer, scene, camera } = studio;
   const { root, tick } = makeThing(topic);
   scene.add(root);
-  let ratio = Math.min(devicePixelRatio, 1.75);
+  let ratio = sharpness();
   const fit = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;

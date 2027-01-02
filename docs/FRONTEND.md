@@ -12,7 +12,8 @@ src/app/og/               Draws the picture shown when a page is shared
 src/views/                What each page looks like
 src/components/           Shared pieces
 src/three/                The 3D objects and scenes
-public/objects/           Still pictures of the 3D objects
+public/objects/           Still pictures of the 3D objects, 360 to 1440 pixels wide
+public/videos/            Video pictures in two sizes, made by `npm run stills`
 src/lib/content/          The content contract: types, topics and read functions
 src/lib/forms.ts          Form rules, used by both the browser and the server
 src/styles/site.css       All styles, with the colours and fonts at the top
@@ -68,6 +69,7 @@ Add an entry to `content/videos.json`. `youtubeId` is the 11 characters after `v
 
 | File | What it does |
 |---|---|
+| `src/three/speed.ts` | Sets how sharp the 3D is drawn (at least 1.5 dots per screen dot, at most 2) and lowers it on slow devices. |
 | `src/three/objects.ts` | Builds the six objects in code. There are no model files to download. |
 | `src/three/studio.ts` | Renderer, lights, reflections and camera, shared by every scene |
 | `src/three/orbit.ts` | The big scene on Home and About |

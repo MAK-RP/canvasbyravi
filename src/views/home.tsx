@@ -67,7 +67,7 @@ export function HomeView({ articles, readers, videos }: Props) {
                   </p>
                 )}
               </div>
-              <ObjectPicture topic={t.slug} />
+              <ObjectPicture topic={t.slug} size="large" />
             </section>
           );
         })}

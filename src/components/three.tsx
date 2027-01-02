@@ -101,7 +101,7 @@ export function Spinner({ topic, priority }: { topic: TopicSlug; priority?: bool
   }, [topic]);
   return (
     <div className="spinner" ref={box} aria-hidden="true">
-      <ObjectPicture topic={topic} eager={priority} />
+      <ObjectPicture topic={topic} eager={priority} size="large" />
       <canvas ref={canvas} />
     </div>
   );

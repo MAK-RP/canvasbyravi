@@ -24,6 +24,7 @@
     "prebuild": "npm run content",
     "pretypecheck": "npm run content",
     "test:e2e": "playwright test",
+    "stills": "node scripts/fetch-stills.mjs",
     "objects": "node scripts/render-objects.mjs",
     "preview:single": "npm run content && node scripts/build-preview.mjs"
   },

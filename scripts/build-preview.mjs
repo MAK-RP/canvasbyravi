@@ -1,5 +1,5 @@
 // Builds dist/preview/index.html: every page in one file, with its pictures beside it, for sharing a design preview without hosting.
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { rm, cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -42,5 +42,6 @@ await writeFile(
 </html>
 `,
 );
+for (const folder of ["images", "objects", "videos"]) await rm(path.join(root, "dist/preview", folder), { recursive: true, force: true });
 for (const folder of ["images", "objects", "videos"]) await cp(path.join(root, "public", folder), path.join(root, "dist/preview", folder), { recursive: true });
 console.log("Wrote dist/preview/index.html");

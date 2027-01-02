@@ -4,6 +4,9 @@
  */
 const SKIP = 3;
 
+/** Ordinary screens get more dots than they have, which smooths fine edges. watchSpeed lowers this if the device can't keep up. */
+export const sharpness = () => Math.min(2, Math.max(1.5, devicePixelRatio));
+
 export function watchSpeed() {
   let last = 0;
   let count = 0;

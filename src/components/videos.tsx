@@ -7,15 +7,22 @@ import { asset, formatLength } from "@/lib/site";
 import { Icon } from "./icons";
 import { angleFor, ObjectPicture } from "./object-picture";
 
+/** Pictures made by scripts/fetch-stills.mjs come in two sizes. Ones from the CMS come in one. */
+function stillSizes({ still, format }: Video, sizes: string) {
+  if (!still?.startsWith("/videos/")) return { src: asset(still!) };
+  const [small, large] = format === "long" ? [720, 1280] : [360, 720];
+  return { src: asset(still), srcSet: `${asset(still)} ${small}w, ${asset(still.replace(".webp", "-hd.webp"))} ${large}w`, sizes };
+}
+
 function VideoCard({ video, onPlay }: { video: Video; onPlay: (v: Video) => void }) {
   return (
     <button type="button" className={`video ${video.format}`} onClick={() => onPlay(video)}>
       <span className="still" data-topic={video.topic} data-tilt>
         {video.still ? (
           // eslint-disable-next-line @next/next/no-img-element -- already the right size and format
-          <img src={asset(video.still)} alt="" width={video.format === "long" ? 720 : 360} height={video.format === "long" ? 405 : 642} loading="lazy" decoding="async" />
+          <img {...stillSizes(video, video.format === "long" ? "(max-width: 900px) 90vw, 840px" : "(max-width: 720px) 60vw, 240px")} alt="" width={video.format === "long" ? 720 : 360} height={video.format === "long" ? 405 : 640} loading="lazy" decoding="async" />
         ) : (
-          <ObjectPicture topic={video.topic} angle={angleFor(video.id)} />
+          <ObjectPicture topic={video.topic} angle={angleFor(video.id)} size="card" />
         )}
         <span className="play">
           <Icon name="play" />
@@ -64,7 +71,7 @@ function Player({ video, onClose }: { video: Video | null; onClose: () => void }
             />
           ) : (
             <div className="empty" data-topic={video.topic}>
-              <ObjectPicture topic={video.topic} />
+              <ObjectPicture topic={video.topic} size="card" />
               <p>
                 <b>{video.title}</b>
                 {video.youtubeId
@@ -182,7 +189,7 @@ export function ScreenWall({ videos }: { videos: Video[] }) {
           <div key={c} className="column" data-run>
             {[...column, ...column, ...column].map((v, i) => (
               // eslint-disable-next-line @next/next/no-img-element -- already the right size and format
-              <img key={i} src={asset(v.still!)} alt="" width={720} height={405} decoding="async" />
+              <img key={i} {...stillSizes(v, "(max-width: 820px) 50vw, 380px")} alt="" width={720} height={405} decoding="async" />
             ))}
           </div>
         ))}

@@ -20,7 +20,7 @@ const { outputFiles } = await build({
       import { makeStudio, UNITS_HIGH } from "./src/three/studio";
       const canvas = document.querySelector("canvas")!;
       const { renderer, scene, camera } = makeStudio(canvas, { preserveDrawingBuffer: true });
-      renderer.setPixelRatio(1); renderer.setSize(1000, 1000);
+      renderer.setPixelRatio(1); renderer.setSize(2880, 2880);
       (window as any).shot = (topic, [x, y]) => {
         const { root, tick } = makeThing(topic);
         root.scale.setScalar(UNITS_HIGH / 2.95); root.rotation.set(x, y, 0); tick?.(0.9);
@@ -44,9 +44,11 @@ await mkdir(out, { recursive: true });
 for (const topic of TOPICS)
   for (const [i, angle] of ANGLES.entries()) {
     const url = await page.evaluate(([t, a]) => window.shot(t, a), [topic, angle]);
-    await sharp(Buffer.from(url.split(",")[1], "base64")).resize(720).webp({ quality: 80, alphaQuality: 85 }).toFile(path.join(out, `${topic}-${i}.webp`));
+    // The largest size is for sharp screens, and only the front view is ever shown that big.
+    for (const width of i === 0 ? [360, 720, 1440] : [360, 720])
+      await sharp(Buffer.from(url.split(",")[1], "base64")).resize(width).webp({ quality: 86, alphaQuality: 92 }).toFile(path.join(out, `${topic}-${i}-${width}.webp`));
     // Share images can't use WebP.
-    if (i === 0) await sharp(Buffer.from(url.split(",")[1], "base64")).resize(520).png({ palette: true, quality: 80 }).toFile(path.join(root, "src/lib/share", `${topic}.png`));
+    if (i === 0) await sharp(Buffer.from(url.split(",")[1], "base64")).resize(1000).png({ palette: true, quality: 90 }).toFile(path.join(root, "src/lib/share", `${topic}.png`));
   }
 await browser.close();
 console.log("Wrote the pictures in public/objects and src/lib/share");

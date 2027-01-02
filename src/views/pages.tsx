@@ -164,7 +164,7 @@ export function ArticleView({ article, related, videos }: { article: Article; re
             <span>Read this next</span>
             <b>{first.title}</b>
             <span>{first.summary}</span>
-            <ObjectPicture topic={first.topic} />
+            <ObjectPicture topic={first.topic} size="card" />
           </Link>
         )}
         <div className="grid">

@@ -7,7 +7,7 @@
 import { CircleGeometry, Color, Group, InstancedMesh, MathUtils, Mesh, MeshBasicMaterial, Object3D, Raycaster, Vector2 } from "three";
 import { TOPIC_SLUGS } from "@/lib/content/types";
 import { beadGeometry, beadMaterials, makeThing } from "./objects";
-import { watchSpeed } from "./speed";
+import { sharpness, watchSpeed } from "./speed";
 import { DISTANCE, makeStudio, UNITS_HIGH } from "./studio";
 
 const { clamp, lerp, smoothstep } = MathUtils;
@@ -56,7 +56,7 @@ export function startOrbit({ stage, canvas, photo, chapters, onReady, onGiveUp }
 
   let width = 0;
   let height = 0;
-  let ratio = Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 1.75);
+  let ratio = sharpness();
   const fit = () => {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
