@@ -24,9 +24,9 @@ Our security articles describe good habits. No habit can remove every risk. If y
 
 Articles on spirituality and life share personal experience. They aren't medical or mental health advice.
 
-## Reader articles
+## Friend Circle
 
-Articles by readers are the views of their authors. We review them before publishing, but that doesn't mean we agree with everything in them.
+Contributions in Friend Circle are the views of their authors. We review them before publishing, but that doesn't mean we agree with everything in them.
 
 ## Sponsorship
 

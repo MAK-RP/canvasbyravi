@@ -33,8 +33,11 @@ export function Footer() {
               {n.label}
             </Link>
           ))}
+          <Link href="/about" prefetch={false}>
+            About
+          </Link>
           <Link href="/submit" prefetch={false}>
-            Write an article
+            Contribute
           </Link>
         </nav>
         <nav aria-label="Policies">

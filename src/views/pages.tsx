@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArticleBrowser } from "@/components/article-browser";
 import { Contents, Share } from "@/components/article-tools";
-import { ArticleCard, ReaderCard } from "@/components/cards";
+import { ArticleCard } from "@/components/cards";
+import { GetInTouch } from "@/components/get-in-touch";
+import { BlogLibrary, FriendLibrary, MediaLibrary, TopicLibrary } from "@/components/library";
 import { NextUp } from "@/components/next-up";
 import { ObjectPicture } from "@/components/object-picture";
 import { Portrait } from "@/components/portrait";
@@ -9,8 +10,9 @@ import { Spinner, Stage } from "@/components/three";
 import { SubmitForm } from "@/components/forms";
 import { SearchBox } from "@/components/search-box";
 import { TopicDock } from "@/components/topic-dock";
-import { ScreenWall, VideoPick, VideoReel, VideoWall } from "@/components/videos";
+import { ScreenWall, VideoPick, VideoReel } from "@/components/videos";
 import type { Article, ArticleSummary, Policy, Topic, Video } from "@/lib/content/types";
+import { CONTRIBUTION_TYPES } from "@/lib/content/kinds";
 import { getTopic, TOPICS } from "@/lib/content/topics";
 import { articleHref, asset, formatDate, SITE, SITE_URL, topicHref } from "@/lib/site";
 
@@ -19,8 +21,9 @@ export function ArticlesView({ articles }: { articles: ArticleSummary[] }) {
     <>
       <header className="band head-3d" data-topic="finance-investing">
         <div>
-          <h1>Articles</h1>
-          <p>Seven subjects, from balance sheets to breathing. Pick a topic or start with the newest.</p>
+          <h1>Blogs</h1>
+          <p>Ideas, knowledge, observations and reflections.</p>
+          <p>More than conventional articles: this is also the place for our learning, independent studies and future research.</p>
         </div>
         <div className="float-row" aria-hidden="true">
           {TOPICS.map((t) => (
@@ -29,7 +32,7 @@ export function ArticlesView({ articles }: { articles: ArticleSummary[] }) {
         </div>
       </header>
       <section className="band">
-        <ArticleBrowser articles={articles} />
+        <BlogLibrary articles={articles} />
       </section>
     </>
   );
@@ -46,13 +49,13 @@ export function TopicView({ topic, articles, videos }: { topic: Topic; articles:
         <Spinner topic={topic.slug} priority />
       </header>
       <section className="band">
-        <ArticleBrowser articles={articles} topic={topic.slug} />
+        <TopicLibrary articles={articles} />
       </section>
       {videos.length > 0 && (
         <section className="band night watch">
           <div className="head">
-            <h2>Watch</h2>
-            <Link href="/watch">All videos</Link>
+            <h2>Audios &amp; Videos</h2>
+            <Link href="/audios-videos">See them all</Link>
           </div>
           <VideoReel videos={videos} />
         </section>
@@ -89,7 +92,7 @@ export function ArticleView({ article, related, videos }: { article: Article; re
         <header className="band head-3d article-head" data-topic={article.topic}>
           <div>
             <nav className="crumbs" aria-label="Breadcrumb">
-              <Link href={reader ? "/community" : "/articles"}>{reader ? "Written by readers" : "Articles"}</Link>
+              <Link href={reader ? "/friend-circle" : "/blogs"}>{reader ? "Friend Circle" : "Blogs"}</Link>
               <Link href={topicHref(topic.slug)}>{topic.name}</Link>
             </nav>
             <h1 lang={article.locale}>{article.title}</h1>
@@ -107,7 +110,7 @@ export function ArticleView({ article, related, videos }: { article: Article; re
         <div className="band reading">
           {article.headings.length > 1 && <Contents headings={article.headings} />}
           <div className="main">
-            {article.sample && <p className="notice">Sample article. It shows the design and will be replaced with {reader ? "a real reader's" : "Ravi's own"} writing.</p>}
+            {article.sample && <p className="notice">Sample article. It shows the design and will be replaced with {reader ? "a friend's" : "Ravi's own"} writing.</p>}
             {article.updatedAt && <p className="notice">Updated on {formatDate(article.updatedAt)}.</p>}
             {/* Sanitised in scripts/build-content.mjs, or by the CMS. */}
             <div className="prose" lang={article.locale} dangerouslySetInnerHTML={{ __html: opening }} />
@@ -140,7 +143,7 @@ export function ArticleView({ article, related, videos }: { article: Article; re
               <b>{article.author.name}</b>
               {reader ? (
                 <p>
-                  {article.author.bio ?? "A reader of this site."} <Link href="/submit">Write your own article</Link>
+                  {article.author.bio ?? "A friend of Canvas by Ravi."} <Link href="/submit">Contribute too</Link>
                 </p>
               ) : (
                 <p>
@@ -154,7 +157,7 @@ export function ArticleView({ article, related, videos }: { article: Article; re
       <section className="band night">
         <div className="head">
           <h2>What next?</h2>
-          <Link href="/articles">All articles</Link>
+          <Link href="/blogs">All blogs</Link>
         </div>
         {first && (
           <Link className="door" href={articleHref(first)} data-topic={first.topic} data-tilt data-reveal>
@@ -179,15 +182,16 @@ export function WatchView({ videos }: { videos: Video[] }) {
     <>
       <header className="band head-3d watch-head" data-topic="philosophy-spirituality">
         <div>
-          <h1>Watch</h1>
+          <h1>Audios &amp; Videos</h1>
+          <p>Explore, watch and listen.</p>
           <p>
-            Picked from Ravi&apos;s two YouTube channels: <a href={SITE.youtube}>finance, security and markets</a>, and <a href={SITE.youtubeSpiritual}>spiritual life</a>.
+            From my two YouTube channels, <a href={SITE.youtube}>Finance</a> and <a href={SITE.youtubeSpiritual}>TASTE</a>. Podcasts and recordings made for this site will join them.
           </p>
         </div>
         <ScreenWall videos={videos} />
       </header>
       <section className="band night watch">
-        <VideoWall videos={videos} />
+        <MediaLibrary videos={videos} />
       </section>
       <TopicDock title="Rather read?" />
     </>
@@ -201,31 +205,39 @@ const STEPS = [
   ["It goes live with your name", "You can ask us to change or remove it later."],
 ] as const;
 
-export function CommunityView({ articles }: { articles: ArticleSummary[] }) {
+export function FriendCircleView({ articles }: { articles: ArticleSummary[] }) {
   return (
     <>
       <header className="band head-3d" data-topic="learning-personal-growth">
         <div>
-          <h1>Written by readers</h1>
-          <p>This space isn&apos;t only for Ravi&apos;s perspective. Share what you know, so that we can learn from one another. An editor reads every article before it&apos;s published.</p>
+          <h1>Friend Circle</h1>
+          <p>A space for sharing knowledge, experiences and perspectives, and learning from one another.</p>
           <p className="acts">
             <Link className="btn light" href="/submit">
-              Write an article
+              Contribute
             </Link>
           </p>
         </div>
         <Spinner topic="learning-personal-growth" priority />
       </header>
       <section className="band">
-        <div className="letters">
-          {articles.map((a) => (
-            <ReaderCard key={a.slug} article={a} />
-          ))}
+        <FriendLibrary articles={articles} />
+        {articles.some((a) => a.sample) && <p className="small">These are samples, until the first contributions arrive.</p>}
+      </section>
+      <section className="band night tell">
+        <h2>Wish to contribute?</h2>
+        <div className="prose">
+          <p>We welcome thoughts, experiences, knowledge, different perspectives and opportunities to collaborate.</p>
+          <p>Friend Circle is a curated space, not an open social network. An editor reads every contribution before it&apos;s published.</p>
+          <ul>
+            {CONTRIBUTION_TYPES.map((c) => (
+              <li key={c.slug}>{c.name}</li>
+            ))}
+          </ul>
         </div>
-        {articles.some((a) => a.sample) && <p className="small">These two are samples, until the first reader articles arrive.</p>}
       </section>
       <section className="band gold">
-        <h2>What happens to your article</h2>
+        <h2>What happens to your contribution</h2>
         <ol className="steps">
           {STEPS.map(([title, text]) => (
             <li key={title} data-reveal>
@@ -237,6 +249,7 @@ export function CommunityView({ articles }: { articles: ArticleSummary[] }) {
           ))}
         </ol>
       </section>
+      <GetInTouch />
     </>
   );
 }
@@ -245,7 +258,7 @@ export function SubmitView() {
   return (
     <>
       <header className="band title">
-        <h1>Write an article</h1>
+        <h1>Contribute to Friend Circle</h1>
         <p>
           Tell it the way you&apos;d tell a friend. Read the <Link href="/contributors">contributor guidelines</Link> if you&apos;d like to know what we look for.
         </p>
@@ -374,6 +387,7 @@ export function AboutView() {
           </p>
         </div>
       </section>
+      <GetInTouch />
     </>
   );
 }
@@ -418,8 +432,8 @@ export function NotFoundView() {
         <h1>This page isn&apos;t here</h1>
         <p>It may have moved, or the link may be mistyped.</p>
         <p className="acts">
-          <Link className="btn light" href="/articles">
-            Browse articles
+          <Link className="btn light" href="/blogs">
+            Read the blogs
           </Link>
           <Link className="btn ghost" href="/search">
             Search the site

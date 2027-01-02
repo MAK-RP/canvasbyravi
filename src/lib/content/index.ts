@@ -28,9 +28,9 @@ async function allVideos(): Promise<Video[]> {
 const toSummary = ({ html: _html, headings: _headings, ...rest }: Article): ArticleSummary => rest;
 
 interface ArticleQuery {
-  locale?: Locale;
+  locale?: Locale | "all";
   topic?: TopicSlug;
-  /** "house" is Ravi and the team, "reader" is the community. */
+  /** "house" is Ravi and the team, "reader" is Friend Circle. */
   from?: "house" | "reader";
   limit?: number;
 }
@@ -38,7 +38,7 @@ interface ArticleQuery {
 /** Published articles, newest first. */
 export async function getArticles({ locale = DEFAULT_LOCALE, topic, from, limit }: ArticleQuery = {}): Promise<ArticleSummary[]> {
   return (await allArticles())
-    .filter((a) => a.locale === locale)
+    .filter((a) => locale === "all" || a.locale === locale)
     .filter((a) => !topic || a.topic === topic)
     .filter((a) => !from || (a.author.kind === "reader") === (from === "reader"))
     .slice(0, limit)
@@ -46,7 +46,8 @@ export async function getArticles({ locale = DEFAULT_LOCALE, topic, from, limit 
 }
 
 export async function getArticle(slug: string, locale: Locale = DEFAULT_LOCALE): Promise<Article | null> {
-  return (await allArticles()).find((a) => a.slug === slug && a.locale === locale) ?? null;
+  const found = (await allArticles()).filter((a) => a.slug === slug);
+  return found.find((a) => a.locale === locale) ?? found[0] ?? null;
 }
 
 /** Same topic first, then the newest of the rest. */
@@ -76,10 +77,10 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " 
 export async function getSearchEntries(): Promise<SearchEntry[]> {
   const [articles, videos] = await Promise.all([allArticles(), allVideos()]);
   return [
-    ...articles.filter((a) => a.locale === DEFAULT_LOCALE).map((a): SearchEntry => {
+    ...articles.map((a): SearchEntry => {
       const type = a.author.kind === "reader" ? "reader" : "article";
       return {
-        href: `/${type === "reader" ? "community" : "articles"}/${a.slug}`,
+        href: `/${type === "reader" ? "friend-circle" : "blogs"}/${a.slug}`,
         title: a.title,
         summary: a.summary,
         topic: a.topic,
@@ -88,7 +89,7 @@ export async function getSearchEntries(): Promise<SearchEntry[]> {
       };
     }),
     ...videos.map((v): SearchEntry => ({
-      href: "/watch", title: v.title, summary: v.description ?? "", topic: v.topic, type: "video", text: `${v.title} ${v.description ?? ""}`.toLowerCase(),
+      href: "/audios-videos", title: v.title, summary: v.description ?? "", topic: v.topic, type: "video", text: `${v.title} ${v.description ?? ""}`.toLowerCase(),
     })),
   ];
 }

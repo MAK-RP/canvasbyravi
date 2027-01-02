@@ -2,6 +2,7 @@
 title: "Read a balance sheet like a story"
 summary: "You don't need an accounting degree to understand a company. Start with three questions, in this order."
 topic: finance-investing
+type: articles-analysis
 author:
   name: "Ravi Pant"
   kind: ravi

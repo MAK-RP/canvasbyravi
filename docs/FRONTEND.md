@@ -23,11 +23,11 @@ e2e/                      Browser tests
 
 | Address | Page |
 |---|---|
-| `/` | Opening scene, five topics, marquee, latest articles, videos, Ravi, readers, newsletter |
-| `/articles`, `/articles/<slug>` | Articles by Ravi and the team |
-| `/topics/<topic>` | Everything on one topic |
-| `/watch` | Videos, by length |
-| `/community`, `/community/<slug>` | Articles by readers |
+| `/` | Opening scene, seven topics, marquee, blogs, videos, About me, Friend Circle, Get in touch, newsletter |
+| `/blogs`, `/blogs/<slug>` | Writing by Ravi and the team, by type of writing |
+| `/domains/<topic>` | Everything on one topic |
+| `/audios-videos` | Audio, video and podcasts |
+| `/friend-circle`, `/friend-circle/<slug>` | Contributions by other people, by type of contribution |
 | `/submit` | Article form with live preview and saved draft |
 | `/about`, `/search` | About Ravi, and search |
 | `/privacy` `/terms` `/disclaimer` `/cookies` `/contributors` `/grievance` | Policies |
@@ -47,7 +47,8 @@ Create `content/articles/my-article.md`. The file name becomes its address.
 ---
 title: "My article"
 summary: "Between 40 and 160 characters. Search results show this."
-topic: finance
+topic: finance-investing
+type: articles-analysis
 author:
   name: "Ravi Pant"
   kind: ravi
@@ -67,7 +68,7 @@ Add an entry to `content/videos.json`. `youtubeId` is the 11 characters after `v
 
 | File | What it does |
 |---|---|
-| `src/three/objects.ts` | Builds the five objects in code. There are no model files to download. |
+| `src/three/objects.ts` | Builds the seven objects in code. There are no model files to download. |
 | `src/three/studio.ts` | Renderer, lights, reflections and camera, shared by every scene |
 | `src/three/orbit.ts` | The big scene on Home and About |
 | `src/three/single.ts` | One object that turns and can be dragged, at the top of article and topic pages |
@@ -94,7 +95,13 @@ With reduced motion, everything is visible and still.
 - `next-up.tsx`: a small bar with the time left and the next article. It appears about a third of the way in, can be closed, and leaves at the end.
 - In the article, before the third section: one article on another topic and one video. Articles with fewer than three sections skip this.
 - After the article: one large "Read this next", two more articles and a second video.
-- `topic-dock.tsx`: all five topics, at the end of article, topic and Watch pages.
+- `topic-dock.tsx`: every topic, at the end of article, topic and Watch pages.
+
+## Search and filters
+
+`src/components/library.tsx` holds the search box and filters for all three sections. The lists of types, formats and languages are the owners' own, in `src/lib/content/kinds.ts`. Hindi articles show in the lists and have their own pages. Menus and headings are in English only.
+
+"Get in touch" shows the address in `NEXT_PUBLIC_CONTACT_EMAIL`. It is a setting so that it stays out of this public repository. Without it, the button opens LinkedIn.
 
 ## Search engines
 

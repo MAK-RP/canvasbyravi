@@ -3,7 +3,7 @@ import { getVideos } from "@/lib/content";
 import { pageMeta, videoLd } from "@/lib/seo";
 import { WatchView } from "@/views/pages";
 
-export const metadata = pageMeta("Watch", "Short and long videos by CA Ravi Pant on finance, the share market, information security and spiritual life.", "/watch");
+export const metadata = pageMeta("Audios & Videos", "Explore, watch and listen. Videos, audio and podcasts by CA Ravi Pant on finance, security, spirituality and everyday life.", "/audios-videos");
 
 export default async function Page() {
   const videos = await getVideos();

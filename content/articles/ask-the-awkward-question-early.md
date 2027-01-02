@@ -2,6 +2,7 @@
 title: "Ask the awkward question early"
 summary: "Good governance is often one person willing to ask what everyone else is thinking."
 topic: governance-risk
+type: notes-reflections
 author:
   name: "Ravi Pant"
   kind: ravi

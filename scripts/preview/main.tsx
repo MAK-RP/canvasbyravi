@@ -9,7 +9,7 @@ import data from "@/generated/content.json";
 import type { Article, Policy, Video } from "@/lib/content/types";
 import { TOPICS } from "@/lib/content/topics";
 import { HomeView } from "@/views/home";
-import { AboutView, ArticlesView, ArticleView, CommunityView, NotFoundView, PolicyView, SearchView, SubmitView, TopicView, WatchView } from "@/views/pages";
+import { AboutView, ArticlesView, ArticleView, FriendCircleView, NotFoundView, PolicyView, SearchView, SubmitView, TopicView, WatchView } from "@/views/pages";
 
 const all = data.articles as Article[];
 const videos = data.videos as Video[];
@@ -21,18 +21,18 @@ function view(path: string): ReactNode {
   const [section = "", name] = path.slice(1).split("/");
   const article = all.find((a) => a.slug === name);
   if (article) {
-    const others = all.filter((a) => a !== article);
+    const others = all.filter((a) => a !== article && a.locale === article.locale);
     return <ArticleView article={article} related={[...others.filter((a) => a.topic === article.topic), ...others.filter((a) => a.topic !== article.topic)].slice(0, 4)} videos={videos} />;
   }
-  const topic = section === "topics" && TOPICS.find((t) => t.slug === name);
+  const topic = section === "domains" && TOPICS.find((t) => t.slug === name);
   if (topic) return <TopicView topic={topic} articles={all.filter((a) => a.topic === topic.slug)} videos={videos.filter((v) => v.topic === topic.slug)} />;
   const policy = policies.find((p) => p.slug === section);
   if (policy) return <PolicyView policy={policy} all={policies} />;
   const pages: Record<string, ReactNode> = {
-    "": <HomeView articles={house} readers={readers} videos={videos.filter((v) => v.featured)} />,
-    articles: <ArticlesView articles={house} />,
-    watch: <WatchView videos={videos} />,
-    community: <CommunityView articles={readers} />,
+    "": <HomeView articles={house.filter((a) => a.locale === "en")} readers={readers} videos={videos.filter((v) => v.featured)} />,
+    blogs: <ArticlesView articles={house} />,
+    "audios-videos": <WatchView videos={videos} />,
+    "friend-circle": <FriendCircleView articles={readers} />,
     submit: <SubmitView />,
     about: <AboutView />,
     search: <SearchView />,

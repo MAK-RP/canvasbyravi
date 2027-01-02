@@ -61,7 +61,7 @@ export function Newsletter() {
       <label className="tick">
         <input id="news-consent" type="checkbox" name="consent" aria-invalid={!!invalid.consent} aria-describedby="news-status" />
         <span>
-          Email me new articles. I can unsubscribe at any time. <Link href="/privacy">Privacy policy</Link>
+          Email me when something new is published. I can unsubscribe at any time. <Link href="/privacy">Privacy policy</Link>
         </span>
       </label>
       <Trap />

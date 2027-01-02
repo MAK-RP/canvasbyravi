@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ArticleSummary } from "@/lib/content/types";
+import { typeName } from "@/lib/content/kinds";
 import { getTopic } from "@/lib/content/topics";
 import { articleHref, asset, formatDate } from "@/lib/site";
 import { angleFor, ObjectPicture } from "./object-picture";
@@ -7,6 +8,7 @@ import { angleFor, ObjectPicture } from "./object-picture";
 export function Meta({ article }: { article: ArticleSummary }) {
   return (
     <p className="meta">
+      <span>{typeName(article.type)}</span>
       <span>{getTopic(article.topic).name}</span>
       <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
       <span>{article.readingMinutes} min read</span>
@@ -38,18 +40,19 @@ export function ArticleCard({ article, size = "normal", heading: H = "h3" }: { a
   );
 }
 
-/** Reader articles are sheets of paper. The words and the writer's name carry them. */
-export function ReaderCard({ article }: { article: ArticleSummary }) {
+/** Friend Circle contributions are sheets of paper. The words and the writer's name carry them. */
+export function ReaderCard({ article, heading: H = "h3" }: { article: ArticleSummary; heading?: "h2" | "h3" }) {
   return (
     <div className="sheet-wrap" data-reveal>
       <article className="paper" data-topic={article.topic} data-tilt>
         <ObjectPicture topic={article.topic} angle={angleFor(article.slug)} />
-        <h3 lang={article.locale}>
+        <H lang={article.locale}>
           <Link href={articleHref(article)}>{article.title}</Link>
-        </h3>
+        </H>
         <p lang={article.locale}>{article.summary}</p>
         <p className="by">
-          {article.author.name}, on {getTopic(article.topic).name.toLowerCase()}
+          {article.author.name}
+          <span>{typeName(article.type)}</span>
         </p>
       </article>
     </div>

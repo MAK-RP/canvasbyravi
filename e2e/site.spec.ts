@@ -2,8 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const PAGES = [
-  "/", "/articles", "/articles/read-a-balance-sheet-like-a-story", "/topics/philosophy-spirituality", "/watch", "/community",
-  "/community/what-my-grandmothers-ledger-taught-me", "/submit", "/about", "/search", "/privacy", "/terms", "/disclaimer",
+  "/", "/blogs", "/blogs/read-a-balance-sheet-like-a-story", "/domains/philosophy-spirituality", "/audios-videos", "/friend-circle",
+  "/friend-circle/what-my-grandmothers-ledger-taught-me", "/submit", "/about", "/search", "/privacy", "/terms", "/disclaimer",
   "/cookies", "/contributors", "/grievance",
 ];
 
@@ -61,7 +61,7 @@ test("the submission form explains mistakes and keeps the draft", async ({ page 
 test("nothing is requested from YouTube before play", async ({ page }) => {
   const outside: string[] = [];
   page.on("request", (r) => !r.url().startsWith("http://localhost") && !r.url().startsWith("data:") && outside.push(r.url()));
-  await page.goto("/watch", { waitUntil: "networkidle" });
+  await page.goto("/audios-videos", { waitUntil: "networkidle" });
   expect(outside).toEqual([]);
   await page.route("https://www.youtube-nocookie.com/**", (route) => route.fulfill({ body: "player" }));
   await page.getByRole("button", { name: /Falling Behind/ }).click();
@@ -71,19 +71,19 @@ test("nothing is requested from YouTube before play", async ({ page }) => {
 
 test("placeholder content stays out of search engines", async ({ request }) => {
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
-  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/articles/read-a-balance");
+  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/blogs/read-a-balance");
 });
 
 test("menu opens on a phone", async ({ page, isMobile }) => {
   test.skip(!isMobile);
   await page.goto("/");
   await page.getByRole("button", { name: "Menu" }).click();
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About" }).click();
-  await expect(page).toHaveURL("/about");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Blogs" }).click();
+  await expect(page).toHaveURL("/blogs");
 });
 
 test("an article offers more to read, during and after", async ({ page }) => {
-  await page.goto("/articles/the-otp-you-should-never-read-aloud");
+  await page.goto("/blogs/the-otp-you-should-never-read-aloud");
   const bar = page.getByRole("complementary", { name: "Next article" });
   await expect(bar).toBeHidden();
   await page.getByRole("heading", { name: "What to do in the moment" }).scrollIntoViewIfNeeded();
@@ -96,4 +96,21 @@ test("an article offers more to read, during and after", async ({ page }) => {
   await page.getByRole("link", { name: /Read this next/ }).click();
   await expect(page).not.toHaveURL(/the-otp/);
   await expect(page.locator("h1")).toBeVisible();
+});
+
+test("friend circle and blogs can be filtered", async ({ page }) => {
+  await page.goto("/friend-circle");
+  await page.getByRole("button", { name: "Guest Contributions" }).click();
+  await expect(page.getByText("1 contribution", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Collaborations" }).click();
+  await expect(page.getByText("Nothing here yet for that choice.")).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.getByText("2 contributions", { exact: true })).toBeVisible();
+  await page.goto("/blogs");
+  await page.getByLabel("Language").selectOption("hi");
+  await page.getByRole("link", { name: /OTP किसी को/ }).click();
+  await expect(page.locator("h1")).toHaveAttribute("lang", "hi");
+  await page.goto("/audios-videos");
+  await page.getByLabel("Domain").selectOption("finance-investing");
+  await expect(page.getByText("5 recordings", { exact: true })).toBeVisible();
 });

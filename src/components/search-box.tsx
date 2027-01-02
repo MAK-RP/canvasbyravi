@@ -7,7 +7,7 @@ import { getTopic, TOPICS } from "@/lib/content/topics";
 import { loadSearchIndex } from "@/lib/search-index";
 import { topicHref } from "@/lib/site";
 
-const KIND = { article: "Article", reader: "Reader article", video: "Video" };
+const KIND = { article: "Blog", reader: "Friend Circle", video: "Video" };
 
 function find(index: SearchEntry[], query: string) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -35,7 +35,7 @@ export function SearchBox({ id, autoFocus, onPick }: { id: string; autoFocus?: b
   const hits = index && query.trim() ? find(index, query) : [];
   return (
     <div className="finder" role="search">
-      <label htmlFor={id}>Search articles and videos</label>
+      <label htmlFor={id}>Search blogs, videos and Friend Circle</label>
       <input ref={input} id={id} type="search" autoComplete="off" placeholder="Try “OTP” or “budget”" value={query} onChange={(e) => setQuery(e.target.value)} />
       <p role="status" className="count">
         {!query.trim() ? "" : !index ? "Loading…" : hits.length ? `${hits.length} ${hits.length === 1 ? "result" : "results"}` : `Nothing matches “${query}”. Try a shorter word, or pick a topic.`}

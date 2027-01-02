@@ -26,6 +26,8 @@ export function toArticle(doc: ArticleDoc, author?: AuthorDoc): Article {
     title: doc.title,
     summary: doc.summary,
     topic: doc.topic,
+    // The CMS has no field for this yet.
+    type: author?.kind === 'reader' ? 'guest-contributions' : 'articles-analysis',
     author: toAuthor(author),
     publishedAt: day(publishedAt),
     ...(day(doc.updatedAt) > day(publishedAt) && { updatedAt: day(doc.updatedAt) }),

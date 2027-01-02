@@ -2,6 +2,7 @@
 title: "The OTP you should never read aloud"
 summary: "Most fraud calls follow the same five steps. Learn the script once, and you'll hear it coming every time."
 topic: fraud-information-security
+type: knowledge-learning
 author:
   name: "Ravi Pant"
   kind: ravi

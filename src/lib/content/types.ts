@@ -1,3 +1,5 @@
+import type { Medium, PieceFormat, PieceType } from "./kinds";
+
 /**
  * The contract between the pages and whatever stores the content.
  * Today it is Markdown in /content. Later it is the CMS. Pages only know these types.
@@ -48,6 +50,10 @@ export interface ArticleSummary {
   /** Up to 160 characters. Doubles as the meta description. */
   summary: string;
   topic: TopicSlug;
+  /** What kind of writing or contribution it is. See kinds.ts. */
+  type: PieceType;
+  /** "text" when left out. */
+  format?: PieceFormat;
   author: Author;
   /** ISO date, YYYY-MM-DD. */
   publishedAt: string;
@@ -73,6 +79,8 @@ export interface Video {
   /** The 11-character YouTube id, or null for a placeholder. */
   youtubeId: string | null;
   topic: TopicSlug;
+  /** "video" when left out. */
+  medium?: Medium;
   format: "short" | "long";
   /** Running time in seconds, if known. */
   seconds?: number;

@@ -2,6 +2,7 @@
 title: "The meeting that should have been a list"
 summary: "Most teams don't need more meetings. They need to know who is doing what, and by when."
 topic: business-management
+type: ideas-observations
 author:
   name: "Ravi Pant"
   kind: ravi

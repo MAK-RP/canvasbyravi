@@ -2,8 +2,9 @@
 title: "What my grandmother's ledger taught me"
 summary: "She never used the word \"budget\". She had a red notebook, a pencil, and a rule about visitors."
 topic: learning-personal-growth
+type: experiences-reflections
 author:
-  name: "Sample reader"
+  name: "Sample friend"
   kind: reader
 publishedAt: 2026-12-18
 featured: false

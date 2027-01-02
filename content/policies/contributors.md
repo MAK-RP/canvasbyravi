@@ -1,15 +1,15 @@
 ---
 title: "Contributor guidelines"
-updatedAt: 2027-01-01
+updatedAt: 2027-01-02
 order: 5
 ---
 
-Readers are welcome to write for Canvas by Ravi. An editor reads every article before it is published.
+Everyone is welcome to contribute to Friend Circle on Canvas by Ravi. An editor reads every contribution before it is published.
 
 ## What we're looking for
 
 - A real experience, a lesson or a clear explanation
-- Something about finance, markets, information security, spirituality or life
+- Something about finance, business, governance, security, philosophy, yoga or learning
 - At least 200 words, in plain English or Hindi
 - Your own work, not published elsewhere without telling us
 

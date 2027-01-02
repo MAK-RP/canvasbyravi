@@ -5,21 +5,21 @@ import { getArticle, getArticles, getRelated, getVideos } from "@/lib/content";
 import { articleLd, breadcrumbs, pageMeta } from "@/lib/seo";
 import { ArticleView } from "@/views/pages";
 
-type Props = PageProps<"/articles/[slug]">;
+type Props = PageProps<"/friend-circle/[slug]">;
 
 export async function generateStaticParams() {
-  return (await getArticles({ from: "house" })).map(({ slug }) => ({ slug }));
+  return (await getArticles({ from: "reader", locale: "all" })).map(({ slug }) => ({ slug }));
 }
 
 async function load(params: Props["params"]) {
   const article = await getArticle((await params).slug);
-  if (!article || article.author.kind === "reader") notFound();
+  if (!article || article.author.kind !== "reader") notFound();
   return article;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await load(params);
-  const path = `/articles/${a.slug}`;
+  const path = `/friend-circle/${a.slug}`;
   return pageMeta(a.title, a.summary, path, {
     authors: [{ name: a.author.name }],
     image: a.cover?.src ?? `/og/${a.slug}`,
@@ -31,7 +31,7 @@ export default async function Page({ params }: Props) {
   const article = await load(params);
   return (
     <>
-      <JsonLd data={[articleLd(article), breadcrumbs([["Home", "/"], ["Articles", "/articles"], [article.title, `/articles/${article.slug}`]])]} />
+      <JsonLd data={[articleLd(article), breadcrumbs([["Home", "/"], ["Friend Circle", "/friend-circle"], [article.title, `/friend-circle/${article.slug}`]])]} />
       <ArticleView article={article} related={await getRelated(article, 4)} videos={await getVideos()} />
     </>
   );

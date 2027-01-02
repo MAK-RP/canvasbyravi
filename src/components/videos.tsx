@@ -145,19 +145,11 @@ export function VideoReel({ videos }: { videos: Video[] }) {
   );
 }
 
-const FORMATS = [
-  ["all", "All"],
-  ["short", "Short"],
-  ["long", "Long"],
-] as const;
-
 export function VideoWall({ videos }: { videos: Video[] }) {
   const [playing, setPlaying] = useState<Video | null>(null);
-  const [format, setFormat] = useState<"all" | "short" | "long">("all");
   const group = (f: "long" | "short", title: string) => {
     const list = videos.filter((v) => v.format === f);
     return (
-      (format === "all" || format === f) &&
       list.length > 0 && (
         <section className="wall-group">
           <h2>{title}</h2>
@@ -172,13 +164,6 @@ export function VideoWall({ videos }: { videos: Video[] }) {
   };
   return (
     <>
-      <div className="chips" role="group" aria-label="Video length">
-        {FORMATS.map(([value, label]) => (
-          <button key={value} type="button" className="chip" aria-pressed={format === value} onClick={() => setFormat(value)}>
-            {label}
-          </button>
-        ))}
-      </div>
       {group("long", "Sit down and watch")}
       {group("short", "Short ones")}
       <Player video={playing} onClose={() => setPlaying(null)} />

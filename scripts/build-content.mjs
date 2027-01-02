@@ -10,6 +10,8 @@ import { z } from "zod";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const topic = z.enum(["finance-investing", "business-management", "governance-risk", "fraud-information-security", "philosophy-spirituality", "yoga-fitness", "learning-personal-growth"]);
+const writing = ["articles-analysis", "knowledge-learning", "notes-reflections", "book-learnings", "ideas-observations", "research-studies"];
+const contributions = ["guest-contributions", "shared-perspectives", "knowledge-learning", "experiences-reflections", "conversations-interviews", "collaborations", "research-projects"];
 // YAML turns bare dates into Date objects.
 const day = z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.iso.date());
 
@@ -17,6 +19,8 @@ const articleMeta = z.strictObject({
   title: z.string().min(8).max(110),
   summary: z.string().min(40).max(160),
   topic,
+  type: z.string(),
+  format: z.enum(["text", "audio", "video"]).optional(),
   locale: z.enum(["en", "hi"]).default("en"),
   author: z.strictObject({ name: z.string(), kind: z.enum(["ravi", "team", "reader"]), bio: z.string().optional(), url: z.url().optional() }),
   publishedAt: day,
@@ -24,13 +28,14 @@ const articleMeta = z.strictObject({
   featured: z.boolean().default(false),
   sample: z.boolean().default(false),
   draft: z.boolean().default(false),
-});
+}).refine((a) => (a.author.kind === "reader" ? contributions : writing).includes(a.type), { path: ["type"], error: "Use a type from src/lib/content/kinds.ts that fits the kind of author." });
 const videoList = z.array(
   z.strictObject({
     id: z.string(),
     title: z.string(),
     youtubeId: z.string().regex(/^[\w-]{11}$/).nullable(),
     topic,
+    medium: z.enum(["audio", "video", "podcast"]).optional(),
     format: z.enum(["short", "long"]),
     seconds: z.int().positive().optional(),
     featured: z.boolean(),
@@ -102,14 +107,14 @@ if (!videos.success) fail("content/videos.json", videos.error);
 
 const search = [
   ...articles.map((a) => ({
-    href: `/${a.author.kind === "reader" ? "community" : "articles"}/${a.slug}`,
+    href: `/${a.author.kind === "reader" ? "friend-circle" : "blogs"}/${a.slug}`,
     title: a.title,
     summary: a.summary,
     topic: a.topic,
     type: a.author.kind === "reader" ? "reader" : "article",
     text: `${a.title} ${a.summary} ${plain(a.html)}`.toLowerCase(),
   })),
-  ...videos.data.map((v) => ({ href: "/watch", title: v.title, summary: v.description ?? "", topic: v.topic, type: "video", text: `${v.title} ${v.description ?? ""}`.toLowerCase() })),
+  ...videos.data.map((v) => ({ href: "/audios-videos", title: v.title, summary: v.description ?? "", topic: v.topic, type: "video", text: `${v.title} ${v.description ?? ""}`.toLowerCase() })),
 ];
 
 await mkdir(path.join(root, "src/generated"), { recursive: true });

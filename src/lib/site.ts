@@ -8,7 +8,9 @@ export const INDEXABLE = process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
 export const SITE = {
   name: "Canvas by Ravi",
   author: "Ravi Pant",
-  description: "Articles and videos by CA Ravi Pant and his readers on money, markets, information security, spirituality and everyday life.",
+  description: "Blogs, audios and videos by CA Ravi Pant and friends on money, markets, information security, spirituality and everyday life.",
+  /** Set NEXT_PUBLIC_CONTACT_EMAIL to show an address under "Get in touch". */
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
   linkedin: "https://www.linkedin.com/in/ca-ravi-pant/",
   youtube: "https://www.youtube.com/@caRaviPant",
   youtubeSpiritual: "https://www.youtube.com/@growwithTASTE",
@@ -19,15 +21,15 @@ export const SITE = {
 export const asset = (path: string) => (process.env.NEXT_PUBLIC_DESIGN_PREVIEW === "true" && path.startsWith("/") ? path.slice(1) : path);
 
 export const NAV = [
-  { href: "/articles", label: "Articles" },
-  { href: "/watch", label: "Watch" },
-  { href: "/community", label: "Community" },
-  { href: "/about", label: "About" },
+  { href: "/", label: "Home" },
+  { href: "/audios-videos", label: "Audios & Videos" },
+  { href: "/blogs", label: "Blogs" },
+  { href: "/friend-circle", label: "Friend Circle" },
 ];
 
 export const articleHref = (a: Pick<ArticleSummary, "slug" | "author">) =>
-  `/${a.author.kind === "reader" ? "community" : "articles"}/${a.slug}`;
-export const topicHref = (slug: TopicSlug) => `/topics/${slug}`;
+  `/${a.author.kind === "reader" ? "friend-circle" : "blogs"}/${a.slug}`;
+export const topicHref = (slug: TopicSlug) => `/domains/${slug}`;
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 export const formatDate = (iso: string) => dateFormat.format(new Date(iso));

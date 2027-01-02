@@ -13,10 +13,18 @@ The front end comes first. Steps 1 and 2 are paused until the owners approve it.
 7. Test on real phones and in Safari and Firefox.
 8. Launch: set `NEXT_PUBLIC_SITE_URL`, set `NEXT_PUBLIC_SITE_INDEXABLE` to `true`, and submit the sitemap to Google Search Console.
 
+## For the CMS, when it resumes
+
+The site has fields that the CMS can't fill yet. Until then, CMS articles all count as "Articles & Analysis", and contributions as "Guest Contributions".
+
+- Articles: type of writing or contribution, and format (written, audio or video)
+- Videos: medium (audio, video or podcast), and audio files that aren't on YouTube
+- Contribution form: type of contribution
+
 ## Needed from the owners
 
 - A larger photo of Ravi, and a yes or no to the company logo on his shirt
-- Approval of the design, the home page statement and the About page
+- Approval of the design
 - The first real articles, even as rough notes
 - Free accounts for Vercel (hosting), Cloudflare (spam check) and Resend (email)
 - Name and contact address of the grievance officer

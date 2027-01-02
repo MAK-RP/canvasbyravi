@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArticleCard, ReaderCard } from "@/components/cards";
 import { Newsletter } from "@/components/forms";
+import { GetInTouch } from "@/components/get-in-touch";
 import { Ribbons } from "@/components/marquee";
 import { ObjectPicture } from "@/components/object-picture";
 import { Portrait } from "@/components/portrait";
@@ -40,10 +41,10 @@ export function HomeView({ articles, readers, videos }: Props) {
               <b>Ravi Pant:</b> Chartered Accountant, content creator, generalist and lifelong learner.
             </p>
             <p className="acts">
-              <Link className="btn light" href="/articles">
-                Read the articles
+              <Link className="btn light" href="/blogs">
+                Read the blogs
               </Link>
-              <Link className="btn ghost" href="/watch">
+              <Link className="btn ghost" href="/audios-videos">
                 Watch videos
               </Link>
             </p>
@@ -77,8 +78,8 @@ export function HomeView({ articles, readers, videos }: Props) {
 
       <section className="band">
         <div className="head">
-          <h2>Latest writing</h2>
-          <Link href="/articles">All articles</Link>
+          <h2>Blogs</h2>
+          <Link href="/blogs">All blogs</Link>
         </div>
         <div className="latest">
           {latest.map((a, i) => (
@@ -89,13 +90,14 @@ export function HomeView({ articles, readers, videos }: Props) {
 
       <section className="band night watch">
         <div className="head">
-          <h2>Watch</h2>
-          <Link href="/watch">All videos</Link>
+          <h2>Audios &amp; Videos</h2>
+          <Link href="/audios-videos">See them all</Link>
         </div>
         <VideoReel videos={videos} />
       </section>
 
       <section className="band gold story" data-scene="middle">
+        <h2>About me</h2>
         <p style={{ "--n": words.length } as CSSProperties}>
           {words.map((word, i) => (
             <span key={i} style={{ "--i": i } as CSSProperties}>
@@ -104,32 +106,36 @@ export function HomeView({ articles, readers, videos }: Props) {
           ))}
         </p>
         <Link className="btn" href="/about">
-          More about Ravi
+          More about me
         </Link>
       </section>
 
       <section className="band">
         <div className="head">
-          <h2>Written by readers</h2>
-          <Link href="/community">All reader articles</Link>
+          <h2>Friend Circle</h2>
+          <Link href="/friend-circle">All contributions</Link>
         </div>
         <div className="letters">
           {readers.slice(0, 2).map((a) => (
             <ReaderCard key={a.slug} article={a} />
           ))}
           <div className="invite" data-reveal>
-            <p>Learned something the hard way? Write it down here.</p>
+            <p>Wish to contribute? Share what you know.</p>
             <Link className="btn" href="/submit">
-              Write an article
+              Contribute
             </Link>
           </div>
         </div>
       </section>
 
+      <GetInTouch />
+
       <section className="band news" data-topic="business-management">
         <div>
-          <h2>New articles, by email</h2>
-          <p>One email when something new is published. Nothing else.</p>
+          <h2>Follow along</h2>
+          <p>
+            Get new blogs, videos and contributions by email, or with the <a href="/feed.xml">RSS feed</a>.
+          </p>
         </div>
         <Newsletter />
       </section>

@@ -2,6 +2,7 @@
 title: "Patience is a skill, not a mood"
 summary: "We talk about patience as if it were weather inside us. Like any skill, it can be set up and practised."
 topic: finance-investing
+type: book-learnings
 author:
   name: "Ravi Pant"
   kind: ravi
