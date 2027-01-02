@@ -185,7 +185,7 @@ export function WatchView({ videos }: { videos: Video[] }) {
           <h1>Audios &amp; Videos</h1>
           <p>Explore, watch and listen.</p>
           <p>
-            From my two YouTube channels, <a href={SITE.youtube}>Finance</a> and <a href={SITE.youtubeSpiritual}>TASTE</a>. Podcasts and recordings made for this site will join them.
+            From my two YouTube channels, <a href={SITE.youtube}>Ravi Pant (@caRaviPant)</a> and <a href={SITE.youtubeSpiritual}>TASTE (@growwithTASTE)</a>. Podcasts and recordings made for this site will join them.
           </p>
         </div>
         <ScreenWall videos={videos} />

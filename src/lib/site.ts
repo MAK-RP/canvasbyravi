@@ -20,8 +20,8 @@ export const asset = (path: string) => (process.env.NEXT_PUBLIC_DESIGN_PREVIEW =
 
 export const NAV = [
   { href: "/", label: "Home" },
-  { href: "/audios-videos", label: "Audios & Videos" },
   { href: "/blogs", label: "Blogs" },
+  { href: "/audios-videos", label: "Audios & Videos" },
   { href: "/friend-circle", label: "Friend Circle" },
 ];
 
