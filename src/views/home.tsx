@@ -12,7 +12,7 @@ import { TOPICS } from "@/lib/content/topics";
 import { articleHref, topicHref } from "@/lib/site";
 
 const STORY =
-  "Ravi has spent over twenty years reading balance sheets and following money that went missing. Along the way he kept meeting the same truth: most trouble starts small, and a clear explanation at the right time can stop it.";
+  "I don't believe learning has to stay within one subject. Ideas that seem unrelated often explain each other. So this is a place to keep exploring, and to learn from one another.";
 
 interface Props {
   articles: ArticleSummary[];
@@ -30,8 +30,15 @@ export function HomeView({ articles, readers, videos }: Props) {
       <Stage>
         <section className="hero" data-chapter data-topic="home">
           <div className="copy">
-            <h1>Ravi Pant makes sense of money, risk and life.</h1>
-            <p>Articles and videos from a chartered accountant and fraud examiner, in words anyone can follow.</p>
+            <h1 className="triple">
+              <span>Exploring ideas. </span>
+              <span>Sharing experiences. </span>
+              <span>Learning together.</span>
+            </h1>
+            <p>A space for sharing thoughts, ideas and experiences, and learning from one another.</p>
+            <p className="who">
+              <b>Ravi Pant:</b> Chartered Accountant, content creator, generalist and lifelong learner.
+            </p>
             <p className="acts">
               <Link className="btn light" href="/articles">
                 Read the articles

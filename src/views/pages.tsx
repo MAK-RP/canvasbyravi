@@ -208,7 +208,7 @@ export function CommunityView({ articles }: { articles: ArticleSummary[] }) {
       <header className="band head-3d" data-topic="life">
         <div>
           <h1>Written by readers</h1>
-          <p>Your experience could save someone else the trouble. An editor reads every article before it&apos;s published.</p>
+          <p>This space isn&apos;t only for Ravi&apos;s perspective. Share what you know, so that we can learn from one another. An editor reads every article before it&apos;s published.</p>
           <p className="acts">
             <Link className="btn light" href="/submit">
               Write an article
@@ -269,8 +269,8 @@ const CREDENTIALS = [
 ] as const;
 
 const PATH = [
-  ["2010 to 2022", "Chief Operating Officer, SPICS, Dehradun", "Led audits, due diligence, forensic accounting and fraud investigations, mostly for banks and insurers."],
-  ["2022 to now", "Chief Financial Officer, TehriHills Consulting", "Looks after finance, and the information security, risk and compliance work that protects it."],
+  ["2010 to 2022", "Chief Operating Officer, SPICS, Dehradun", "I led audits, due diligence, forensic accounting and fraud investigations, mostly for banks and insurers."],
+  ["2022 to now", "Chief Financial Officer, TehriHills Consulting", "I look after finance, and the information security, risk and compliance work that protects it."],
 ] as const;
 
 export function AboutView() {
@@ -279,11 +279,8 @@ export function AboutView() {
       <Stage className="about-stage">
         <header className="hero" data-chapter data-topic="home">
           <div className="copy">
-            <h1>About Ravi</h1>
-            <p>
-              Ravi Pant is a chartered accountant who has spent over 22 years in finance, audit, fraud investigation and information security. He isn&apos;t currently in practice.
-              He works as a chief financial officer, and here he writes and makes videos about what those years taught him.
-            </p>
+            <h1>Ravi Pant</h1>
+            <p>Chartered Accountant, content creator, generalist and lifelong learner.</p>
             <p className="acts">
               <a className="btn light" href={SITE.youtube} rel="me noopener">
                 YouTube channel
@@ -296,8 +293,46 @@ export function AboutView() {
           <Portrait />
         </header>
       </Stage>
+      <section className="band tell">
+        <h2>About me</h2>
+        <div className="prose">
+          <p>I&apos;m a Chartered Accountant by profession, a content creator by interest, a generalist by choice and a lifelong learner.</p>
+          <p>
+            Over the last 22 years, my work has taken me across finance, business, corporate governance, risk management, information security, forensic accounting and fraud
+            investigation.
+          </p>
+          <p>
+            Beyond work, I enjoy exploring philosophy, spirituality, yoga, human behaviour and different perspectives on life. I don&apos;t believe learning has to stay within one
+            discipline. Areas of knowledge that seem unrelated often complement one another.
+          </p>
+        </div>
+      </section>
+      <section className="band gold tell">
+        <div>
+          <h2>About Canvas by Ravi</h2>
+          <div className="float-row" aria-hidden="true">
+            {TOPICS.map((t) => (
+              <ObjectPicture key={t.slug} topic={t.slug} />
+            ))}
+          </div>
+        </div>
+        <div className="prose">
+          <p>Canvas by Ravi grew out of my curiosity, and my wish to learn, explore and share.</p>
+          <p>Here I share my knowledge, experiences, thoughts and observations, from my work and from the rest of my life.</p>
+          <p>
+            I don&apos;t want this space to be limited to my own perspective. I&apos;d like you to share your knowledge, experiences and ideas too, so that we can learn from one
+            another.
+          </p>
+          <p>The idea is to keep exploring, learning and evolving, without being tied to any one subject.</p>
+          <p className="acts">
+            <Link className="btn" href="/submit">
+              Share your ideas
+            </Link>
+          </p>
+        </div>
+      </section>
       <section className="band night">
-        <h2>The road so far</h2>
+        <h2>My work so far</h2>
         <div className="path">
           {PATH.map(([when, role, text]) => (
             <div key={when} className="plaque" data-reveal data-tilt>
@@ -319,8 +354,8 @@ export function AboutView() {
           ))}
         </dl>
       </section>
-      <section className="band gold">
-        <h2>What he writes about</h2>
+      <section className="band pale">
+        <h2>What I write about</h2>
         <ul className="subjects">
           {TOPICS.map((t) => (
             <li key={t.slug}>
@@ -335,7 +370,7 @@ export function AboutView() {
         <div className="prose">
           <h2>What this site isn&apos;t</h2>
           <p>
-            Nothing here is investment, tax or legal advice. Ravi isn&apos;t registered with SEBI, and reading an article doesn&apos;t make you a client. Please read the{" "}
+            Nothing here is investment, tax or legal advice. I&apos;m not currently in practice as a Chartered Accountant, and I&apos;m not registered with SEBI. Reading an article doesn&apos;t make you a client. Please read the{" "}
             <Link href="/disclaimer">disclaimer</Link>.
           </p>
         </div>

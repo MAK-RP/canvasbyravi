@@ -23,7 +23,7 @@ Last updated: 1 January 2027
 | Articles | 8 samples by "Ravi Pant" and 2 by "Sample reader", all labelled as samples |
 | Videos | 15 real videos, chosen from both channels. Publishing dates, and lengths of short videos, are missing, so search engines don't get video data yet. |
 | Ravi's photo | The supplied 400 × 400 photo, which shows a company logo on the shirt. A larger one would look sharper. |
-| Home page statement and About page text | Draft wording for Ravi to approve |
+| Home page and About page text | Ravi's own words, lightly edited. The career and qualification lists come from his LinkedIn profile. |
 | Forms | They work locally. On the live site they say that they aren't open yet until email and the spam check are set up. |
 | Policies | Drafts that still need contact details and a lawyer's review |
 | Hindi | Articles can be marked as Hindi, but there are no Hindi pages or menus yet |

@@ -8,7 +8,7 @@ export const INDEXABLE = process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
 export const SITE = {
   name: "Canvas by Ravi",
   author: "Ravi Pant",
-  description: "Articles and videos by CA Ravi Pant on money, markets, information security, spirituality and everyday life.",
+  description: "Articles and videos by CA Ravi Pant and his readers on money, markets, information security, spirituality and everyday life.",
   linkedin: "https://www.linkedin.com/in/ca-ravi-pant/",
   youtube: "https://www.youtube.com/@caRaviPant",
   youtubeSpiritual: "https://www.youtube.com/@growwithTASTE",
