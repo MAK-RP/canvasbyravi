@@ -218,5 +218,29 @@
     "sample": false,
     "still": "/videos/A_o0-oPMVQo.webp",
     "description": "Why gold and real estate may not help during emergencies."
+  },
+  {
+    "id": "5AYGGVz2BC0",
+    "title": "The 3 Things That Create Fraud",
+    "youtubeId": "5AYGGVz2BC0",
+    "topic": "fraud-information-security",
+    "format": "short",
+    "seconds": 45,
+    "featured": false,
+    "sample": false,
+    "still": "/videos/5AYGGVz2BC0.webp",
+    "description": "How organisations can break the Fraud Triangle."
+  },
+  {
+    "id": "Rxpl5zOiOlE",
+    "title": "Your Brain Needs a Power Nap",
+    "youtubeId": "Rxpl5zOiOlE",
+    "topic": "learning-personal-growth",
+    "format": "short",
+    "seconds": 45,
+    "featured": false,
+    "sample": false,
+    "still": "/videos/Rxpl5zOiOlE.webp",
+    "description": "Why a 20-minute nap is not laziness."
   }
 ]

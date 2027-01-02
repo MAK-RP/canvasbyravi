@@ -7,7 +7,6 @@ author:
   name: "Ravi Pant"
   kind: ravi
 publishedAt: 2027-01-02
-featured: true
 ---
 
 An organisation may have well-defined policies, approval mechanisms and effective internal controls. But what happens when management itself bypasses these controls? For example, a payment may be processed without the required supporting documents or verification simply because a senior management official has instructed it.

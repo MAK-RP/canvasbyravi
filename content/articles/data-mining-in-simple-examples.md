@@ -9,7 +9,9 @@ author:
 publishedAt: 2027-01-02
 ---
 
-Data mining is not just about analysing large volumes of data. It is about discovering useful patterns, relationships and exceptions within that data.
+Data mining powers everything from your inbox to your shopping cart.
+
+It is not just about analysing large volumes of data. It is about discovering useful patterns, relationships and exceptions within that data.
 
 Some commonly used data mining techniques can be understood through simple everyday examples:
 
