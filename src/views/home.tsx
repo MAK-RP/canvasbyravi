@@ -12,7 +12,7 @@ import { TOPICS } from "@/lib/content/topics";
 import { articleHref, topicHref } from "@/lib/site";
 
 const STORY =
-  "I'm a Chartered Accountant who is curious about a lot more than accounts. I write and talk about what I learn here, and I'd love to learn from you too.";
+  "I am a Chartered Accountant by profession, but my curiosity extends well beyond finance. This is a space where I share what I learn, think and experience, and look forward to learning from you too.";
 
 interface Props {
   articles: ArticleSummary[];
