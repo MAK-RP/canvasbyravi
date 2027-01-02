@@ -7,7 +7,7 @@ author:
   name: "Ravi Pant"
   kind: ravi
 publishedAt: 2026-12-14
-featured: true
+featured: false
 sample: true
 ---
 

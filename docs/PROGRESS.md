@@ -37,3 +37,7 @@ Last updated: 1 January 2027
 - Lighthouse on a local copy on 1 January, before the light theme and the new sections, with its simulated phone: performance 96 on Home, 98 on an article, 98 on Watch and 100 on About. Accessibility was 100 on all four. Lighthouse ran without a graphics chip, so it measured the still pictures, not the moving 3D.
 - Search engines are blocked on purpose until launch.
 - Not tested yet: how smoothly the 3D runs on real phones and laptops, Safari, Firefox and the live host.
+
+## Real articles (2 January 2027)
+
+Five of Ravi's own articles are in `content/articles`, without the sample label: three on governance, one on the Fraud Triangle and one on the ripple effect of cyber news. The first four keep Ravi's wording. The ripple article is a shorter version of a LinkedIn post by Rajyavardhan Bhandari, credited at the end. It leaves out the names and gains of Indian shares on purpose, because Ravi isn't registered with SEBI and its education rules limit the use of price data less than 30 days old. The two governance samples were removed. The other samples stay until real articles replace them.
