@@ -1,7 +1,7 @@
 ---
 title: "One password is not a plan"
 summary: "If one key opens your home, your car and your locker, you have one problem waiting to become three."
-topic: security
+topic: fraud-information-security
 author:
   name: "Ravi Pant"
   kind: ravi

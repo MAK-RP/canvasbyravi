@@ -1,7 +1,7 @@
 ---
 title: "What my grandmother's ledger taught me"
 summary: "She never used the word \"budget\". She had a red notebook, a pencil, and a rule about visitors."
-topic: life
+topic: learning-personal-growth
 author:
   name: "Sample reader"
   kind: reader

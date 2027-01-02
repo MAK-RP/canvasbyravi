@@ -6,7 +6,15 @@ export const LOCALES = ["en", "hi"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
-export const TOPIC_SLUGS = ["finance", "markets", "security", "spirituality", "life"] as const;
+export const TOPIC_SLUGS = [
+  "finance-investing",
+  "business-management",
+  "governance-risk",
+  "fraud-information-security",
+  "philosophy-spirituality",
+  "yoga-fitness",
+  "learning-personal-growth",
+] as const;
 export type TopicSlug = (typeof TOPIC_SLUGS)[number];
 
 export interface Topic {

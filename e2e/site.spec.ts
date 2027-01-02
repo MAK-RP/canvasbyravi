@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const PAGES = [
-  "/", "/articles", "/articles/read-a-balance-sheet-like-a-story", "/topics/spirituality", "/watch", "/community",
+  "/", "/articles", "/articles/read-a-balance-sheet-like-a-story", "/topics/philosophy-spirituality", "/watch", "/community",
   "/community/what-my-grandmothers-ledger-taught-me", "/submit", "/about", "/search", "/privacy", "/terms", "/disclaimer",
   "/cookies", "/contributors", "/grievance",
 ];
@@ -92,7 +92,7 @@ test("an article offers more to read, during and after", async ({ page }) => {
   await bar.getByRole("button", { name: "Hide this bar" }).click();
   await expect(bar).toBeHidden();
   await expect(page.getByRole("complementary", { name: "More to explore" }).getByRole("link")).toHaveCount(1);
-  await expect(page.getByRole("navigation", { name: "Topics" }).getByRole("link")).toHaveCount(5);
+  await expect(page.getByRole("navigation", { name: "Topics" }).getByRole("link")).toHaveCount(7);
   await page.getByRole("link", { name: /Read this next/ }).click();
   await expect(page).not.toHaveURL(/the-otp/);
   await expect(page.locator("h1")).toBeVisible();

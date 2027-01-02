@@ -1,7 +1,7 @@
 ---
 title: "The job that said no"
 summary: "A rejection letter can look like a closed door. Sometimes it's a signpost you can only read later."
-topic: life
+topic: learning-personal-growth
 author:
   name: "Ravi Pant"
   kind: ravi

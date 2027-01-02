@@ -2,7 +2,7 @@ import { TOPICS } from "@/lib/content/topics";
 import { asset } from "@/lib/site";
 import { ObjectPicture } from "./object-picture";
 
-/** Ravi's photo with the five objects around it. The still objects step aside when the 3D ones arrive. */
+/** Ravi's photo with the topic objects around it. The still objects step aside when the 3D ones arrive. */
 export function Portrait() {
   return (
     <figure className="portrait">

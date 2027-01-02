@@ -148,14 +148,14 @@ export function startOrbit({ stage, canvas, photo, chapters, onReady, onGiveUp }
 
     things.forEach((t, i) => {
       // Where the object is while it circles the photo.
-      const pop = 1 - (1 - clamp(entrance * 1.7 - i * 0.14, 0, 1)) ** 3;
+      const pop = 1 - (1 - clamp(entrance * 1.7 - i * 0.1, 0, 1)) ** 3;
       const angle = t.phase + seconds * 0.32;
       const depth = Math.sin(angle);
-      const reach = radius * (phone ? 1.1 : 1.14) * (0.4 + pop * 0.6);
+      const reach = radius * (phone ? 1.13 : 1.18) * (0.4 + pop * 0.6);
       const ox = px + Math.cos(angle) * reach;
       const oy = py - depth * radius * 0.46 + Math.cos(angle + 0.7) * radius * 0.34;
       const oz = depth * 1.5;
-      const os = radius * (phone ? 0.36 : 0.4) * pop;
+      const os = radius * (phone ? 0.32 : 0.35) * pop;
 
       // Where it is for its own chapter. It waits for a moment, then leaves with the page.
       const away = p - (i + 1);

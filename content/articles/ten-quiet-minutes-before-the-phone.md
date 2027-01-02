@@ -1,7 +1,7 @@
 ---
 title: "Ten quiet minutes before the phone"
 summary: "The first thing you touch in the morning gets to set the tone for the day. Let it not be a screen."
-topic: spirituality
+topic: philosophy-spirituality
 author:
   name: "Ravi Pant"
   kind: ravi

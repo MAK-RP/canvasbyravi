@@ -1,5 +1,5 @@
 /**
- * The five topic objects, built from code. No model files are downloaded.
+ * The seven topic objects, built from code. No model files are downloaded.
  * Each fits in a ball of radius 1.2 around its own centre and faces the camera (+z).
  */
 import {
@@ -77,30 +77,119 @@ function coins(): Thing {
   return { root, tick: (t) => { top.position.y = 0.74 + Math.sin(t * 1.6) * 0.07; top.rotation.z = 0.5 + Math.sin(t * 0.8) * 0.5; } };
 }
 
-function chart(): Thing {
+/** A business that grows: five steps, each taller than the last, under a rising arrow. */
+function growth(): Thing {
   const root = new Group();
-  const up = gloss("#0fae74");
-  const down = gloss("#f2432b");
   const ivory = gloss("#fff3dc", 0.4);
   add(root, new RoundedBoxGeometry(2.25, 0.16, 0.8, 4, 0.07), ivory, 0, -0.98, 0);
-  const bars: [number, number, number, Material][] = [[-0.86, -0.5, 0.5, up], [-0.43, -0.32, 0.56, down], [0, -0.1, 0.78, up], [0.43, 0.02, 0.5, down], [0.86, 0.34, 0.92, up]];
-  const wick = new CylinderGeometry(0.028, 0.028, 1, 12);
-  const candles = bars.map(([x, y, h, m]) => {
-    const g = new Group();
-    add(g, new RoundedBoxGeometry(0.29, h, 0.29, 4, 0.05), m);
-    add(g, wick, ivory).scale.y = h + 0.42;
-    g.position.set(x, y, 0);
-    root.add(g);
-    return g;
+  const colours = ["#35c7a5", "#1fa3e0", "#2f6df0", "#6a4df0", "#f2622b"];
+  const bars = colours.map((c, i) => {
+    const h = 0.42 + i * 0.3;
+    const bar = add(root, new RoundedBoxGeometry(0.34, h, 0.42, 4, 0.06), gloss(c), -0.88 + i * 0.44, -0.9 + h / 2);
+    return { bar, h };
   });
-  const path = new CatmullRomCurve3([new Vector3(-1.1, -0.42, 0.42), new Vector3(-0.5, 0.06, 0.42), new Vector3(-0.1, -0.06, 0.42), new Vector3(0.45, 0.52, 0.42), new Vector3(0.95, 0.98, 0.42)]);
+  const path = new CatmullRomCurve3([new Vector3(-1.1, -0.2, 0.34), new Vector3(-0.5, 0.18, 0.34), new Vector3(0.1, 0.36, 0.34), new Vector3(0.9, 1, 0.34)]);
   const gold = metal("#ffc04a");
   add(root, new TubeGeometry(path, 60, 0.05, 12), gold);
-  const tip = add(root, new ConeGeometry(0.14, 0.28, 24), gold, 1.02, 1.05, 0.42);
-  tip.rotation.z = -0.83;
-  root.rotation.y = -0.42;
-  root.rotation.x = 0.12;
-  return { root, tick: (t) => candles.forEach((c, i) => (c.position.y = bars[i]![1] + Math.sin(t * 1.5 + i * 1.1) * 0.045)) };
+  add(root, new ConeGeometry(0.14, 0.28, 24), gold, 0.98, 1.07, 0.34).rotation.z = -0.85;
+  root.rotation.set(0.12, -0.42, 0);
+  return {
+    root,
+    tick: (t) =>
+      bars.forEach(({ bar, h }, i) => {
+        const s = 1 + Math.sin(t * 1.5 + i * 0.9) * 0.05;
+        bar.scale.y = s;
+        bar.position.y = -0.9 + (h * s) / 2;
+      }),
+  };
+}
+
+/** Brass scales that tip a little and settle again. */
+function scales(): Thing {
+  const root = new Group();
+  const brass = metal("#f2b04a", 0.22);
+  const wood = gloss("#8a3d1f", 0.35);
+  add(root, lathe([[0, 0], [0.62, 0], [0.64, 0.08], [0.56, 0.16], [0, 0.18]]), wood, 0, -1.12);
+  add(root, lathe([[0, 0], [0.2, 0], [0.12, 0.12], [0.065, 0.3], [0.06, 1.5], [0.1, 1.58], [0.06, 1.66], [0, 1.66]]), brass, 0, -0.96);
+  add(root, new SphereGeometry(0.12, 32, 24), brass, 0, 0.86);
+  const beam = new Group();
+  const arm = new CatmullRomCurve3([new Vector3(-0.92, 0.02, 0), new Vector3(-0.45, 0.1, 0), new Vector3(0, 0, 0), new Vector3(0.45, 0.1, 0), new Vector3(0.92, 0.02, 0)]);
+  add(beam, new TubeGeometry(arm, 60, 0.05, 12), brass);
+  beam.position.y = 0.66;
+  root.add(beam);
+  const bowl = lathe([[0, -0.16], [0.2, -0.13], [0.36, -0.03], [0.4, 0.03], [0.36, 0.03], [0.2, -0.07], [0, -0.1]]);
+  const string = new CylinderGeometry(0.012, 0.012, 1, 8);
+  const pans = [-1, 1].map((side) => {
+    const pan = new Group();
+    add(pan, bowl, brass, 0, -0.84);
+    for (let k = 0; k < 3; k++) {
+      const a = (k / 3) * Math.PI * 2 + 0.5;
+      const end = new Vector3(Math.cos(a) * 0.37, -0.82, Math.sin(a) * 0.37);
+      const line = add(pan, string, brass, end.x / 2, end.y / 2, end.z / 2);
+      line.scale.y = end.length();
+      line.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), end.clone().normalize());
+    }
+    if (side < 0) add(pan, new RoundedBoxGeometry(0.3, 0.3, 0.3, 4, 0.05), gloss("#2f8f5b"), 0, -0.76).rotation.y = 0.5;
+    else add(pan, new SphereGeometry(0.18, 32, 24), gloss("#f2622b"), 0, -0.76);
+    root.add(pan);
+    return { pan, side };
+  });
+  const tip = (angle: number) => {
+    beam.rotation.z = angle;
+    pans.forEach(({ pan, side }) => pan.position.set(Math.cos(angle) * 0.92 * side, 0.68 + Math.sin(angle) * 0.92 * side, 0));
+  };
+  tip(0.08);
+  root.rotation.set(0.14, -0.3, 0);
+  return { root, tick: (t) => tip(Math.sin(t * 0.9) * 0.13) };
+}
+
+/** A rolled yoga mat with a kettlebell in front of it. */
+function fitness(): Thing {
+  const root = new Group();
+  const turns: Vector3[] = [];
+  for (let i = 0; i <= 120; i++) {
+    const a = (i / 120) * Math.PI * 7;
+    const r = 0.08 + (i / 120) * 0.38;
+    turns.push(new Vector3(Math.cos(a) * r, Math.sin(a) * r, 0));
+  }
+  const mat = new Group();
+  const length = 2.1;
+  // The roll is a spiral wall, drawn as a strip along the curve.
+  const strip: number[] = [];
+  const faces: number[] = [];
+  const half = 0.03;
+  turns.forEach((p, i) => {
+    const r = Math.hypot(p.x, p.y);
+    for (const s of [-half, half]) for (const z of [-length / 2, length / 2]) strip.push((p.x / r) * (r + s), (p.y / r) * (r + s), z);
+    if (i === 0) return;
+    const a = (i - 1) * 4, b = i * 4;
+    faces.push(a + 2, b + 2, a + 3, b + 2, b + 3, a + 3, a, a + 1, b, b, a + 1, b + 1, a + 1, a + 3, b + 1, b + 1, a + 3, b + 3, a, b, a + 2, b, b + 2, a + 2);
+  });
+  const roll = new BufferGeometry();
+  roll.setAttribute("position", new Float32BufferAttribute(strip, 3));
+  roll.setIndex(faces);
+  const purple = gloss("#7d4be0", 0.6);
+  purple.side = DoubleSide;
+  add(mat, toCreasedNormals(roll, 0.5), purple);
+  const strap = gloss("#ffd778", 0.4);
+  for (const z of [-0.55, 0.55]) add(mat, new CylinderGeometry(0.5, 0.5, 0.12, 64, 1, true), strap, 0, 0, z).rotation.x = Math.PI / 2;
+  mat.rotation.y = Math.PI / 2 - 0.5;
+  mat.position.set(0.1, -0.5, -0.45);
+  root.add(mat);
+  const bell = new Group();
+  const iron = gloss("#ff6f4a", 0.28);
+  add(bell, lathe([[0, -0.5], ...Array.from({ length: 22 }, (_, i): [number, number] => [Math.sin(0.5 + (i / 21) * 2.64) * 0.55, -Math.cos(0.5 + (i / 21) * 2.64) * 0.55 - 0.05])]), iron);
+  const grip = new CatmullRomCurve3([new Vector3(-0.27, 0.2, 0), new Vector3(-0.38, 0.62, 0), new Vector3(-0.2, 0.9, 0), new Vector3(0.2, 0.9, 0), new Vector3(0.38, 0.62, 0), new Vector3(0.27, 0.2, 0)]);
+  add(bell, new TubeGeometry(grip, 60, 0.085, 16), metal("#e6ecf5", 0.18));
+  const badge = add(bell, new CylinderGeometry(0.2, 0.2, 0.04, 48), gloss("#fff3dc", 0.4), 0, -0.08, 0.52);
+  badge.rotation.x = Math.PI / 2;
+  bell.position.set(0.16, -0.44, 0.62);
+  root.add(bell);
+  root.rotation.set(0.22, -0.16, 0);
+  root.position.y = 0.12;
+  const holder = new Group();
+  holder.add(root);
+  return { root: holder, tick: (t) => { bell.position.y = -0.42 + Math.abs(Math.sin(t * 1.3)) * 0.12; bell.rotation.z = Math.sin(t * 1.3) * 0.07; } };
 }
 
 function lock(): Thing {
@@ -257,7 +346,15 @@ function compass(): Thing {
   return { root: holder, tick: (t) => (needle.rotation.y = 0.6 + Math.sin(t * 1.1) * 0.5 + Math.sin(t * 2.7) * 0.14) };
 }
 
-const MAKERS: Record<TopicSlug, () => Thing> = { finance: coins, markets: chart, security: lock, spirituality: lotus, life: compass };
+const MAKERS: Record<TopicSlug, () => Thing> = {
+  "finance-investing": coins,
+  "business-management": growth,
+  "governance-risk": scales,
+  "fraud-information-security": lock,
+  "philosophy-spirituality": lotus,
+  "yoga-fitness": fitness,
+  "learning-personal-growth": compass,
+};
 
 /** The object inside an extra group, so its owner can move and spin it freely. */
 export function makeThing(topic: TopicSlug): Thing {

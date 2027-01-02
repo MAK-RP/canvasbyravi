@@ -1,7 +1,7 @@
 ---
 title: "Learning to sit still at fifty-two"
 summary: "I thought meditation was for calm people. It turns out that it's for the rest of us."
-topic: spirituality
+topic: yoga-fitness
 author:
   name: "Sample reader"
   kind: reader

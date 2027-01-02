@@ -1,7 +1,7 @@
 ---
 title: "A budget you'll still use in March"
 summary: "Most budgets fail because they describe a person who doesn't exist. Start with the one who does."
-topic: finance
+topic: finance-investing
 author:
   name: "Ravi Pant"
   kind: ravi

@@ -9,7 +9,7 @@ import sanitizeHtml from "sanitize-html";
 import { z } from "zod";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const topic = z.enum(["finance", "markets", "security", "spirituality", "life"]);
+const topic = z.enum(["finance-investing", "business-management", "governance-risk", "fraud-information-security", "philosophy-spirituality", "yoga-fitness", "learning-personal-growth"]);
 // YAML turns bare dates into Date objects.
 const day = z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.iso.date());
 

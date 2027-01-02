@@ -51,11 +51,12 @@ export function HomeView({ articles, readers, videos }: Props) {
           <Portrait />
         </section>
 
-        {TOPICS.map((t) => {
+        {TOPICS.map((t, i) => {
           const newest = articles.find((a) => a.topic === t.slug);
           return (
             <section key={t.slug} className="chapter" data-chapter data-topic={t.slug}>
               <div className="copy" data-reveal>
+                {i === 0 && <p className="explore">What I explore</p>}
                 <h2>
                   <Link href={topicHref(t.slug)}>{t.name}</Link>
                 </h2>
@@ -125,7 +126,7 @@ export function HomeView({ articles, readers, videos }: Props) {
         </div>
       </section>
 
-      <section className="band news" data-topic="markets">
+      <section className="band news" data-topic="business-management">
         <div>
           <h2>New articles, by email</h2>
           <p>One email when something new is published. Nothing else.</p>

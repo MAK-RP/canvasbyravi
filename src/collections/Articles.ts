@@ -4,7 +4,7 @@ import { auditChange, auditDelete } from '@/hooks/audit'
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import { localeField, slugField, topicField } from './fields'
 
-const needsMarketCheck = (doc: Record<string, unknown>) => doc.topic === 'markets' || doc.mentionsSecurities === true
+const needsMarketCheck = (doc: Record<string, unknown>) => doc.topic === 'finance-investing' || doc.mentionsSecurities === true
 
 /** Runs for a click on Publish and for scheduled publishing alike. */
 export const checkBeforePublish: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
@@ -61,7 +61,7 @@ export const Articles: CollectionConfig = {
       label: 'This article mentions shares, funds or market prices',
       type: 'checkbox',
       defaultValue: false,
-      admin: { condition: (data) => data.topic !== 'markets' },
+      admin: { condition: (data) => data.topic !== 'finance-investing' },
     },
     {
       name: 'marketCheck',

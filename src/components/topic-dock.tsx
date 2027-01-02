@@ -4,7 +4,7 @@ import type { TopicSlug } from "@/lib/content/types";
 import { topicHref } from "@/lib/site";
 import { ObjectPicture } from "./object-picture";
 
-/** All five topics, one tap away, at the end of a page. */
+/** Every topic, one tap away, at the end of a page. */
 export function TopicDock({ current, title = "Or pick a topic" }: { current?: TopicSlug; title?: string }) {
   return (
     <nav className="band dock" aria-label="Topics">

@@ -165,7 +165,14 @@ export interface Article {
     };
     [k: string]: unknown;
   };
-  topic: 'finance' | 'markets' | 'security' | 'spirituality' | 'life';
+  topic:
+    | 'finance-investing'
+    | 'business-management'
+    | 'governance-risk'
+    | 'fraud-information-security'
+    | 'philosophy-spirituality'
+    | 'yoga-fitness'
+    | 'learning-personal-growth';
   author: number | Author;
   cover?: (number | null) | Media;
   mentionsSecurities?: boolean | null;
@@ -262,7 +269,14 @@ export interface Video {
    * Paste the link from YouTube. Only the video id is kept.
    */
   youtube: string;
-  topic: 'finance' | 'markets' | 'security' | 'spirituality' | 'life';
+  topic:
+    | 'finance-investing'
+    | 'business-management'
+    | 'governance-risk'
+    | 'fraud-information-security'
+    | 'philosophy-spirituality'
+    | 'yoga-fitness'
+    | 'learning-personal-growth';
   format: 'short' | 'long';
   seconds: number;
   description?: string | null;
@@ -289,7 +303,14 @@ export interface Submission {
   title: string;
   name: string;
   email: string;
-  topic: 'finance' | 'markets' | 'security' | 'spirituality' | 'life';
+  topic:
+    | 'finance-investing'
+    | 'business-management'
+    | 'governance-risk'
+    | 'fraud-information-security'
+    | 'philosophy-spirituality'
+    | 'yoga-fitness'
+    | 'learning-personal-growth';
   locale: 'en' | 'hi';
   body: string;
   consentAt: string;

@@ -1,7 +1,7 @@
 ---
 title: "When the market falls, check the weather"
 summary: "A falling market feels like an emergency. For most long-term investors, it's closer to rain."
-topic: markets
+topic: finance-investing
 author:
   name: "Ravi Pant"
   kind: ravi

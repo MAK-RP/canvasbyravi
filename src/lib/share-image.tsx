@@ -7,24 +7,28 @@ export const size = { width: 1200, height: 630 };
 
 /** Written out in full so that the build can find and include each file. */
 const OBJECTS: Record<TopicSlug, () => Promise<Buffer>> = {
-  finance: () => readFile(new URL("./share/finance.png", import.meta.url)),
-  markets: () => readFile(new URL("./share/markets.png", import.meta.url)),
-  security: () => readFile(new URL("./share/security.png", import.meta.url)),
-  spirituality: () => readFile(new URL("./share/spirituality.png", import.meta.url)),
-  life: () => readFile(new URL("./share/life.png", import.meta.url)),
+  "finance-investing": () => readFile(new URL("./share/finance-investing.png", import.meta.url)),
+  "business-management": () => readFile(new URL("./share/business-management.png", import.meta.url)),
+  "governance-risk": () => readFile(new URL("./share/governance-risk.png", import.meta.url)),
+  "fraud-information-security": () => readFile(new URL("./share/fraud-information-security.png", import.meta.url)),
+  "philosophy-spirituality": () => readFile(new URL("./share/philosophy-spirituality.png", import.meta.url)),
+  "yoga-fitness": () => readFile(new URL("./share/yoga-fitness.png", import.meta.url)),
+  "learning-personal-growth": () => readFile(new URL("./share/learning-personal-growth.png", import.meta.url)),
 };
 /** Ground and text colours, as in site.css. */
 const COLOURS: Record<TopicSlug, [string, string]> = {
-  finance: ["#c3ecd5", "#0a5a47"],
-  markets: ["#cadfff", "#1f3699"],
-  security: ["#ffd3dc", "#82164a"],
-  spirituality: ["#e4d6ff", "#512089"],
-  life: ["#ffdcc0", "#8e3409"],
+  "finance-investing": ["#c3ecd5", "#0a5a47"],
+  "business-management": ["#cadfff", "#1f3699"],
+  "governance-risk": ["#e0f0b4", "#3f5708"],
+  "fraud-information-security": ["#ffd3dc", "#82164a"],
+  "philosophy-spirituality": ["#e4d6ff", "#512089"],
+  "yoga-fitness": ["#b9ece8", "#0a5560"],
+  "learning-personal-growth": ["#ffdcc0", "#8e3409"],
 };
 
 /** The picture shown when a page is shared on WhatsApp, LinkedIn or X. */
 export async function shareImage(title: string, topic?: TopicSlug) {
-  const object = (await OBJECTS[topic ?? "finance"]()).toString("base64");
+  const object = (await OBJECTS[topic ?? "finance-investing"]()).toString("base64");
   const [ground, deep] = topic ? COLOURS[topic] : ["#d8f0f5", "#0b4a5a"];
   return new ImageResponse(
     (

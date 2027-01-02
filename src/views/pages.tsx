@@ -17,10 +17,10 @@ import { articleHref, asset, formatDate, SITE, SITE_URL, topicHref } from "@/lib
 export function ArticlesView({ articles }: { articles: ArticleSummary[] }) {
   return (
     <>
-      <header className="band head-3d" data-topic="finance">
+      <header className="band head-3d" data-topic="finance-investing">
         <div>
           <h1>Articles</h1>
-          <p>Money, markets, security, spirituality and life. Pick a topic or start with the newest.</p>
+          <p>Seven subjects, from balance sheets to breathing. Pick a topic or start with the newest.</p>
         </div>
         <div className="float-row" aria-hidden="true">
           {TOPICS.map((t) => (
@@ -63,9 +63,8 @@ export function TopicView({ topic, articles, videos }: { topic: Topic; articles:
 }
 
 const CAUTION: Partial<Record<Topic["slug"], string>> = {
-  finance: "This article is general education, not tax, accounting or investment advice. Speak to a qualified professional about your own situation.",
-  markets:
-    "This article is education, not a recommendation to buy, sell or hold anything. Ravi isn't registered with SEBI as an adviser or analyst. Speak to a registered adviser before you invest.",
+  "finance-investing":
+    "This article is general education, not tax, accounting or investment advice, and not a recommendation to buy, sell or hold anything. Ravi isn't registered with SEBI as an adviser or analyst. Speak to a qualified professional about your own situation.",
 };
 
 /** Cuts an article in two just before its nth heading. Headings are always at the top level of the HTML. */
@@ -178,7 +177,7 @@ export function ArticleView({ article, related, videos }: { article: Article; re
 export function WatchView({ videos }: { videos: Video[] }) {
   return (
     <>
-      <header className="band head-3d watch-head" data-topic="spirituality">
+      <header className="band head-3d watch-head" data-topic="philosophy-spirituality">
         <div>
           <h1>Watch</h1>
           <p>
@@ -205,7 +204,7 @@ const STEPS = [
 export function CommunityView({ articles }: { articles: ArticleSummary[] }) {
   return (
     <>
-      <header className="band head-3d" data-topic="life">
+      <header className="band head-3d" data-topic="learning-personal-growth">
         <div>
           <h1>Written by readers</h1>
           <p>This space isn&apos;t only for Ravi&apos;s perspective. Share what you know, so that we can learn from one another. An editor reads every article before it&apos;s published.</p>
@@ -215,7 +214,7 @@ export function CommunityView({ articles }: { articles: ArticleSummary[] }) {
             </Link>
           </p>
         </div>
-        <Spinner topic="life" priority />
+        <Spinner topic="learning-personal-growth" priority />
       </header>
       <section className="band">
         <div className="letters">
@@ -355,7 +354,7 @@ export function AboutView() {
         </dl>
       </section>
       <section className="band pale">
-        <h2>What I write about</h2>
+        <h2>What I explore</h2>
         <ul className="subjects">
           {TOPICS.map((t) => (
             <li key={t.slug}>
@@ -414,7 +413,7 @@ export function PolicyView({ policy, all }: { policy: Policy; all: Policy[] }) {
 
 export function NotFoundView() {
   return (
-    <section className="band head-3d lost" data-topic="life">
+    <section className="band head-3d lost" data-topic="learning-personal-growth">
       <div>
         <h1>This page isn&apos;t here</h1>
         <p>It may have moved, or the link may be mistyped.</p>
@@ -427,7 +426,7 @@ export function NotFoundView() {
           </Link>
         </p>
       </div>
-      <Spinner topic="life" priority />
+      <Spinner topic="learning-personal-growth" priority />
     </section>
   );
 }

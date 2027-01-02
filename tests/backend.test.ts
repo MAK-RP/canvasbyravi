@@ -44,7 +44,7 @@ afterAll(async () => payload?.destroy())
 
 const words = (n: number) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ')
 const form = (over = {}) => ({
-  name: 'Asha', email: 'Asha@Example.com', topic: 'life', locale: 'en', title: 'A lesson from my mother',
+  name: 'Asha', email: 'Asha@Example.com', topic: 'learning-personal-growth', locale: 'en', title: 'A lesson from my mother',
   body: `${words(210)}\n\n<script>alert(1)</script>`, original: true, consent: true, ...over,
 })
 const post = (kind: 'submissions' | 'newsletter', body: unknown, ip = '1.1.1.1', type = 'application/json') =>
@@ -53,7 +53,7 @@ const tokenFrom = (text: string) => text.match(/token=([\w-]+)/)![1]!
 
 const article = async (over = {}) => {
   const author = await payload.create({ collection: 'authors', data: { name: 'Ravi', kind: 'ravi' } })
-  return { title: 'Hello world', summary: 'S', body: plainTextToLexical('Hi') as never, topic: 'life' as const, locale: 'en' as const, slug: '', author: author.id, ...over }
+  return { title: 'Hello world', summary: 'S', body: plainTextToLexical('Hi') as never, topic: 'learning-personal-growth' as const, locale: 'en' as const, slug: '', author: author.id, ...over }
 }
 
 describe('accounts', () => {
@@ -93,7 +93,7 @@ describe('articles', () => {
     await expect(payload.create({ collection: 'articles', data: await article({ slug: 'r' }), ...as('reviewer') })).rejects.toThrow()
   })
   it('needs the share market check before publishing', async () => {
-    const data = await article({ slug: 'markets-one', topic: 'markets' })
+    const data = await article({ slug: 'markets-one', topic: 'finance-investing' })
     await expect(payload.create({ collection: 'articles', data: { ...data, _status: 'published' } })).rejects.toThrow(/share market check/)
     const doc = await payload.create({ collection: 'articles', data: { ...data, _status: 'draft' }, draft: true })
     await expect(payload.update({ collection: 'articles', id: doc.id, data: { _status: 'published' } })).rejects.toThrow(/share market check/)
