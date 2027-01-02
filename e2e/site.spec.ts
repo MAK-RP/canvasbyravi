@@ -130,3 +130,22 @@ test("friend circle and blogs can be filtered", async ({ page }) => {
   await page.getByLabel("Domain").selectOption("finance-investing");
   await expect(page.getByText("5 recordings", { exact: true })).toBeVisible();
 });
+
+for (const [name, width, height] of [["a small phone", 320, 568], ["a phone held sideways", 844, 390], ["a tablet", 768, 1024], ["a large monitor", 1920, 1080]] as const)
+  test(`every page fits ${name}`, async ({ page, isMobile }) => {
+    test.skip(isMobile, "The sizes are set here, so one run is enough");
+    await page.setViewportSize({ width, height });
+    for (const path of ["/", "/blogs", "/blogs/the-otp-you-should-never-read-aloud", "/audios-videos", "/friend-circle", "/domains/governance-risk", "/submit", "/about"]) {
+      await page.goto(path);
+      const outside = await page.evaluate(() => {
+        const edge = document.documentElement.clientWidth + 1;
+        // Rows that scroll sideways on purpose are left out.
+        const inRow = (el: Element) => !!el.closest(".reel, .chips, .dock ul, .scroll, [aria-hidden=true], .trap, .skip, dialog");
+        return [...document.querySelectorAll("h1, h2, h3, p, a, b, button, input, select, textarea")]
+          .filter((el) => !inRow(el) && el.getBoundingClientRect().width > 0 && (el.getBoundingClientRect().right > edge || el.getBoundingClientRect().left < -1))
+          .map((el) => `${el.tagName} ${el.textContent?.slice(0, 30)}`);
+      });
+      expect(outside, path).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
+    }
+  });
