@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const PAGES = [
-  "/", "/blogs", "/blogs/read-a-balance-sheet-like-a-story", "/domains/mind-life-spirituality", "/audios-videos", "/friend-circle",
+  "/", "/blogs", "/blogs/is-your-trash-putting-your-business-at-risk", "/domains/mind-life-spirituality", "/audios-videos", "/friend-circle",
   "/friend-circle/what-my-grandmothers-ledger-taught-me", "/submit", "/about", "/search", "/privacy", "/terms", "/disclaimer",
   "/cookies", "/contributors", "/grievance",
 ];
@@ -42,9 +42,9 @@ test("unknown addresses show our own 404", async ({ page }) => {
 test("search finds an article by a word in its text", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Search" }).click();
-  await page.getByRole("searchbox").fill("cheque");
-  await page.getByRole("dialog").getByRole("link", { name: /The OTP you should never read aloud/ }).click();
-  await expect(page).toHaveURL(/the-otp/);
+  await page.getByRole("searchbox").fill("shredder");
+  await page.getByRole("dialog").getByRole("link", { name: /Is Your Trash Putting Your Business at Risk/ }).click();
+  await expect(page).toHaveURL(/is-your-trash/);
   await expect(page.getByRole("dialog")).toBeHidden();
 });
 
@@ -87,7 +87,7 @@ test("nothing is requested from YouTube before play", async ({ page }) => {
 
 test("placeholder content stays out of search engines", async ({ request }) => {
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
-  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/blogs/read-a-balance");
+  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/blogs/otp-kisi");
 });
 
 test("menu opens on a phone", async ({ page, isMobile }) => {
@@ -99,10 +99,10 @@ test("menu opens on a phone", async ({ page, isMobile }) => {
 });
 
 test("an article offers more to read, during and after", async ({ page }) => {
-  await page.goto("/blogs/the-otp-you-should-never-read-aloud");
+  await page.goto("/blogs/is-your-trash-putting-your-business-at-risk");
   const bar = page.getByRole("complementary", { name: "Next article" });
   await expect(bar).toBeHidden();
-  await page.getByRole("heading", { name: "What to do in the moment" }).scrollIntoViewIfNeeded();
+  await page.getByRole("heading", { name: "How to protect yourself" }).scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 300);
   await expect(bar.getByRole("link")).toBeVisible();
   await bar.getByRole("button", { name: "Hide this bar" }).click();
@@ -110,7 +110,7 @@ test("an article offers more to read, during and after", async ({ page }) => {
   await expect(page.getByRole("complementary", { name: "More to explore" }).getByRole("link")).toHaveCount(1);
   await expect(page.getByRole("navigation", { name: "Topics" }).getByRole("link")).toHaveCount(6);
   await page.getByRole("link", { name: /Read this next/ }).click();
-  await expect(page).not.toHaveURL(/the-otp/);
+  await expect(page).not.toHaveURL(/is-your-trash/);
   await expect(page.locator("h1")).toBeVisible();
 });
 
@@ -135,7 +135,7 @@ for (const [name, width, height] of [["a small phone", 320, 568], ["a phone held
   test(`every page fits ${name}`, async ({ page, isMobile }) => {
     test.skip(isMobile, "The sizes are set here, so one run is enough");
     await page.setViewportSize({ width, height });
-    for (const path of ["/", "/blogs", "/blogs/the-otp-you-should-never-read-aloud", "/audios-videos", "/friend-circle", "/domains/governance-risk", "/submit", "/about"]) {
+    for (const path of ["/", "/blogs", "/blogs/is-your-trash-putting-your-business-at-risk", "/audios-videos", "/friend-circle", "/domains/governance-risk", "/submit", "/about"]) {
       await page.goto(path);
       const outside = await page.evaluate(() => {
         const edge = document.documentElement.clientWidth + 1;

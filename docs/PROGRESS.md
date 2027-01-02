@@ -20,8 +20,8 @@ Last updated: 1 January 2027
 
 | What | Now |
 |---|---|
-| Articles | 11 samples by "Ravi Pant", one of them in Hindi, and 2 by "Sample friend", all labelled as samples |
-| Videos | 15 real videos, chosen from both channels. Publishing dates, and lengths of short videos, are missing, so search engines don't get video data yet. |
+| Articles | 58 real ones by Ravi (see below). One Hindi sample and two by "Sample friend" are labelled as samples |
+| Videos | 32 real videos, chosen from both channels. Publishing dates, and lengths of short videos, are missing, so search engines don't get video data yet. |
 | Ravi's photo | The supplied 400 × 400 photo, which shows a company logo on the shirt. A larger one would look sharper. |
 | Home page and About page text | Ravi's own words, lightly edited. The career and qualification lists come from his LinkedIn profile. |
 | Forms | Newsletter and submissions work locally. Contact messages have no delivery yet. On the live site they say that they aren't open yet until email and the spam check are set up. |
@@ -40,4 +40,4 @@ Last updated: 1 January 2027
 
 ## Real articles (2 January 2027)
 
-Fifty-one of Ravi's own articles are in `content/articles`, without the sample label: fifteen on governance, twelve on fraud and information security, sixteen on finance, three on personal growth, four on Mind, Life & Spirituality and one on yoga. LinkedIn posts on the same subject were combined. They keep Ravi's wording, apart from LinkedIn extras (hashtags, emojis, requests to follow or comment) and the career history in `board-governance-needs-a-wider-lens`, because Raj doesn't want work history or qualifications on the site. `how-a-cyber-threat-reached-paper-companies` is the exception. It is a shorter version of a LinkedIn post by Rajyavardhan Bhandari, credited at the end. It leaves out the names and gains of Indian shares on purpose, because Ravi isn't registered with SEBI and its education rules limit the use of price data less than 30 days old. The two governance samples were removed. The other samples stay until real articles replace them.
+Fifty-eight of Ravi's own articles are in `content/articles`, without the sample label: fifteen on governance, twelve on fraud and information security, sixteen on finance, five on personal growth, seven on Mind, Life & Spirituality and three on yoga and fitness. LinkedIn posts on the same subject were combined. They keep Ravi's wording, apart from LinkedIn extras (hashtags, emojis, requests to follow or comment) and the career history in `board-governance-needs-a-wider-lens`, because Raj doesn't want work history or qualifications on the site. `how-a-cyber-threat-reached-paper-companies` is the exception. It is a shorter version of a LinkedIn post by Rajyavardhan Bhandari, credited at the end. It leaves out the names and gains of Indian shares on purpose, because Ravi isn't registered with SEBI and its education rules limit the use of price data less than 30 days old. Ravi's English samples were removed. The Hindi sample and the two Friend Circle samples stay until real ones replace them.
