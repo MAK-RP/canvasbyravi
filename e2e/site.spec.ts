@@ -128,7 +128,7 @@ test("friend circle and blogs can be filtered", async ({ page }) => {
   await expect(page.locator("h1")).toHaveAttribute("lang", "hi");
   await page.goto("/audios-videos");
   await page.getByLabel("Domain").selectOption("finance-investing");
-  await expect(page.getByText("5 recordings", { exact: true })).toBeVisible();
+  await expect(page.getByText("8 recordings", { exact: true })).toBeVisible();
 });
 
 for (const [name, width, height] of [["a small phone", 320, 568], ["a phone held sideways", 844, 390], ["a tablet", 768, 1024], ["a large monitor", 1920, 1080]] as const)

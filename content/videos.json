@@ -158,5 +158,65 @@
     "featured": false,
     "sample": false,
     "still": "/videos/fG1Lr0T1wLQ.webp"
+  },
+  {
+    "id": "uuyct0xDwDQ",
+    "title": "Good Corporate Governance की असली पहचान क्या है?",
+    "youtubeId": "uuyct0xDwDQ",
+    "topic": "governance-risk",
+    "format": "short",
+    "seconds": 52,
+    "featured": false,
+    "sample": false,
+    "still": "/videos/uuyct0xDwDQ.webp",
+    "description": "Good corporate governance is not just about who sits on the Board. It is also about how directors exercise their judgment, express independent views and discuss differences."
+  },
+  {
+    "id": "4WdAz1PivQQ",
+    "title": "What Is Data Mining?",
+    "youtubeId": "4WdAz1PivQQ",
+    "topic": "fraud-information-security",
+    "format": "long",
+    "seconds": 441,
+    "featured": false,
+    "sample": false,
+    "still": "/videos/4WdAz1PivQQ.webp",
+    "description": "How companies find useful patterns, relationships and exceptions in data."
+  },
+  {
+    "id": "jTDfOonWRpw",
+    "title": "8 Financial Ratios to Master First",
+    "youtubeId": "jTDfOonWRpw",
+    "topic": "finance-investing",
+    "format": "long",
+    "seconds": 491,
+    "featured": false,
+    "sample": false,
+    "still": "/videos/jTDfOonWRpw.webp",
+    "description": "Eight financial ratios to know before investing."
+  },
+  {
+    "id": "ZdlaBpygTpk",
+    "title": "Penny Stocks vs Quality Stocks",
+    "youtubeId": "ZdlaBpygTpk",
+    "topic": "finance-investing",
+    "format": "short",
+    "seconds": 52,
+    "featured": false,
+    "sample": false,
+    "still": "/videos/ZdlaBpygTpk.webp",
+    "description": "Business quality matters more than the number of shares you hold."
+  },
+  {
+    "id": "A_o0-oPMVQo",
+    "title": "Liquidity Is as Important as Wealth Creation",
+    "youtubeId": "A_o0-oPMVQo",
+    "topic": "finance-investing",
+    "format": "short",
+    "seconds": 56,
+    "featured": false,
+    "sample": false,
+    "still": "/videos/A_o0-oPMVQo.webp",
+    "description": "Why gold and real estate may not help during emergencies."
   }
 ]
