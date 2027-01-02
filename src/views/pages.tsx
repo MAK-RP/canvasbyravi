@@ -120,7 +120,7 @@ export function ArticleView({ article, related, videos }: { article: Article; re
                   {second && (
                     <Link className="pause-card" href={articleHref(second)} data-topic={second.topic} data-tilt>
                       <ObjectPicture topic={second.topic} angle={1} />
-                      <span>Change the subject</span>
+                      <span>{second.topic === article.topic ? "Read alongside" : "Change the subject"}</span>
                       <b>{second.title}</b>
                     </Link>
                   )}
