@@ -9,7 +9,7 @@ import sanitizeHtml from "sanitize-html";
 import { z } from "zod";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const topic = z.enum(["finance-investing", "business-management", "governance-risk", "fraud-information-security", "philosophy-spirituality", "yoga-fitness", "learning-personal-growth"]);
+const topic = z.enum(["finance-investing", "governance-risk", "fraud-information-security", "philosophy-spirituality", "yoga-fitness", "learning-personal-growth"]);
 const writing = ["articles-analysis", "knowledge-learning", "notes-reflections", "book-learnings", "ideas-observations", "research-studies"];
 const contributions = ["guest-contributions", "shared-perspectives", "knowledge-learning", "experiences-reflections", "conversations-interviews", "collaborations", "research-projects"];
 // YAML turns bare dates into Date objects.

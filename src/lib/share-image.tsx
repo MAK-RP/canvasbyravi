@@ -8,7 +8,6 @@ export const size = { width: 1200, height: 630 };
 /** Written out in full so that the build can find and include each file. */
 const OBJECTS: Record<TopicSlug, () => Promise<Buffer>> = {
   "finance-investing": () => readFile(new URL("./share/finance-investing.png", import.meta.url)),
-  "business-management": () => readFile(new URL("./share/business-management.png", import.meta.url)),
   "governance-risk": () => readFile(new URL("./share/governance-risk.png", import.meta.url)),
   "fraud-information-security": () => readFile(new URL("./share/fraud-information-security.png", import.meta.url)),
   "philosophy-spirituality": () => readFile(new URL("./share/philosophy-spirituality.png", import.meta.url)),
@@ -18,7 +17,6 @@ const OBJECTS: Record<TopicSlug, () => Promise<Buffer>> = {
 /** Ground and text colours, as in site.css. */
 const COLOURS: Record<TopicSlug, [string, string]> = {
   "finance-investing": ["#c3ecd5", "#0a5a47"],
-  "business-management": ["#cadfff", "#1f3699"],
   "governance-risk": ["#e0f0b4", "#3f5708"],
   "fraud-information-security": ["#ffd3dc", "#82164a"],
   "philosophy-spirituality": ["#e4d6ff", "#512089"],

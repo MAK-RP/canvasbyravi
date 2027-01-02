@@ -10,7 +10,6 @@ export const DEFAULT_LOCALE: Locale = "en";
 
 export const TOPIC_SLUGS = [
   "finance-investing",
-  "business-management",
   "governance-risk",
   "fraud-information-security",
   "philosophy-spirituality",

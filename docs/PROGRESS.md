@@ -5,7 +5,7 @@ Last updated: 1 January 2027
 ## Done
 
 - **Front end:** every public page, on desktop and phone.
-- **Design:** rebuilt as a 3D site, with seven 3D objects, topic colours, marquees and scroll motion on every page.
+- **Design:** rebuilt as a 3D site, with six 3D objects, topic colours, marquees and scroll motion on every page.
 - **Reading:** contents list, progress bar, share buttons, disclaimers on money topics, and several next things to read during and after each article.
 - **Finding things:** topic pages, and search across articles and videos (Ctrl or Cmd + K).
 - **Forms:** newsletter, article submission and contact, with clear error messages, live preview and a saved draft.

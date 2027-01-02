@@ -8,16 +8,10 @@ export const TOPICS: Topic[] = [
     description: "Plain-language articles on personal finance, balance sheets and how investing works. Education only, with no tips or recommendations.",
   },
   {
-    slug: "business-management",
-    name: "Business & Management",
-    line: "How good businesses are run, and what to do when one is struggling.",
-    description: "Practical articles on running a business, leading people and making better decisions at work.",
-  },
-  {
     slug: "governance-risk",
-    name: "Governance & Risk",
-    line: "Who decides, who checks, and what could go wrong.",
-    description: "Corporate governance and risk management explained simply: boards, controls, accountability and planning for trouble.",
+    name: "Governance & Risk Management",
+    line: "How good organisations are run, who checks, and what could go wrong.",
+    description: "Governance, risk and good management explained simply: how organisations decide, who checks, and how to plan for trouble.",
   },
   {
     slug: "fraud-information-security",

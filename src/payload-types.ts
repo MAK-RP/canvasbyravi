@@ -167,7 +167,6 @@ export interface Article {
   };
   topic:
     | 'finance-investing'
-    | 'business-management'
     | 'governance-risk'
     | 'fraud-information-security'
     | 'philosophy-spirituality'
@@ -271,7 +270,6 @@ export interface Video {
   youtube: string;
   topic:
     | 'finance-investing'
-    | 'business-management'
     | 'governance-risk'
     | 'fraud-information-security'
     | 'philosophy-spirituality'
@@ -305,7 +303,6 @@ export interface Submission {
   email: string;
   topic:
     | 'finance-investing'
-    | 'business-management'
     | 'governance-risk'
     | 'fraud-information-security'
     | 'philosophy-spirituality'

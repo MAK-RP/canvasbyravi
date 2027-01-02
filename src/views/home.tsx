@@ -13,7 +13,7 @@ import { TOPICS } from "@/lib/content/topics";
 import { articleHref, topicHref } from "@/lib/site";
 
 const STORY =
-  "I don't believe learning has to stay within one subject. Ideas that seem unrelated often explain each other. So this is a place to keep exploring, and to learn from one another.";
+  "I'm a Chartered Accountant who is curious about a lot more than accounts. I write and talk about what I learn here, and I'd love to learn from you too.";
 
 interface Props {
   articles: ArticleSummary[];
@@ -130,7 +130,7 @@ export function HomeView({ articles, readers, videos }: Props) {
 
       <GetInTouch />
 
-      <section className="band news" data-topic="business-management">
+      <section className="band news" data-topic="philosophy-spirituality">
         <div>
           <h2>Follow along</h2>
           <p>

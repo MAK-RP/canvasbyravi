@@ -23,7 +23,7 @@ e2e/                      Browser tests
 
 | Address | Page |
 |---|---|
-| `/` | Opening scene, seven topics, marquee, blogs, videos, About me, Friend Circle, Get in touch, newsletter |
+| `/` | Opening scene, six topics, marquee, blogs, videos, About me, Friend Circle, Get in touch, newsletter |
 | `/blogs`, `/blogs/<slug>` | Writing by Ravi and the team, by type of writing |
 | `/domains/<topic>` | Everything on one topic |
 | `/audios-videos` | Audio, video and podcasts |
@@ -68,7 +68,7 @@ Add an entry to `content/videos.json`. `youtubeId` is the 11 characters after `v
 
 | File | What it does |
 |---|---|
-| `src/three/objects.ts` | Builds the seven objects in code. There are no model files to download. |
+| `src/three/objects.ts` | Builds the six objects in code. There are no model files to download. |
 | `src/three/studio.ts` | Renderer, lights, reflections and camera, shared by every scene |
 | `src/three/orbit.ts` | The big scene on Home and About |
 | `src/three/single.ts` | One object that turns and can be dragged, at the top of article and topic pages |

@@ -1,5 +1,5 @@
 /**
- * The seven topic objects, built from code. No model files are downloaded.
+ * The six topic objects, built from code. No model files are downloaded.
  * Each fits in a ball of radius 1.2 around its own centre and faces the camera (+z).
  */
 import {
@@ -75,33 +75,6 @@ function coins(): Thing {
   top.scale.setScalar(0.72);
   root.rotation.x = 0.26;
   return { root, tick: (t) => { top.position.y = 0.74 + Math.sin(t * 1.6) * 0.07; top.rotation.z = 0.5 + Math.sin(t * 0.8) * 0.5; } };
-}
-
-/** A business that grows: five steps, each taller than the last, under a rising arrow. */
-function growth(): Thing {
-  const root = new Group();
-  const ivory = gloss("#fff3dc", 0.4);
-  add(root, new RoundedBoxGeometry(2.25, 0.16, 0.8, 4, 0.07), ivory, 0, -0.98, 0);
-  const colours = ["#35c7a5", "#1fa3e0", "#2f6df0", "#6a4df0", "#f2622b"];
-  const bars = colours.map((c, i) => {
-    const h = 0.42 + i * 0.3;
-    const bar = add(root, new RoundedBoxGeometry(0.34, h, 0.42, 4, 0.06), gloss(c), -0.88 + i * 0.44, -0.9 + h / 2);
-    return { bar, h };
-  });
-  const path = new CatmullRomCurve3([new Vector3(-1.1, -0.2, 0.34), new Vector3(-0.5, 0.18, 0.34), new Vector3(0.1, 0.36, 0.34), new Vector3(0.9, 1, 0.34)]);
-  const gold = metal("#ffc04a");
-  add(root, new TubeGeometry(path, 60, 0.05, 12), gold);
-  add(root, new ConeGeometry(0.14, 0.28, 24), gold, 0.98, 1.07, 0.34).rotation.z = -0.85;
-  root.rotation.set(0.12, -0.42, 0);
-  return {
-    root,
-    tick: (t) =>
-      bars.forEach(({ bar, h }, i) => {
-        const s = 1 + Math.sin(t * 1.5 + i * 0.9) * 0.05;
-        bar.scale.y = s;
-        bar.position.y = -0.9 + (h * s) / 2;
-      }),
-  };
 }
 
 /** Brass scales that tip a little and settle again. */
@@ -348,7 +321,6 @@ function compass(): Thing {
 
 const MAKERS: Record<TopicSlug, () => Thing> = {
   "finance-investing": coins,
-  "business-management": growth,
   "governance-risk": scales,
   "fraud-information-security": lock,
   "philosophy-spirituality": lotus,

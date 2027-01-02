@@ -29,7 +29,7 @@ await writeFile(
 <head>
 <meta charset="utf-8">
 <title>Canvas by Ravi</title>
-<meta name="claude:search" content="A working preview of a blog and video website about finance, business, governance, fraud and security, philosophy, yoga and learning. Visitors scroll past seven 3D objects that circle a portrait and come forward in turn, read and search sample articles, browse videos and try the article form. Light pastel grounds with soft gold. Also: personal blog, creator site, 3D portfolio.">
+<meta name="claude:search" content="A working preview of a blog and video website about finance, business, governance, fraud and security, philosophy, yoga and learning. Visitors scroll past six 3D objects that circle a portrait and come forward in turn, read and search sample articles, browse videos and try the article form. Light pastel grounds with soft gold. Also: personal blog, creator site, 3D portfolio.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&display=swap">

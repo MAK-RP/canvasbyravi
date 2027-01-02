@@ -108,7 +108,7 @@ test("an article offers more to read, during and after", async ({ page }) => {
   await bar.getByRole("button", { name: "Hide this bar" }).click();
   await expect(bar).toBeHidden();
   await expect(page.getByRole("complementary", { name: "More to explore" }).getByRole("link")).toHaveCount(1);
-  await expect(page.getByRole("navigation", { name: "Topics" }).getByRole("link")).toHaveCount(7);
+  await expect(page.getByRole("navigation", { name: "Topics" }).getByRole("link")).toHaveCount(6);
   await page.getByRole("link", { name: /Read this next/ }).click();
   await expect(page).not.toHaveURL(/the-otp/);
   await expect(page.locator("h1")).toBeVisible();

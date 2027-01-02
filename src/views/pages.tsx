@@ -270,21 +270,6 @@ export function SubmitView() {
   );
 }
 
-/** From Ravi's own LinkedIn profile. Ask him before changing any of it. */
-const CREDENTIALS = [
-  ["Chartered Accountant", "Institute of Chartered Accountants of India. Not currently in practice."],
-  ["Certified Fraud Examiner", "Forensic accounting and fraud investigation."],
-  ["ISO/IEC 27001:2022 Lead Auditor", "Audits of information security management."],
-  ["DISA, ICAI", "Information systems audit."],
-  ["Independent Directors Databank", "Listed with the Indian Institute of Corporate Affairs."],
-  ["Yoga Siromani", "Certified in yoga."],
-] as const;
-
-const PATH = [
-  ["2010 to 2022", "Chief Operating Officer, SPICS, Dehradun", "I led audits, due diligence, forensic accounting and fraud investigations, mostly for banks and insurers."],
-  ["2022 to now", "Chief Financial Officer, TehriHills Consulting", "I look after finance, and the information security, risk and compliance work that protects it."],
-] as const;
-
 export function AboutView() {
   return (
     <>
@@ -308,14 +293,16 @@ export function AboutView() {
       <section className="band tell">
         <h2>About me</h2>
         <div className="prose">
-          <p>I&apos;m a Chartered Accountant by profession, a content creator by interest, a generalist by choice and a lifelong learner.</p>
+          <p>Hi, I&apos;m Ravi. I&apos;m a Chartered Accountant, and I&apos;ve always been curious about a lot more than accounts.</p>
           <p>
-            Over the last 22 years, my work has taken me across finance, business, corporate governance, risk management, information security, forensic accounting and fraud
-            investigation.
+            For 22 years I&apos;ve worked in finance, business, governance, risk, information security and fraud investigation. Outside work, I enjoy yoga, philosophy,
+            spirituality and trying to understand why people do what they do.
           </p>
+          <p>The more I learn, the more I see how these things connect. So I keep learning, and I share what I find.</p>
+          {/* From Ravi's own LinkedIn profile. Ask him before changing it. */}
           <p>
-            Beyond work, I enjoy exploring philosophy, spirituality, yoga, human behaviour and different perspectives on life. I don&apos;t believe learning has to stay within one
-            discipline. Areas of knowledge that seem unrelated often complement one another.
+            Along the way I also became a Certified Fraud Examiner and an ISO/IEC 27001 Lead Auditor, completed ICAI&apos;s information systems audit course, and earned a yoga
+            certification.
           </p>
         </div>
       </section>
@@ -329,13 +316,9 @@ export function AboutView() {
           </div>
         </div>
         <div className="prose">
-          <p>Canvas by Ravi grew out of my curiosity, and my wish to learn, explore and share.</p>
-          <p>Here I share my knowledge, experiences, thoughts and observations, from my work and from the rest of my life.</p>
-          <p>
-            I don&apos;t want this space to be limited to my own perspective. I&apos;d like you to share your knowledge, experiences and ideas too, so that we can learn from one
-            another.
-          </p>
-          <p>The idea is to keep exploring, learning and evolving, without being tied to any one subject.</p>
+          <p>Canvas by Ravi started with curiosity. I wanted one place to share what I learn, at work and in everyday life.</p>
+          <p>It isn&apos;t only about my point of view. If you have a story, an idea or something you know well, share it here. We can all learn from one another.</p>
+          <p>There&apos;s no single subject and no finish line. We just keep exploring.</p>
           <p className="acts">
             <Link className="btn" href="/submit">
               Share your ideas
@@ -343,30 +326,7 @@ export function AboutView() {
           </p>
         </div>
       </section>
-      <section className="band night">
-        <h2>My work so far</h2>
-        <div className="path">
-          {PATH.map(([when, role, text]) => (
-            <div key={when} className="plaque" data-reveal data-tilt>
-              <b>{when}</b>
-              <h3>{role}</h3>
-              <p>{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="band">
-        <h2>Qualifications</h2>
-        <dl className="creds">
-          {CREDENTIALS.map(([name, text]) => (
-            <div key={name} data-reveal>
-              <dt>{name}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      <section className="band pale">
+      <section className="band pale calm">
         <h2>What I explore</h2>
         <ul className="subjects">
           {TOPICS.map((t) => (
@@ -378,7 +338,7 @@ export function AboutView() {
           ))}
         </ul>
       </section>
-      <section className="band">
+      <section className="band calm">
         <div className="prose">
           <h2>What this site isn&apos;t</h2>
           <p>
