@@ -1,5 +1,5 @@
 /**
- * The six topic objects, built from code. No model files are downloaded.
+ * The six topic objects and the Friend Circle one, built from code. No model files are downloaded.
  * Each fits in a ball of radius 1.2 around its own centre and faces the camera (+z).
  */
 import {
@@ -9,7 +9,7 @@ import {
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { TopicSlug } from "@/lib/content/types";
+import type { ObjectSlug } from "@/lib/content/types";
 
 export interface Thing {
   root: Group;
@@ -319,17 +319,42 @@ function compass(): Thing {
   return { root: holder, tick: (t) => (needle.rotation.y = 0.6 + Math.sin(t * 1.1) * 0.5 + Math.sin(t * 2.7) * 0.14) };
 }
 
-const MAKERS: Record<TopicSlug, () => Thing> = {
+/** Five friends standing in a ring. They bob in turn, as if talking. */
+function friends(): Thing {
+  const root = new Group();
+  const ring = add(root, new TorusGeometry(0.78, 0.09, 20, 96), metal("#ffc04a"), 0, -0.52);
+  ring.rotation.x = Math.PI / 2;
+  const body = lathe([[0, 0], [0.27, 0], [0.3, 0.05], [0.29, 0.2], [0.2, 0.46], [0.13, 0.56], [0, 0.6]]);
+  const head = new SphereGeometry(0.2, 40, 28);
+  const people = ["#ff8a5c", "#1fa3a0", "#f2b32b", "#7a5cf0", "#e8527a"].map((color, i, all) => {
+    const person = new Group();
+    const skin = gloss(color);
+    add(person, body, skin);
+    add(person, head, skin, 0, 0.74);
+    const angle = (i / all.length) * Math.PI * 2 + Math.PI / 2;
+    person.position.set(Math.cos(angle) * 0.78, -0.45, Math.sin(angle) * 0.78);
+    root.add(person);
+    return person;
+  });
+  root.rotation.x = 0.5;
+  root.scale.setScalar(1.06);
+  const holder = new Group();
+  holder.add(root);
+  return { root: holder, tick: (t) => people.forEach((p, i) => (p.position.y = -0.45 + Math.max(0, Math.sin(t * 1.8 - i * 1.256)) * 0.12)) };
+}
+
+const MAKERS: Record<ObjectSlug, () => Thing> = {
   "finance-investing": coins,
   "governance-risk": scales,
   "fraud-information-security": lock,
   "mind-life-spirituality": lotus,
   "yoga-fitness": fitness,
   "learning-personal-growth": compass,
+  "friend-circle": friends,
 };
 
 /** The object inside an extra group, so its owner can move and spin it freely. */
-export function makeThing(topic: TopicSlug): Thing {
+export function makeThing(topic: ObjectSlug): Thing {
   const { root, tick } = MAKERS[topic]();
   const outer = new Group();
   outer.add(root);

@@ -2,7 +2,7 @@
 
 /** Connects the 3D scenes to the page. The 3D code is downloaded only after the page is readable. */
 import { useEffect, useRef, type ReactNode } from "react";
-import type { TopicSlug } from "@/lib/content/types";
+import type { ObjectSlug } from "@/lib/content/types";
 import { ObjectPicture } from "./object-picture";
 
 type Connection = { saveData?: boolean };
@@ -84,7 +84,7 @@ export function Stage({ children, className = "" }: { children: ReactNode; class
 }
 
 /** One object that visitors can spin. */
-export function Spinner({ topic, priority }: { topic: TopicSlug; priority?: boolean }) {
+export function Spinner({ topic, priority }: { topic: ObjectSlug; priority?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {

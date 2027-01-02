@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 import { ArticleCard, ReaderCard } from "@/components/cards";
 import { Newsletter } from "@/components/forms";
 import { GetInTouch } from "@/components/get-in-touch";
-import { Ribbons } from "@/components/marquee";
 import { ObjectPicture } from "@/components/object-picture";
 import { Portrait } from "@/components/portrait";
 import { Stage } from "@/components/three";
@@ -72,8 +71,6 @@ export function HomeView({ articles, readers, videos }: Props) {
           );
         })}
       </Stage>
-
-      <Ribbons />
 
       <section className="band">
         <div className="head">

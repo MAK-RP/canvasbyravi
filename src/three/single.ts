@@ -1,10 +1,10 @@
 /** One object on its own, which turns slowly, leans towards the pointer and can be spun by hand. */
-import type { TopicSlug } from "@/lib/content/types";
+import type { ObjectSlug } from "@/lib/content/types";
 import { makeThing } from "./objects";
 import { sharpness, watchSpeed } from "./speed";
 import { makeStudio, UNITS_HIGH } from "./studio";
 
-export function startSingle(canvas: HTMLCanvasElement, topic: TopicSlug, onReady: () => void, onGiveUp: () => void) {
+export function startSingle(canvas: HTMLCanvasElement, topic: ObjectSlug, onReady: () => void, onGiveUp: () => void) {
   const studio = makeStudio(canvas);
   const { renderer, scene, camera } = studio;
   const { root, tick } = makeThing(topic);

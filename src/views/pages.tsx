@@ -208,7 +208,7 @@ const STEPS = [
 export function FriendCircleView({ articles }: { articles: ArticleSummary[] }) {
   return (
     <>
-      <header className="band head-3d" data-topic="learning-personal-growth">
+      <header className="band head-3d" data-topic="friend-circle">
         <div>
           <h1>Friend Circle</h1>
           <p>A space for sharing knowledge, experiences and perspectives, and learning from one another.</p>
@@ -218,7 +218,7 @@ export function FriendCircleView({ articles }: { articles: ArticleSummary[] }) {
             </Link>
           </p>
         </div>
-        <Spinner topic="learning-personal-growth" priority />
+        <Spinner topic="friend-circle" priority />
       </header>
       <section className="band">
         <FriendLibrary articles={articles} />
@@ -321,7 +321,7 @@ export function AboutView() {
           </p>
         </div>
       </section>
-      <section className="band pale calm">
+      <section className="band pale">
         <h2>What I explore</h2>
         <ul className="subjects">
           {TOPICS.map((t) => (
@@ -333,7 +333,7 @@ export function AboutView() {
           ))}
         </ul>
       </section>
-      <section className="band calm">
+      <section className="band">
         <div className="prose">
           <h2>What this site isn&apos;t</h2>
           <p>

@@ -1,7 +1,7 @@
 /**
  * The main 3D scene. One picture covers the screen while its section is in view.
- *   Chapter 0      all five objects circle the photo, passing in front of it and behind it.
- *   Chapters 1-5   each object in turn comes forward beside its topic.
+ *   Chapter 0      all the objects circle the photo, passing in front of it and behind it.
+ *   Chapters 1-6   each object stands beside its topic, exactly where its still picture is.
  * With only chapter 0 (the About page) the objects simply keep circling.
  */
 import { CircleGeometry, Color, Group, InstancedMesh, MathUtils, Mesh, MeshBasicMaterial, Object3D, Raycaster, Vector2 } from "three";
@@ -72,6 +72,7 @@ export function startOrbit({ stage, canvas, photo, chapters, onReady, onGiveUp }
 
   const grounds = chapters.map((c) => new Color(getComputedStyle(c).getPropertyValue("--ground").trim() || "#d8f0f5"));
   const mixed = new Color();
+  const slots = chapters.slice(1).map((c) => c.querySelector(".object"));
 
   // Pointer: the whole scene leans towards it, and objects can be pushed round.
   const pointer = new Vector2();
@@ -133,7 +134,6 @@ export function startOrbit({ stage, canvas, photo, chapters, onReady, onGiveUp }
     entrance = Math.min(1, entrance + gap / 1.5);
 
     const p = progress();
-    const wide = UNITS_HIGH * camera.aspect;
     const unit = UNITS_HIGH / height;
     const screen = canvas.getBoundingClientRect();
     const frameBox = photo.getBoundingClientRect();
@@ -157,13 +157,13 @@ export function startOrbit({ stage, canvas, photo, chapters, onReady, onGiveUp }
       const oz = depth * 1.5;
       const os = radius * (phone ? 0.32 : 0.35) * pop;
 
-      // Where it is for its own chapter. It waits for a moment, then leaves with the page.
+      // Where it is for its own chapter.
       const away = p - (i + 1);
-      const held = Math.sign(away) * Math.max(0, Math.abs(away) - 0.22) * 1.28;
-      const side = i % 2 === 0 ? 1 : -1;
-      const cx = phone ? 0 : side * wide * 0.235;
-      const cy = (phone ? UNITS_HIGH * 0.17 : 0) + held * UNITS_HIGH * 1.05 + Math.sin(seconds * 1.1 + i) * 0.07;
-      const cs = Math.min(UNITS_HIGH * (phone ? 0.17 : 0.285), wide * (phone ? 0.34 : 0.17));
+      const slot = slots[i]?.getBoundingClientRect();
+      const cx = slot ? (slot.left + slot.width / 2 - screen.left - width / 2) * unit : 0;
+      const cy = slot ? -(slot.top + slot.height / 2 - screen.top - height / 2) * unit + Math.sin(seconds * 1.1 + i) * 0.07 : 0;
+      // The still pictures are 2.95 units wide. See scripts/render-objects.mjs.
+      const cs = slot ? (slot.width * unit) / 2.95 : 0;
 
       const k = smoothstep(p, 0.12, 0.88);
       t.root.position.set(lerp(ox, cx, k) + lean.x * 0.12 * (1 + oz * 0.3), lerp(oy, cy, k) - lean.y * 0.1, lerp(oz, 0, k));

@@ -17,6 +17,8 @@ export const TOPIC_SLUGS = [
   "learning-personal-growth",
 ] as const;
 export type TopicSlug = (typeof TOPIC_SLUGS)[number];
+/** What has a 3D object: every topic, and Friend Circle. */
+export type ObjectSlug = TopicSlug | "friend-circle";
 
 export interface Topic {
   slug: TopicSlug;

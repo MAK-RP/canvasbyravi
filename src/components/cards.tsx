@@ -2,15 +2,14 @@ import Link from "next/link";
 import type { ArticleSummary } from "@/lib/content/types";
 import { typeName } from "@/lib/content/kinds";
 import { getTopic } from "@/lib/content/topics";
-import { articleHref, asset, formatDate } from "@/lib/site";
+import { articleHref, asset } from "@/lib/site";
 import { angleFor, ObjectPicture } from "./object-picture";
 
-export function Meta({ article }: { article: ArticleSummary }) {
+/** Only what helps someone choose. The date is on the article, and the kind of writing is in the filters. */
+function Meta({ article }: { article: ArticleSummary }) {
   return (
     <p className="meta">
-      <span>{typeName(article.type)}</span>
       <span>{getTopic(article.topic).name}</span>
-      <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
       <span>{article.readingMinutes} min read</span>
       {article.sample && <span className="sample">Sample</span>}
     </p>

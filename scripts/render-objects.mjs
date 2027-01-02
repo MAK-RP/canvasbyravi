@@ -8,7 +8,7 @@ import { build } from "esbuild";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const TOPICS = ["finance-investing", "governance-risk", "fraud-information-security", "mind-life-spirituality", "yoga-fitness", "learning-personal-growth"];
+const TOPICS = ["finance-investing", "governance-risk", "fraud-information-security", "mind-life-spirituality", "yoga-fitness", "learning-personal-growth", "friend-circle"];
 const ANGLES = [[0, 0], [0.14, -0.62], [-0.16, 0.6]];
 
 const { outputFiles } = await build({
@@ -47,8 +47,8 @@ for (const topic of TOPICS)
     // The largest size is for sharp screens, and only the front view is ever shown that big.
     for (const width of i === 0 ? [360, 720, 1440] : [360, 720])
       await sharp(Buffer.from(url.split(",")[1], "base64")).resize(width).webp({ quality: 86, alphaQuality: 92 }).toFile(path.join(out, `${topic}-${i}-${width}.webp`));
-    // Share images can't use WebP.
-    if (i === 0) await sharp(Buffer.from(url.split(",")[1], "base64")).resize(1000).png({ palette: true, quality: 90 }).toFile(path.join(root, "src/lib/share", `${topic}.png`));
+    // Share images can't use WebP, and Friend Circle has none.
+    if (i === 0 && topic !== "friend-circle") await sharp(Buffer.from(url.split(",")[1], "base64")).resize(1000).png({ palette: true, quality: 90 }).toFile(path.join(root, "src/lib/share", `${topic}.png`));
   }
 await browser.close();
 console.log("Wrote the pictures in public/objects and src/lib/share");

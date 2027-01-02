@@ -1,4 +1,4 @@
-import type { TopicSlug } from "@/lib/content/types";
+import type { ObjectSlug } from "@/lib/content/types";
 import { asset } from "@/lib/site";
 
 /** Roughly how wide each use is on the page, so that the browser picks a file that is sharp there. */
@@ -9,7 +9,7 @@ const WIDTHS = {
 };
 
 /** A still of a topic object, drawn by scripts/render-objects.mjs. It is decoration, so it has no description. */
-export function ObjectPicture({ topic, angle = 0, eager, size = "small" }: { topic: TopicSlug; angle?: number; eager?: boolean; size?: keyof typeof WIDTHS }) {
+export function ObjectPicture({ topic, angle = 0, eager, size = "small" }: { topic: ObjectSlug; angle?: number; eager?: boolean; size?: keyof typeof WIDTHS }) {
   const file = (width: number) => asset(`/objects/${topic}-${angle % 3}-${width}.webp`);
   // Only the front view comes in the largest size.
   const widths = angle % 3 === 0 ? [360, 720, 1440] : [360, 720];
